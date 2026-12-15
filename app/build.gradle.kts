@@ -1,3 +1,5 @@
+import javax.inject.Inject
+
 plugins {
     id("com.android.application")
 }
@@ -5,13 +7,26 @@ plugins {
 val versionCodeProp = providers.gradleProperty("appVersionCode").get().toInt()
 val versionNameProp = providers.gradleProperty("appVersionName").get()
 
-val webAssets = layout.buildDirectory.dir("generated/webAssets")
+abstract class SyncWeb @Inject constructor(private val fs: FileSystemOperations) : DefaultTask() {
+    @get:InputDirectory
+    abstract val source: DirectoryProperty
 
-val syncWeb by tasks.registering(Sync::class) {
-    from(rootProject.file("web")) {
-        exclude("test/**", "package.json", "node_modules/**")
+    @get:OutputDirectory
+    abstract val output: DirectoryProperty
+
+    @TaskAction
+    fun run() {
+        fs.sync {
+            from(source) {
+                exclude("test/**", "package.json", "node_modules/**")
+            }
+            into(output.dir("web"))
+        }
     }
-    into(webAssets.map { it.dir("web") })
+}
+
+val syncWeb = tasks.register<SyncWeb>("syncWeb") {
+    source.set(rootProject.layout.projectDirectory.dir("web"))
 }
 
 android {
@@ -47,12 +62,6 @@ android {
         }
     }
 
-    sourceSets {
-        getByName("main") {
-            assets.srcDir(webAssets)
-        }
-    }
-
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_17
         targetCompatibility = JavaVersion.VERSION_17
@@ -67,6 +76,8 @@ dependencies {
     implementation(project(":core"))
 }
 
-tasks.named("preBuild") {
-    dependsOn(syncWeb)
+androidComponents {
+    onVariants { variant ->
+        variant.sources.assets?.addGeneratedSourceDirectory(syncWeb, SyncWeb::output)
+    }
 }
