@@ -1,0 +1,494 @@
+package com.xaika.freebie;
+
+import android.accessibilityservice.AccessibilityService;
+import android.accessibilityservice.GestureDescription;
+import android.content.SharedPreferences;
+import android.graphics.Bitmap;
+import android.graphics.BitmapFactory;
+import android.graphics.Path;
+import android.graphics.PixelFormat;
+import android.graphics.drawable.GradientDrawable;
+import android.hardware.HardwareBuffer;
+import android.os.Debug;
+import android.os.Handler;
+import android.os.Looper;
+import android.os.PowerManager;
+import android.os.SystemClock;
+import android.util.TypedValue;
+import android.view.Gravity;
+import android.view.MotionEvent;
+import android.view.View;
+import android.view.WindowManager;
+import android.view.accessibility.AccessibilityEvent;
+import android.view.accessibility.AccessibilityNodeInfo;
+import android.widget.LinearLayout;
+import android.widget.TextView;
+import java.io.File;
+import java.io.FileWriter;
+import java.io.InputStream;
+import java.io.PrintWriter;
+import java.io.StringWriter;
+import java.text.SimpleDateFormat;
+import java.util.Date;
+import java.util.Locale;
+import java.util.concurrent.CountDownLatch;
+import java.util.concurrent.Executor;
+import java.util.concurrent.Executors;
+import java.util.concurrent.TimeUnit;
+
+public class FreebieService extends AccessibilityService implements Collector.Device, Collector.Memory {
+    static final long LOG_MAX_BYTES = 1024 * 1024;
+    static final int PANEL_RETRIES = 5;
+    static final long PANEL_RETRY_MS = 2000;
+    static final int GREEN = 0xFF2E7D32;
+    static final int RED = 0xFFC62828;
+    static volatile FreebieService instance;
+
+    private final Handler ui = new Handler(Looper.getMainLooper());
+    private final Executor shotExecutor = Executors.newSingleThreadExecutor();
+    private volatile String topPackage = "";
+    private volatile float scale = 1f;
+    private SharedPreferences prefs;
+    private File logFile;
+    private Collector collector;
+    private WindowManager wm;
+    private View panel;
+    private TextView button;
+    private TextView status;
+    private long lastShot;
+    private boolean wantPanel;
+
+    @Override
+    protected void onServiceConnected() {
+        prefs = getSharedPreferences("freebie", MODE_PRIVATE);
+        File dir = getExternalFilesDir(null);
+        logFile = new File(dir != null ? dir : getFilesDir(), "freebie.log");
+        Thread.UncaughtExceptionHandler previous = Thread.getDefaultUncaughtExceptionHandler();
+        Thread.setDefaultUncaughtExceptionHandler((thread, error) -> {
+            StringWriter trace = new StringWriter();
+            error.printStackTrace(new PrintWriter(trace));
+            log("падение в потоке " + thread.getName() + ": " + trace);
+            if (previous != null) {
+                previous.uncaughtException(thread, error);
+            }
+        });
+        try {
+            collector = new Collector(this, this, asset("store_button.png"), asset("store_screen.png"),
+                    asset("freebie_label.png"), asset("freebie_ready.png"));
+        } catch (Exception e) {
+            throw new IllegalStateException(e);
+        }
+        wm = (WindowManager) getSystemService(WINDOW_SERVICE);
+        instance = this;
+        log("служба подключена, версия " + BuildInfo.versionName(this));
+        if (on()) {
+            ui.post(() -> {
+                ensurePanel(0);
+                collector.resume();
+            });
+        }
+    }
+
+    void launch() {
+        ui.post(() -> {
+            ensurePanel(0);
+            collector.start();
+        });
+    }
+
+    private void ensurePanel(int attempt) {
+        wantPanel = true;
+        if (panel != null) {
+            return;
+        }
+        try {
+            showPanel();
+        } catch (WindowManager.BadTokenException | IllegalStateException e) {
+            panel = null;
+            button = null;
+            status = null;
+            if (attempt + 1 < PANEL_RETRIES) {
+                log("панель не показалась (" + e.getClass().getSimpleName() + ") — повтор через 2 с");
+                ui.postDelayed(() -> {
+                    if (wantPanel) {
+                        ensurePanel(attempt + 1);
+                    }
+                }, PANEL_RETRY_MS);
+            } else {
+                log("панель не показалась после " + PANEL_RETRIES + " попыток: " + e);
+            }
+        }
+    }
+
+    private void close() {
+        wantPanel = false;
+        collector.stop("");
+        removePanel();
+        System.gc();
+    }
+
+    private void removePanel() {
+        if (panel != null) {
+            try {
+                wm.removeView(panel);
+            } catch (IllegalArgumentException ignored) {
+            }
+        }
+        panel = null;
+        button = null;
+        status = null;
+    }
+
+    @Override
+    public void onAccessibilityEvent(AccessibilityEvent event) {
+        if (event.getEventType() == AccessibilityEvent.TYPE_WINDOW_STATE_CHANGED && event.getPackageName() != null) {
+            String pkg = event.getPackageName().toString();
+            if (!pkg.equals(getPackageName())) {
+                topPackage = pkg;
+            }
+        }
+    }
+
+    @Override
+    public void onInterrupt() {
+    }
+
+    @Override
+    public void onTrimMemory(int level) {
+        super.onTrimMemory(level);
+        log("система просит память (уровень " + level + ") — сбрасываю снимки");
+        if (collector != null) {
+            collector.dropShots();
+        }
+    }
+
+    @Override
+    public void onDestroy() {
+        instance = null;
+        wantPanel = false;
+        log("служба остановлена системой");
+        if (collector != null) {
+            collector.halt();
+        }
+        removePanel();
+        super.onDestroy();
+    }
+
+    private Matcher.Image asset(String name) throws Exception {
+        try (InputStream in = getAssets().open(name)) {
+            Bitmap bmp = BitmapFactory.decodeStream(in);
+            int w = bmp.getWidth();
+            int h = bmp.getHeight();
+            int[] px = new int[w * h];
+            bmp.getPixels(px, 0, w, 0, 0, w, h);
+            bmp.recycle();
+            return new Matcher.Image(px, w, h);
+        }
+    }
+
+    private int dp(float value) {
+        return (int) TypedValue.applyDimension(TypedValue.COMPLEX_UNIT_DIP, value, getResources().getDisplayMetrics());
+    }
+
+    private void showPanel() {
+        LinearLayout root = new LinearLayout(this);
+        root.setOrientation(LinearLayout.HORIZONTAL);
+        root.setGravity(Gravity.CENTER_VERTICAL);
+        root.setPadding(dp(6), dp(6), dp(10), dp(6));
+        GradientDrawable bg = new GradientDrawable();
+        bg.setColor(0xCC202020);
+        bg.setCornerRadius(dp(14));
+        root.setBackground(bg);
+
+        TextView toggle = new TextView(this);
+        toggle.setTextSize(22);
+        toggle.setTextColor(0xFFFFFFFF);
+        toggle.setGravity(Gravity.CENTER);
+        GradientDrawable circle = new GradientDrawable();
+        circle.setShape(GradientDrawable.OVAL);
+        circle.setColor(GREEN);
+        toggle.setBackground(circle);
+        toggle.setText("▶");
+        root.addView(toggle, new LinearLayout.LayoutParams(dp(44), dp(44)));
+
+        TextView text = new TextView(this);
+        text.setTextColor(0xFFFFFFFF);
+        text.setTextSize(11);
+        text.setMaxWidth(dp(150));
+        text.setPadding(dp(8), 0, 0, 0);
+        text.setText("Freebie: выкл");
+        root.addView(text);
+
+        TextView closeButton = new TextView(this);
+        closeButton.setText("✕");
+        closeButton.setTextSize(18);
+        closeButton.setTextColor(0xFFBDBDBD);
+        closeButton.setGravity(Gravity.CENTER);
+        closeButton.setPadding(dp(10), 0, 0, 0);
+        closeButton.setOnClickListener(v -> close());
+        root.addView(closeButton, new LinearLayout.LayoutParams(dp(34), dp(44)));
+
+        WindowManager.LayoutParams lp = new WindowManager.LayoutParams(
+                WindowManager.LayoutParams.WRAP_CONTENT,
+                WindowManager.LayoutParams.WRAP_CONTENT,
+                WindowManager.LayoutParams.TYPE_ACCESSIBILITY_OVERLAY,
+                WindowManager.LayoutParams.FLAG_NOT_FOCUSABLE | WindowManager.LayoutParams.FLAG_LAYOUT_NO_LIMITS,
+                PixelFormat.TRANSLUCENT);
+        lp.gravity = Gravity.TOP | Gravity.START;
+        lp.x = dp(8);
+        lp.y = dp(140);
+
+        View.OnTouchListener drag = new View.OnTouchListener() {
+            float startX;
+            float startY;
+            int originX;
+            int originY;
+            boolean moved;
+
+            @Override
+            public boolean onTouch(View v, MotionEvent e) {
+                switch (e.getActionMasked()) {
+                    case MotionEvent.ACTION_DOWN:
+                        startX = e.getRawX();
+                        startY = e.getRawY();
+                        originX = lp.x;
+                        originY = lp.y;
+                        moved = false;
+                        return true;
+                    case MotionEvent.ACTION_MOVE:
+                        float dx = e.getRawX() - startX;
+                        float dy = e.getRawY() - startY;
+                        if (Math.abs(dx) + Math.abs(dy) > dp(8)) {
+                            moved = true;
+                        }
+                        if (moved && panel != null) {
+                            lp.x = originX + (int) dx;
+                            lp.y = originY + (int) dy;
+                            wm.updateViewLayout(panel, lp);
+                        }
+                        return true;
+                    case MotionEvent.ACTION_UP:
+                        if (!moved && v == button) {
+                            toggle();
+                        }
+                        return true;
+                    default:
+                        return false;
+                }
+            }
+        };
+        toggle.setOnTouchListener(drag);
+        text.setOnTouchListener(drag);
+
+        wm.addView(root, lp);
+        panel = root;
+        button = toggle;
+        status = text;
+        running(collector.isRunning());
+    }
+
+    private void toggle() {
+        if (collector.isRunning()) {
+            collector.stop("остановлено");
+        } else {
+            collector.start();
+        }
+    }
+
+    @Override
+    public boolean on() {
+        return prefs.getBoolean("on", false);
+    }
+
+    @Override
+    public void on(boolean value) {
+        prefs.edit().putBoolean("on", value).commit();
+    }
+
+    @Override
+    public int claimed() {
+        return prefs.getInt("claimed", 0);
+    }
+
+    @Override
+    public void claimed(int count) {
+        prefs.edit().putInt("claimed", count).apply();
+    }
+
+    @Override
+    public long now() {
+        return SystemClock.elapsedRealtime();
+    }
+
+    @Override
+    public String clock() {
+        return new SimpleDateFormat("HH:mm", Locale.ROOT).format(new Date());
+    }
+
+    @Override
+    public void sleep(long ms) throws InterruptedException {
+        Thread.sleep(ms);
+    }
+
+    @Override
+    public boolean screenOn() {
+        return ((PowerManager) getSystemService(POWER_SERVICE)).isInteractive();
+    }
+
+    @Override
+    public String activePackage() {
+        AccessibilityNodeInfo root = getRootInActiveWindow();
+        if (root != null && root.getPackageName() != null) {
+            String pkg = root.getPackageName().toString();
+            if (!pkg.equals(getPackageName())) {
+                topPackage = pkg;
+            }
+        }
+        return topPackage;
+    }
+
+    @Override
+    public void status(String text) {
+        ui.post(() -> {
+            if (status != null) {
+                status.setText(text);
+            }
+        });
+    }
+
+    @Override
+    public void running(boolean running) {
+        ui.post(() -> {
+            if (button == null) {
+                return;
+            }
+            button.setText(running ? "■" : "▶");
+            ((GradientDrawable) button.getBackground()).setColor(running ? RED : GREEN);
+        });
+    }
+
+    @Override
+    public void panelVisible(boolean visible) {
+        CountDownLatch done = new CountDownLatch(1);
+        ui.post(() -> {
+            if (panel != null) {
+                panel.setVisibility(visible ? View.VISIBLE : View.INVISIBLE);
+            }
+            done.countDown();
+        });
+        try {
+            done.await(1, TimeUnit.SECONDS);
+            Thread.sleep(150);
+        } catch (InterruptedException e) {
+            Thread.currentThread().interrupt();
+        }
+    }
+
+    @Override
+    public synchronized void log(String line) {
+        if (logFile == null) {
+            return;
+        }
+        if (line.startsWith("работаю:")) {
+            line += ", нативная " + Debug.getNativeHeapAllocatedSize() / (1024 * 1024) + " МБ";
+        }
+        try {
+            if (logFile.length() > LOG_MAX_BYTES) {
+                File old = new File(logFile.getPath() + ".1");
+                old.delete();
+                logFile.renameTo(old);
+            }
+            try (FileWriter w = new FileWriter(logFile, true)) {
+                w.write(new SimpleDateFormat("MM-dd HH:mm:ss", Locale.ROOT).format(new Date()) + "  " + line + "\n");
+            }
+        } catch (Exception ignored) {
+        }
+    }
+
+    @Override
+    public int[] grab(int[] reuse) throws InterruptedException {
+        long wait = 1100 - (now() - lastShot);
+        if (wait > 0) {
+            Thread.sleep(wait);
+        }
+        lastShot = now();
+        Bitmap[] result = new Bitmap[1];
+        boolean[] abandoned = new boolean[1];
+        CountDownLatch done = new CountDownLatch(1);
+        takeScreenshot(0, shotExecutor, new TakeScreenshotCallback() {
+            @Override
+            public void onSuccess(ScreenshotResult shot) {
+                HardwareBuffer buffer = shot.getHardwareBuffer();
+                Bitmap wrapped = Bitmap.wrapHardwareBuffer(buffer, shot.getColorSpace());
+                Bitmap copy = null;
+                if (wrapped != null) {
+                    copy = wrapped.copy(Bitmap.Config.ARGB_8888, false);
+                    wrapped.recycle();
+                }
+                buffer.close();
+                synchronized (abandoned) {
+                    if (abandoned[0]) {
+                        if (copy != null) {
+                            copy.recycle();
+                        }
+                    } else {
+                        result[0] = copy;
+                    }
+                }
+                done.countDown();
+            }
+
+            @Override
+            public void onFailure(int errorCode) {
+                done.countDown();
+            }
+        });
+        boolean finished = done.await(5, TimeUnit.SECONDS);
+        Bitmap bmp;
+        synchronized (abandoned) {
+            abandoned[0] = true;
+            bmp = result[0];
+        }
+        if (!finished || bmp == null) {
+            if (bmp != null) {
+                bmp.recycle();
+            }
+            return null;
+        }
+        scale = bmp.getWidth() / (float) Collector.BASE_WIDTH;
+        if (bmp.getWidth() != Collector.BASE_WIDTH) {
+            Bitmap scaled = Bitmap.createScaledBitmap(bmp, Collector.BASE_WIDTH, Math.round(bmp.getHeight() / scale), true);
+            bmp.recycle();
+            bmp = scaled;
+        }
+        int size = bmp.getWidth() * bmp.getHeight();
+        int[] px = reuse != null && reuse.length == size ? reuse : new int[size];
+        bmp.getPixels(px, 0, bmp.getWidth(), 0, 0, bmp.getWidth(), bmp.getHeight());
+        bmp.recycle();
+        return px;
+    }
+
+    @Override
+    public void gesture(int x1, int y1, int x2, int y2, long durationMs) throws InterruptedException {
+        Path path = new Path();
+        path.moveTo(x1 * scale, y1 * scale);
+        int nudge = x1 == x2 && y1 == y2 ? 1 : 0;
+        path.lineTo(x2 * scale + nudge, y2 * scale);
+        GestureDescription gesture = new GestureDescription.Builder()
+                .addStroke(new GestureDescription.StrokeDescription(path, 0, durationMs))
+                .build();
+        CountDownLatch done = new CountDownLatch(1);
+        dispatchGesture(gesture, new GestureResultCallback() {
+            @Override
+            public void onCompleted(GestureDescription g) {
+                done.countDown();
+            }
+
+            @Override
+            public void onCancelled(GestureDescription g) {
+                done.countDown();
+            }
+        }, ui);
+        done.await(durationMs + 2000, TimeUnit.MILLISECONDS);
+    }
+}
