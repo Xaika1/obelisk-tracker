@@ -42,6 +42,7 @@ public class MainActivity extends Activity {
     private ValueCallback<Uri[]> pending;
     private String saveText;
     private Release available;
+    private String safe = "0px,0px,0px,0px";
 
     @Override
     protected void onCreate(Bundle saved) {
@@ -49,8 +50,12 @@ public class MainActivity extends Activity {
         web = new WebView(this);
         web.setBackgroundColor(0xFF17181E);
         web.setOnApplyWindowInsetsListener((v, insets) -> {
-            Insets bars = insets.getInsets(WindowInsets.Type.systemBars() | WindowInsets.Type.ime());
-            v.setPadding(bars.left, bars.top, bars.right, bars.bottom);
+            Insets bars = insets.getInsets(WindowInsets.Type.systemBars() | WindowInsets.Type.displayCutout());
+            Insets ime = insets.getInsets(WindowInsets.Type.ime());
+            float d = getResources().getDisplayMetrics().density;
+            safe = String.format(Locale.ROOT, "%.1fpx,%.1fpx,%.1fpx,%.1fpx",
+                    bars.top / d, bars.right / d, Math.max(bars.bottom, ime.bottom) / d, bars.left / d);
+            applySafe();
             return insets;
         });
         WebSettings s = web.getSettings();
@@ -63,6 +68,11 @@ public class MainActivity extends Activity {
             @Override
             public WebResourceResponse shouldInterceptRequest(WebView view, WebResourceRequest request) {
                 return asset(request.getUrl());
+            }
+
+            @Override
+            public void onPageFinished(WebView view, String url) {
+                applySafe();
             }
 
             @Override
@@ -92,6 +102,13 @@ public class MainActivity extends Activity {
         if (web.getUrl() == null) {
             web.loadUrl(START);
         }
+    }
+
+    private void applySafe() {
+        String[] p = safe.split(",");
+        web.evaluateJavascript("(function(s){s.setProperty('--safe-top','" + p[0] + "');s.setProperty('--safe-right','" + p[1]
+                + "');s.setProperty('--safe-bottom','" + p[2] + "');s.setProperty('--safe-left','" + p[3]
+                + "');})(document.documentElement.style)", null);
     }
 
     WebResourceResponse asset(Uri url) {
