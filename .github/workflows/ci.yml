@@ -20,6 +20,8 @@ jobs:
           python-version: '3.12'
       - name: Data tests
         run: python -m unittest discover -s data/tests -v
+      - name: Web tests
+        run: node --test web/test/
       - uses: gradle/actions/setup-gradle@v6
       - name: Tests
         run: ./gradlew :core:test --console=plain

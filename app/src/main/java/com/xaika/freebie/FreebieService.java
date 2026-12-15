@@ -120,6 +120,14 @@ public class FreebieService extends AccessibilityService implements Collector.De
         }
     }
 
+    void shutdown() {
+        ui.post(this::close);
+    }
+
+    boolean collecting() {
+        return wantPanel && on();
+    }
+
     private void close() {
         wantPanel = false;
         collector.stop("");

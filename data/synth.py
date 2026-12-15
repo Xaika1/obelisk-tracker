@@ -75,7 +75,7 @@ def generate(name, schema, game, seed=None):
 
 def main(argv):
     out = argv[1] if len(argv) > 1 else os.path.join(HERE, 'fixtures', 'exports')
-    schema = load(os.path.join(HERE, 'exportstats.schema.json'))
+    schema = load(os.path.join(ROOT, 'web', 'data', 'exportstats.schema.json'))
     game = load(os.path.join(ROOT, 'web', 'data', 'game.json'))
     os.makedirs(out, exist_ok=True)
     for name in PROFILES:

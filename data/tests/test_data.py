@@ -69,7 +69,7 @@ class CollectTest(unittest.TestCase):
 class SynthTest(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        cls.schema = load(os.path.join(DATA, 'exportstats.schema.json'))
+        cls.schema = load(os.path.join(ROOT, 'web', 'data', 'exportstats.schema.json'))
         cls.game = load(os.path.join(ROOT, 'web', 'data', 'game.json'))
 
     def test_all_profiles_match_schema(self):
@@ -103,7 +103,7 @@ class SynthTest(unittest.TestCase):
 @unittest.skipUnless(os.path.isdir(REAL_EXPORTS), 'нет локальных выгрузок')
 class RealExportTest(unittest.TestCase):
     def test_real_exports_match_schema(self):
-        spec = load(os.path.join(DATA, 'exportstats.schema.json'))
+        spec = load(os.path.join(ROOT, 'web', 'data', 'exportstats.schema.json'))
         files = [f for f in os.listdir(REAL_EXPORTS) if f.endswith('.json')]
         self.assertTrue(files)
         for f in files:

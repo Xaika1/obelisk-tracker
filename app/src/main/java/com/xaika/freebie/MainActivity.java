@@ -1,6 +1,8 @@
 package com.xaika.freebie;
 
 import android.app.Activity;
+import android.content.ClipData;
+import android.content.ClipboardManager;
 import android.content.Intent;
 import android.graphics.Insets;
 import android.net.Uri;
@@ -9,83 +11,162 @@ import android.os.Handler;
 import android.os.Looper;
 import android.provider.Settings;
 import android.text.TextUtils;
-import android.view.View;
 import android.view.WindowInsets;
-import android.widget.Button;
-import android.widget.LinearLayout;
-import android.widget.TextView;
+import android.webkit.JavascriptInterface;
+import android.webkit.ValueCallback;
+import android.webkit.WebChromeClient;
+import android.webkit.WebResourceRequest;
+import android.webkit.WebResourceResponse;
+import android.webkit.WebSettings;
+import android.webkit.WebView;
+import android.webkit.WebViewClient;
 import android.widget.Toast;
+import java.io.IOException;
+import java.io.InputStream;
+import java.io.OutputStream;
+import java.nio.charset.StandardCharsets;
+import java.util.Collections;
+import java.util.Locale;
+import java.util.concurrent.CountDownLatch;
+import java.util.concurrent.TimeUnit;
+import java.util.concurrent.atomic.AtomicReference;
 
 public class MainActivity extends Activity {
+    static final String HOST = "appassets.androidplatform.net";
+    static final String START = "https://" + HOST + "/web/index.html";
+    private static final int PICK_FILE = 1;
+    private static final int SAVE_FILE = 2;
+
     private final Handler ui = new Handler(Looper.getMainLooper());
-    private TextView state;
-    private TextView version;
-    private Button update;
+    private WebView web;
+    private ValueCallback<Uri[]> pending;
+    private String saveText;
     private Release available;
 
     @Override
     protected void onCreate(Bundle saved) {
         super.onCreate(saved);
-        LinearLayout root = new LinearLayout(this);
-        root.setOrientation(LinearLayout.VERTICAL);
-        root.setGravity(android.view.Gravity.CENTER_HORIZONTAL);
-        root.setOnApplyWindowInsetsListener((v, insets) -> {
-            Insets bars = insets.getInsets(WindowInsets.Type.systemBars());
-            v.setPadding(48, bars.top + 48, 48, bars.bottom + 48);
+        web = new WebView(this);
+        web.setBackgroundColor(0xFF17181E);
+        web.setOnApplyWindowInsetsListener((v, insets) -> {
+            Insets bars = insets.getInsets(WindowInsets.Type.systemBars() | WindowInsets.Type.ime());
+            v.setPadding(bars.left, bars.top, bars.right, bars.bottom);
             return insets;
         });
+        WebSettings s = web.getSettings();
+        s.setJavaScriptEnabled(true);
+        s.setDomStorageEnabled(true);
+        s.setAllowFileAccess(false);
+        s.setAllowContentAccess(false);
+        s.setTextZoom(100);
+        web.setWebViewClient(new WebViewClient() {
+            @Override
+            public WebResourceResponse shouldInterceptRequest(WebView view, WebResourceRequest request) {
+                return asset(request.getUrl());
+            }
 
-        TextView title = new TextView(this);
-        title.setText("Freebie Collector");
-        title.setTextSize(24);
-        root.addView(title);
+            @Override
+            public boolean shouldOverrideUrlLoading(WebView view, WebResourceRequest request) {
+                return !HOST.equals(request.getUrl().getHost());
+            }
+        });
+        web.setWebChromeClient(new WebChromeClient() {
+            @Override
+            public boolean onShowFileChooser(WebView view, ValueCallback<Uri[]> callback, FileChooserParams params) {
+                if (pending != null) {
+                    pending.onReceiveValue(null);
+                }
+                pending = callback;
+                Intent pick = new Intent(Intent.ACTION_OPEN_DOCUMENT);
+                pick.addCategory(Intent.CATEGORY_OPENABLE);
+                pick.setType("*/*");
+                startActivityForResult(pick, PICK_FILE);
+                return true;
+            }
+        });
+        web.addJavascriptInterface(new Bridge(), "OTBridge");
+        setContentView(web);
+        if (saved != null) {
+            web.restoreState(saved);
+        }
+        if (web.getUrl() == null) {
+            web.loadUrl(START);
+        }
+    }
 
-        version = new TextView(this);
-        version.setTextSize(13);
-        version.setText("версия " + BuildInfo.versionName(this));
-        root.addView(version);
+    WebResourceResponse asset(Uri url) {
+        if (!HOST.equals(url.getHost()) || url.getPath() == null || !url.getPath().startsWith("/web/")) {
+            return null;
+        }
+        String path = url.getPath().substring(1);
+        if (path.contains("..")) {
+            return new WebResourceResponse("text/plain", "utf-8", 404, "Not Found", Collections.emptyMap(), null);
+        }
+        try {
+            InputStream in = getAssets().open(path);
+            WebResourceResponse res = new WebResourceResponse(mime(path), "utf-8", in);
+            res.setResponseHeaders(Collections.singletonMap("Cache-Control", "no-cache"));
+            return res;
+        } catch (IOException e) {
+            return new WebResourceResponse("text/plain", "utf-8", 404, "Not Found", Collections.emptyMap(), null);
+        }
+    }
 
-        state = new TextView(this);
-        state.setTextSize(16);
-        state.setPadding(0, 32, 0, 32);
-        root.addView(state);
+    static String mime(String path) {
+        String p = path.toLowerCase(Locale.ROOT);
+        if (p.endsWith(".html")) return "text/html";
+        if (p.endsWith(".js")) return "text/javascript";
+        if (p.endsWith(".css")) return "text/css";
+        if (p.endsWith(".json")) return "application/json";
+        if (p.endsWith(".png")) return "image/png";
+        if (p.endsWith(".svg")) return "image/svg+xml";
+        if (p.endsWith(".ttf")) return "font/ttf";
+        if (p.endsWith(".woff2")) return "font/woff2";
+        return "application/octet-stream";
+    }
 
-        LinearLayout.LayoutParams wide = new LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT,
-                LinearLayout.LayoutParams.WRAP_CONTENT);
-        Button start = new Button(this);
-        start.setText("▶  Старт");
-        start.setTextSize(22);
-        start.setTextColor(0xFFFFFFFF);
-        start.setBackgroundColor(FreebieService.GREEN);
-        start.setPadding(0, 36, 0, 36);
-        start.setOnClickListener(v -> startCollecting());
-        root.addView(start, wide);
+    @Override
+    protected void onSaveInstanceState(Bundle out) {
+        super.onSaveInstanceState(out);
+        web.saveState(out);
+    }
 
-        TextView help = new TextView(this);
-        help.setTextSize(14);
-        help.setPadding(0, 48, 0, 0);
-        help.setText("«Старт» показывает панель поверх экрана, запускает сбор и открывает Obelisk Miner. "
-                + "Раз в минуту приложение заходит в магазин и забирает Freebie Pack, если он готов.\n\n"
-                + "На панели: ▶/■ — пауза и продолжение, ✕ — остановить и убрать панель (до следующего «Старт»). "
-                + "Панель можно перетаскивать.\n\n"
-                + "Экран должен оставаться включённым: держите телефон на зарядке с опцией «Не выключать экран».");
-        root.addView(help);
+    @Override
+    protected void onResume() {
+        super.onResume();
+        web.evaluateJavascript("window.OT && window.OT.refresh()", null);
+        checkUpdate(false);
+    }
 
-        Button settings = new Button(this);
-        settings.setText("Настройки специальных возможностей");
-        settings.setOnClickListener(v -> startActivity(new Intent(Settings.ACTION_ACCESSIBILITY_SETTINGS)));
-        LinearLayout.LayoutParams gap = new LinearLayout.LayoutParams(wide);
-        gap.topMargin = 48;
-        root.addView(settings, gap);
+    @Override
+    protected void onActivityResult(int requestCode, int resultCode, Intent data) {
+        super.onActivityResult(requestCode, resultCode, data);
+        Uri uri = resultCode == RESULT_OK && data != null ? data.getData() : null;
+        if (requestCode == PICK_FILE && pending != null) {
+            pending.onReceiveValue(uri == null ? null : new Uri[] {uri});
+            pending = null;
+        } else if (requestCode == SAVE_FILE && uri != null && saveText != null) {
+            try (OutputStream out = getContentResolver().openOutputStream(uri, "wt")) {
+                if (out == null) {
+                    throw new IOException("нет доступа к файлу");
+                }
+                out.write(saveText.getBytes(StandardCharsets.UTF_8));
+                toast("Сохранено");
+            } catch (IOException e) {
+                toast("Не сохранилось: " + e.getMessage());
+            }
+            saveText = null;
+        }
+    }
 
-        update = new Button(this);
-        update.setText("Проверить обновление");
-        update.setOnClickListener(v -> onUpdateClick());
-        LinearLayout.LayoutParams gap2 = new LinearLayout.LayoutParams(wide);
-        gap2.topMargin = 24;
-        root.addView(update, gap2);
+    @Override
+    protected void onDestroy() {
+        web.destroy();
+        super.onDestroy();
+    }
 
-        setContentView(root);
+    private void toast(String text) {
+        ui.post(() -> Toast.makeText(this, text, Toast.LENGTH_LONG).show());
     }
 
     private boolean serviceEnabled() {
@@ -93,60 +174,45 @@ public class MainActivity extends Activity {
         return !TextUtils.isEmpty(list) && list.contains(getPackageName() + "/");
     }
 
-    private void startCollecting() {
+    private String status(String error) {
+        FreebieService service = FreebieService.instance;
+        boolean enabled = serviceEnabled() && service != null;
+        boolean running = enabled && service.collecting();
+        return "{\"enabled\":" + enabled + ",\"running\":" + running
+                + (error == null ? "" : ",\"error\":\"" + error + "\"") + "}";
+    }
+
+    private String startCollecting() {
         FreebieService service = FreebieService.instance;
         if (!serviceEnabled() || service == null) {
-            Toast.makeText(this, "Сначала включите службу «Freebie Collector»", Toast.LENGTH_LONG).show();
-            startActivity(new Intent(Settings.ACTION_ACCESSIBILITY_SETTINGS));
-            return;
+            ui.post(() -> startActivity(new Intent(Settings.ACTION_ACCESSIBILITY_SETTINGS)));
+            return status("disabled");
         }
         service.launch();
-        Intent game = getPackageManager().getLaunchIntentForPackage(Collector.GAME);
-        if (game != null) {
-            startActivity(game);
-        } else {
-            Toast.makeText(this, "Сбор запущен. Откройте Obelisk Miner.", Toast.LENGTH_LONG).show();
-        }
-        finishAndRemoveTask();
+        ui.post(() -> {
+            Intent game = getPackageManager().getLaunchIntentForPackage(Collector.GAME);
+            if (game != null) {
+                startActivity(game);
+            } else {
+                toast("Сбор запущен. Откройте Obelisk Miner.");
+            }
+        });
+        return status(null);
     }
 
-    @Override
-    protected void onResume() {
-        super.onResume();
-        boolean on = serviceEnabled() && FreebieService.instance != null;
-        state.setText(on ? "Служба включена ✓" : "Служба выключена — включите её в настройках (кнопка внизу)");
-        checkUpdate(false);
-    }
-
-    private void onUpdateClick() {
-        if (available == null) {
-            checkUpdate(true);
-            return;
-        }
+    private void install() {
         if (!getPackageManager().canRequestPackageInstalls()) {
-            Toast.makeText(this, "Разрешите установку из этого приложения и вернитесь назад", Toast.LENGTH_LONG).show();
+            toast("Разрешите установку из этого приложения и вернитесь назад");
             startActivity(new Intent(Settings.ACTION_MANAGE_UNKNOWN_APP_SOURCES, Uri.parse("package:" + getPackageName())));
             return;
         }
-        update.setEnabled(false);
-        update.setText("Скачиваю " + available.name + "…");
+        toast("Скачиваю " + available.name + "…");
         new Thread(() -> {
-            String error = null;
             try {
                 Updater.install(getApplicationContext());
             } catch (Exception e) {
-                error = e.getMessage();
+                toast("Не скачалось: " + e.getMessage());
             }
-            String result = error;
-            ui.post(() -> {
-                update.setEnabled(true);
-                if (result != null) {
-                    update.setText("Обновить до " + available.name);
-                    Toast.makeText(this, "Не скачалось: " + result, Toast.LENGTH_LONG).show();
-                } else {
-                    update.setText("Установка " + available.name + "…");
-                }
-            });
         }, "update").start();
     }
 
@@ -165,13 +231,97 @@ public class MainActivity extends Activity {
             ui.post(() -> {
                 if (found != null && found.newerThan(installed)) {
                     available = found;
-                    update.setText("Обновить до " + found.name);
-                    update.setVisibility(View.VISIBLE);
+                    if (manual) {
+                        install();
+                    } else {
+                        toast("Есть версия " + found.name + ": Ещё → Проверить обновление");
+                    }
                 } else if (manual) {
-                    Toast.makeText(this, failed != null ? "Не удалось проверить: " + failed
-                            : "Установлена последняя версия", Toast.LENGTH_SHORT).show();
+                    toast(failed != null ? "Не удалось проверить: " + failed : "Установлена последняя версия");
                 }
             });
         }, "update-check").start();
+    }
+
+    final class Bridge {
+        @JavascriptInterface
+        public String version() {
+            return BuildInfo.versionName(MainActivity.this);
+        }
+
+        @JavascriptInterface
+        public String clipboard() {
+            AtomicReference<String> out = new AtomicReference<>("");
+            CountDownLatch done = new CountDownLatch(1);
+            ui.post(() -> {
+                ClipboardManager cm = (ClipboardManager) getSystemService(CLIPBOARD_SERVICE);
+                ClipData clip = cm.getPrimaryClip();
+                if (clip != null && clip.getItemCount() > 0) {
+                    CharSequence text = clip.getItemAt(0).coerceToText(MainActivity.this);
+                    out.set(text == null ? "" : text.toString());
+                }
+                done.countDown();
+            });
+            try {
+                done.await(2, TimeUnit.SECONDS);
+            } catch (InterruptedException e) {
+                Thread.currentThread().interrupt();
+            }
+            return out.get();
+        }
+
+        @JavascriptInterface
+        public String freebieStatus() {
+            return status(null);
+        }
+
+        @JavascriptInterface
+        public String freebie(String action) {
+            switch (action) {
+                case "start":
+                    return startCollecting();
+                case "background":
+                    return status("background-soon");
+                case "stop":
+                    FreebieService service = FreebieService.instance;
+                    if (service != null) {
+                        service.shutdown();
+                    }
+                    return status(null);
+                default:
+                    return status("unknown");
+            }
+        }
+
+        @JavascriptInterface
+        public String saveFile(String name, String text) {
+            ui.post(() -> {
+                saveText = text;
+                Intent save = new Intent(Intent.ACTION_CREATE_DOCUMENT);
+                save.addCategory(Intent.CATEGORY_OPENABLE);
+                save.setType("application/json");
+                save.putExtra(Intent.EXTRA_TITLE, name);
+                startActivityForResult(save, SAVE_FILE);
+            });
+            return "ok";
+        }
+
+        @JavascriptInterface
+        public String checkUpdate() {
+            ui.post(() -> {
+                if (available != null) {
+                    install();
+                } else {
+                    MainActivity.this.checkUpdate(true);
+                }
+            });
+            return "ok";
+        }
+
+        @JavascriptInterface
+        public String accessibility() {
+            ui.post(() -> startActivity(new Intent(Settings.ACTION_ACCESSIBILITY_SETTINGS)));
+            return "ok";
+        }
     }
 }
