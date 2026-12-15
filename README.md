@@ -19,6 +19,6 @@ Android-помощник для Idle Obelisk Miner: плавающая пане�
 
 ## Сборка
 
-- `node --test web/test/` — тесты интерфейса (переводы, разбор выгрузки, хранилище)
+- `node --test web/test/*.test.js` — тесты интерфейса (переводы, разбор выгрузки, хранилище)
 - `./gradlew :core:test` — логика сбора и распознавания, тесты на JVM без телефона
 - APK собирается в GitHub Actions; релиз — тег `vX.Y`, совпадающий с `appVersionName` в `gradle.properties`
