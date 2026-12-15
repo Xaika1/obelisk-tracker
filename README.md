@@ -1,6 +1,6 @@
-# Freebie Collector
+# Obelisk Tracker
 
-Android-помощник для Idle Obelisk Miner: плавающая панель поверх игры, раз в минуту забирает Freebie Pack в магазине.
+Помощник для Idle Obelisk Miner: трекер прогресса по выгрузке EXPORTSTATS и автосбор Freebie Pack (плавающая панель поверх игры).
 
 ## Установка
 
