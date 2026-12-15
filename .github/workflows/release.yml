@@ -39,8 +39,16 @@ jobs:
           SIGNING_KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
         run: |
           ./gradlew :app:assembleRelease --console=plain
-          cp app/build/outputs/apk/release/app-release.apk freebie_col.apk
-          "$ANDROID_HOME"/build-tools/$(ls "$ANDROID_HOME"/build-tools | sort -V | tail -1)/apksigner verify --print-certs freebie_col.apk | grep -E 'Signer #1 certificate (DN|SHA-256)'
+          cp app/build/outputs/apk/release/app-release.apk app.apk
+      - name: Check signature
+        run: |
+          signer=$(find "$ANDROID_HOME/build-tools" -name apksigner -type f | sort -V | tail -1)
+          echo "apksigner: $signer"
+          "$signer" verify --print-certs app.apk | tee signer.txt
+          grep -q "certificate SHA-256 digest: $CERT_SHA256" signer.txt
+          mv app.apk freebie_col.apk
+        env:
+          CERT_SHA256: b26636e73e8a6e4f88ad2e909454bb2037043eb881e58629d836fbd6b8e9a76b
       - name: Publish
         env:
           GH_TOKEN: ${{ github.token }}
