@@ -42,6 +42,12 @@ android {
     }
 
     signingConfigs {
+        getByName("debug") {
+            storeFile = file("dev-debug.p12")
+            storePassword = "android"
+            keyAlias = "dev"
+            keyPassword = "android"
+        }
         create("release") {
             val store = System.getenv("SIGNING_STORE_FILE")
             if (store != null) {
