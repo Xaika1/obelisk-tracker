@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">Freebie Collector</string>
+    <string name="app_name">Obelisk Tracker</string>
     <string name="service_desc">Показывает кнопку ▶/■ поверх экрана. Когда включено, раз в минуту снимает экран Obelisk Miner, находит в магазине Freebie Pack и нажимает Claim. Ничего другого не нажимает.</string>
 </resources>

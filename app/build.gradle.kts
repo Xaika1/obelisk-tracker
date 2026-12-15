@@ -54,7 +54,13 @@ android {
     }
 
     buildTypes {
+        debug {
+            applicationIdSuffix = ".dev"
+            versionNameSuffix = "-dev"
+            manifestPlaceholders["appLabel"] = "Obelisk dev"
+        }
         release {
+            manifestPlaceholders["appLabel"] = "@string/app_name"
             isMinifyEnabled = false
             if (System.getenv("SIGNING_STORE_FILE") != null) {
                 signingConfig = signingConfigs.getByName("release")
