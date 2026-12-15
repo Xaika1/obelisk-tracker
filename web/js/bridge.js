@@ -43,6 +43,15 @@ export const bridge = {
     a.click();
     setTimeout(() => URL.revokeObjectURL(a.href), 1000);
   },
+  takePending() {
+    return call('takePending');
+  },
+  importDone(ok) {
+    return call('importDone', !!ok);
+  },
+  exportStats() {
+    return call('exportStats');
+  },
   checkUpdate() {
     return call('checkUpdate');
   },

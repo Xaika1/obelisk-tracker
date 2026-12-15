@@ -52,13 +52,13 @@ function applySettings() {
   root.style.setProperty('--scale', String(s.size / 100));
 }
 
-function importText(text) {
+function importText(text, source = 'manual') {
   const result = parse(text, state.schema);
   if (!result.ok) {
     toast(tr('data.error.' + result.error), 'error');
     return false;
   }
-  const { added } = state.store.addSnapshot(result.export, 'manual');
+  const { added } = state.store.addSnapshot(result.export, source);
   if (!added) toast(tr('data.same'));
   else if (result.problems.length) toast(tr('data.warn.fields', { n: result.problems.length }), 'warn');
   else toast(tr('data.added'));
@@ -78,6 +78,25 @@ async function importClipboard() {
     return;
   }
   importText(text);
+}
+
+function checkPending() {
+  const text = bridge.takePending();
+  if (text === null || text === undefined) return;
+  const ok = text.trim() ? importText(text, 'bot') : (toast(tr('data.error.empty'), 'error'), false);
+  bridge.importDone(ok);
+}
+
+function exportStats() {
+  const status = bridge.freebieStatus();
+  if (!status || !status.enabled) {
+    importClipboard();
+    return;
+  }
+  const res = bridge.exportStats();
+  if (res === 'started') toast(tr('export.started'));
+  else if (res === 'busy') toast(tr('export.busy'), 'warn');
+  else importClipboard();
 }
 
 function pickFile(onText) {
@@ -269,7 +288,7 @@ function render() {
   const header = document.getElementById('header');
   header.replaceChildren(
     h('div', { class: 'brand' }, tr('app.title')),
-    h('button', { class: 'btn primary small-btn', onclick: importClipboard, title: tr('action.import') }, 'EXPORTSTATS'),
+    h('button', { class: 'btn primary small-btn', onclick: exportStats, title: tr('action.import') }, 'EXPORTSTATS'),
   );
   const main = document.getElementById('main');
   const top = main.scrollTop;
@@ -294,7 +313,8 @@ async function start() {
   applySettings();
   [state.game, state.schema] = await Promise.all([loadJson('data/game.json'), loadJson('data/exportstats.schema.json')]);
   render();
-  window.OT = { importText, refresh: render };
+  window.OT = { importText, refresh: render, checkPending };
+  checkPending();
   document.addEventListener('visibilitychange', () => { if (!document.hidden) render(); });
 }
 

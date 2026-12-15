@@ -2,6 +2,7 @@ package com.xaika.freebie;
 
 import android.accessibilityservice.AccessibilityService;
 import android.accessibilityservice.GestureDescription;
+import android.content.Intent;
 import android.content.SharedPreferences;
 import android.graphics.Bitmap;
 import android.graphics.BitmapFactory;
@@ -51,6 +52,8 @@ public class FreebieService extends AccessibilityService implements Collector.De
     private SharedPreferences prefs;
     private File logFile;
     private Collector collector;
+    private Exporter exporter;
+    private volatile boolean exporting;
     private WindowManager wm;
     private View panel;
     private TextView button;
@@ -75,6 +78,9 @@ public class FreebieService extends AccessibilityService implements Collector.De
         try {
             collector = new Collector(this, this, asset("store_button.png"), asset("store_screen.png"),
                     asset("freebie_label.png"), asset("freebie_ready.png"));
+            exporter = new Exporter(this, new Exporter.Templates(asset("export_menu_button.png"), asset("export_close.png"),
+                    asset("export_options.png"), asset("export_codes.png"), asset("export_submit.png"),
+                    asset("export_typed.png"), asset("export_done.png")));
         } catch (Exception e) {
             throw new IllegalStateException(e);
         }
@@ -118,6 +124,53 @@ public class FreebieService extends AccessibilityService implements Collector.De
                 log("панель не показалась после " + PANEL_RETRIES + " попыток: " + e);
             }
         }
+    }
+
+    boolean exporting() {
+        return exporting;
+    }
+
+    boolean exportStats(boolean openGame) {
+        if (exporting || exporter == null) {
+            return false;
+        }
+        exporting = true;
+        new Thread(() -> {
+            boolean wasRunning = collector.isRunning();
+            try {
+                if (wasRunning) {
+                    collector.halt();
+                }
+                if (openGame || !Collector.GAME.equals(activePackage())) {
+                    Intent game = getPackageManager().getLaunchIntentForPackage(Collector.GAME);
+                    if (game == null) {
+                        status("выгрузка: игра не установлена");
+                        return;
+                    }
+                    game.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+                    startActivity(game);
+                    sleep(4_000);
+                }
+                status("EXPORTSTATS…");
+                Exporter.Result r = exporter.run();
+                status(r.ok ? "выгрузка: читаю буфер" : "выгрузка не удалась: " + r.message);
+                if (r.ok) {
+                    startActivity(new Intent(this, MainActivity.class).setAction(MainActivity.IMPORT)
+                            .putExtra(MainActivity.BACK, !openGame).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK));
+                }
+            } catch (InterruptedException e) {
+                Thread.currentThread().interrupt();
+            } catch (Throwable t) {
+                log("выгрузка: ошибка " + t);
+                status("выгрузка не удалась");
+            } finally {
+                exporting = false;
+                if (wasRunning) {
+                    collector.start();
+                }
+            }
+        }, "export").start();
+        return true;
     }
 
     void shutdown() {
@@ -226,6 +279,16 @@ public class FreebieService extends AccessibilityService implements Collector.De
         text.setPadding(dp(8), 0, 0, 0);
         text.setText("Freebie: выкл");
         root.addView(text);
+
+        TextView exportButton = new TextView(this);
+        exportButton.setText("⇩");
+        exportButton.setTextSize(20);
+        exportButton.setTextColor(0xFFFFFFFF);
+        exportButton.setGravity(Gravity.CENTER);
+        exportButton.setContentDescription("EXPORTSTATS");
+        exportButton.setPadding(dp(10), 0, 0, 0);
+        exportButton.setOnClickListener(v -> exportStats(false));
+        root.addView(exportButton, new LinearLayout.LayoutParams(dp(34), dp(44)));
 
         TextView closeButton = new TextView(this);
         closeButton.setText("✕");

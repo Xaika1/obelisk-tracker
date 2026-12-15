@@ -33,6 +33,8 @@ import java.util.concurrent.atomic.AtomicReference;
 
 public class MainActivity extends Activity {
     static final String HOST = "appassets.androidplatform.net";
+    static final String IMPORT = "com.xaika.freebie.IMPORT";
+    static final String BACK = "back";
     static final String START = "https://" + HOST + "/web/index.html";
     private static final int PICK_FILE = 1;
     private static final int SAVE_FILE = 2;
@@ -43,6 +45,9 @@ public class MainActivity extends Activity {
     private String saveText;
     private Release available;
     private String safe = "0px,0px,0px,0px";
+    private boolean importWanted;
+    private boolean returnToGame;
+    private volatile String pendingImport;
 
     @Override
     protected void onCreate(Bundle saved) {
@@ -102,6 +107,51 @@ public class MainActivity extends Activity {
         if (web.getUrl() == null) {
             web.loadUrl(START);
         }
+        importWanted = saved == null && IMPORT.equals(getIntent().getAction());
+        returnToGame = importWanted && getIntent().getBooleanExtra(BACK, false);
+    }
+
+    @Override
+    protected void onNewIntent(Intent intent) {
+        super.onNewIntent(intent);
+        setIntent(intent);
+        if (IMPORT.equals(intent.getAction())) {
+            importWanted = true;
+            returnToGame = intent.getBooleanExtra(BACK, false);
+            if (hasWindowFocus()) {
+                takeClipboard();
+            }
+        }
+    }
+
+    @Override
+    public void onWindowFocusChanged(boolean hasFocus) {
+        super.onWindowFocusChanged(hasFocus);
+        if (hasFocus && importWanted) {
+            takeClipboard();
+        }
+    }
+
+    private void takeClipboard() {
+        importWanted = false;
+        ClipboardManager cm = (ClipboardManager) getSystemService(CLIPBOARD_SERVICE);
+        ClipData clip = cm.getPrimaryClip();
+        String text = "";
+        if (clip != null && clip.getItemCount() > 0) {
+            CharSequence c = clip.getItemAt(0).coerceToText(this);
+            text = c == null ? "" : c.toString();
+        }
+        pendingImport = text;
+        web.evaluateJavascript("window.OT && window.OT.checkPending()", null);
+    }
+
+    private void backToGame() {
+        ui.postDelayed(() -> {
+            Intent game = getPackageManager().getLaunchIntentForPackage(Collector.GAME);
+            if (game != null) {
+                startActivity(game);
+            }
+        }, 1_500);
     }
 
     private void applySafe() {
@@ -285,6 +335,31 @@ public class MainActivity extends Activity {
                 Thread.currentThread().interrupt();
             }
             return out.get();
+        }
+
+        @JavascriptInterface
+        public String takePending() {
+            String text = pendingImport;
+            pendingImport = null;
+            return text;
+        }
+
+        @JavascriptInterface
+        public String importDone(boolean ok) {
+            if (ok && returnToGame) {
+                returnToGame = false;
+                ui.post(MainActivity.this::backToGame);
+            }
+            return "ok";
+        }
+
+        @JavascriptInterface
+        public String exportStats() {
+            FreebieService service = FreebieService.instance;
+            if (!serviceEnabled() || service == null) {
+                return "disabled";
+            }
+            return service.exportStats(true) ? "started" : "busy";
         }
 
         @JavascriptInterface
