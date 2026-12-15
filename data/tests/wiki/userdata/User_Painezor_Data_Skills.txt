@@ -1,0 +1,9 @@
+{| class="wikitable ve-only" id="skills"
+! source_id !! json_index !! image !! base_cap !! cost !! obeliskreq !! parent !! column !! row !! recommended !! wikirecommended !! effect !! note
+|-
+| Lucky Strikes || 0 || [[File:Lucky Strikes.png]] || 1 || 1 || 4 || Lucky Strikes || 5 || 1 || false || false || Pickaxe Crit Chance +5%<br>Pickaxe Crit Damage +15% || 
+|-
+| Bigger Blasts || 1 || [[File:Bigger Blasts.png]] || 1 || 1 ||  || Lucky Strikes || 3 || 2 || false || false || Bomb Damage +25% || 
+|-
+| Ore Efficiency || 2 || [[File:Ore Efficiency.png]] || 1 || 1 ||  || Lucky Strikes || 7 || 2 || false || false || Double Craft Chance +5% || 
+|}

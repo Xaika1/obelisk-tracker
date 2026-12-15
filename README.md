@@ -8,6 +8,15 @@ Android-помощник для Idle Obelisk Miner: плавающая пане�
 
 Новые версии приложение находит само: кнопка «Обновить до …» на главном экране.
 
+## Данные игры
+
+`web/data/game.json` собирается из [вики игры](https://shminer.miraheze.org) (CC BY-NC-SA 4.0): миры, зоны, руды, карты (цены позолоты, эффекты), дерево навыков; у каждого пункта — мир, где он открывается.
+
+- `python3 data/collect.py <копия вики/_data> web/data/game.json` — пересобрать данные
+- `data/exportstats.schema.json` — схема выгрузки EXPORTSTATS: имена полей, тип, длины массивов, без значений
+- `python3 data/synth.py` — синтетические выгрузки по профилям прогресса (`start`, `world2`, `world2-late`, `world3`, `world4`) в `data/fixtures/exports/`
+- `python3 -m unittest discover -s data/tests` — тесты; настоящие выгрузки проверяются только локально (папка `../exports` или `OBELISK_EXPORTS`)
+
 ## Сборка
 
 - `./gradlew :core:test` — логика сбора и распознавания, тесты на JVM без телефона

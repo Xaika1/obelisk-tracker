@@ -1,0 +1,175 @@
+{| class="wikitable ve-only" id="ore"
+! Ore !! Floors !! Effect
+|-
+| Tin || 1-2 || 
+|-
+| Copper || 1-4 || 
+|-
+| Mithril || 3-6 || 
+|-
+| Adamant || 5-8 || 
+|-
+| Runite || 7-10 || 
+|-
+| Citrine || 9-12 || 
+|-
+| Amethyst || 11-14 || 
+|-
+| Topaz || 13-16 || 
+|-
+| Obsidian || 15-18 || 
+|-
+| Demonite || 17-18 || 
+|-
+| VR-Tin || 19-20 || 
+|-
+| VR-Amethyst || 19-22 || 
+|-
+| VR-Demonite || 21-24 || 
+|-
+| VR-ERROR || 23-24 || 
+|-
+| Lunarium || 25-26 || 
+|-
+| Earth-C-137 || 25-28 || 
+|-
+| Meteorite || 27-30 || 
+|-
+| Singularity || 29-30 || 
+|-
+| Halium || 31-32 || 
+|-
+| Blasphemite || 31-34 || 
+|-
+| Angelite || 33-36 || 
+|-
+| Elysium || 35-36 || 
+|-
+| Enemite || 37-38 || 
+|-
+| Beepboopium || 37-40 || 
+|-
+| Radion-73 || 39-42 || 
+|-
+| Cranium || 41-42 || 
+|-
+| Lapis || 43-44 || Super crit+ only
+|-
+| Quartz || 43-46 || Damage -50%
+|-
+| Glacialite || 45-48 || Bomb Damage -75%
+|-
+| Twinklestone || 47-48 || Health +200%
+|-
+| Sandcasium || 49-50 || Bomb Damage -75%
+|-
+| Clamite || 49-52 || Super crit+ only
+|-
+| Thunderstone || 51-54 || Damage -60%
+|-
+| Crabrock || 53-54 || Health +300%
+|-
+| Hailstone || 55-56 || Ultra crit+ only
+|-
+| Frostbite || 55-58 || Ultra crit+ only
+|-
+| Icebloom || 57-60 || Health +300%
+|-
+| Pinguinus || 59-60 || Health +400%
+|-
+| Macawrock || 61-62 || Bomb Damage -85%
+|-
+| Cocore || 61-64 || Ultra crit+ only
+|-
+| Rafflenium || 63-66 || Health +500%
+|-
+| Carnivorian || 65-66 || Rainbow multi 0.5x
+|-
+| Infernite || 67-68 || Bomb recharge 0.4x
+|-
+| Blood-Onyx || 67-70 || Damage -70%
+|-
+| Cyrogem || 69-72 || Golden floor =50%
+|-
+| Pinnaclite || 71-72 || Game speed -25%
+|-
+| Omeletite || 73-74 || Health +600%
+|-
+| Resinite || 73-76 || Ultra crit+ only
+|-
+| Impactium || 75-78 || Golden floor =50%
+|-
+| Tricerastone || 77-78 || Health +800%
+|-
+| Duelysium || 79-80 || Ultra crit+ only
+|-
+| Arcusite || 79-82 || Bomb recharge 0.3x
+|-
+| Phalanxite || 81-84 || Golden floor =45%
+|-
+| Guardium || 83-84 || Damage -85%
+|-
+| Cognite || 85-87 || Rainbow multi 0.5x
+|-
+| Telophite || 85-89 || Omega crit+ only
+|-
+| Steamstone || 87-90 || Golden Floor =40%
+|-
+| Equinine || 89-90 || Game speed -25%
+|-
+| Dynamite || 91-92 || Game speed -25%
+|-
+| Genevium || 91-94 || Golden floor =45%
+|-
+| Manhattite || 93-96 || Omega Crit+ only
+|-
+| Rationium || 95-96 || Health +800%
+|-
+| Vaporium || 97-98 || Game speed -25%
+|-
+| Palmite || 97-100 || Health +800%
+|-
+| Ransomite || 99-102 || Golden floor =40%
+|-
+| MVPD-1988 || 101-102 || Rainbow multi 0.4x
+|-
+| Chronite || 103-104 || Bomb recharge 0.35x
+|-
+| Hattium || 103-106 || Portal chance 0.4x
+|-
+| Pishalvite || 105-108 || Golden floor =40%
+|-
+| Teatimium || 107-108 || Item buff drain 2x
+|-
+| Rumium || 109-110 || Rainbow multi 0.4x
+|-
+| Anchorium || 109-112 || Freebie rate 0.4x
+|-
+| Mateyum || 111-114 || Golden floor =35%
+|-
+| Hookite || 113-114 || Lootbug spawn 0.35x
+|-
+| Carpetite || 115-116 || G.Ore Multi 0.5x
+|-
+| Djinnium || 115-118 || Fuel depletion 2x
+|-
+| Sinbadium || 117-120 || Golden floor =30%
+|-
+| Turbanite || 119-120 || Game speed -30%
+|-
+| Carriagum || 121-122 || Health +800%
+|-
+| Crystal-Rose || 121-124 || Game Speed -40%
+|-
+| Frogstone || 123-126 || Prismatic Chance -15%
+|-
+| Slipperite || 125-126 || Bomb recharge 0.35x
+|-
+| Jellystone || 127-128 || Health +800%
+|-
+| Lollipopite || 127-130 || Golden floor =30%
+|-
+| Mintium || 129-132 || Portal chance 0.4x
+|-
+| Neopolium || 131-132 || Freebie rate 0.4x
+|}

@@ -1,0 +1,8340 @@
+{
+ "cards": {
+  "Archaeology": [
+   {
+    "effects": {
+     "gilded": "20%",
+     "infernal": "Loot Mod Gain +10%",
+     "polychrome": "35-50%",
+     "standard": "-10% Health, +10% Exp/Loot"
+    },
+    "gild": {
+     "gems": 1000.0,
+     "gold": 25000000.0,
+     "pp": 500000000.0
+    },
+    "name": "Tier 1 Dirt",
+    "world": null
+   },
+   {
+    "effects": {
+     "gilded": "20%",
+     "infernal": "Arch Experience Gain +12%",
+     "polychrome": "35-50%",
+     "standard": "-10% Health, +10% Exp/Loot"
+    },
+    "gild": {
+     "gems": 1125.0,
+     "gold": 25000000.0,
+     "pp": 500000000.0
+    },
+    "name": "Tier 2 Dirt",
+    "world": null
+   },
+   {
+    "effects": {
+     "gilded": "20%",
+     "infernal": "Fragment Gain +8%",
+     "polychrome": "35-50%",
+     "standard": "-10% Health, +10% Exp/Loot"
+    },
+    "gild": {
+     "gems": 1250.0,
+     "gold": 25000000.0,
+     "pp": 500000000.0
+    },
+    "name": "Tier 3 Dirt",
+    "world": null
+   },
+   {
+    "effects": {
+     "gilded": "20%",
+     "infernal": "Gleaming Floor Multi +10%",
+     "polychrome": "35-50%",
+     "standard": "-10% Health, +10% Exp/Loot"
+    },
+    "gild": {
+     "gems": 3625.0,
+     "gold": 25000000.0,
+     "pp": 500000000.0
+    },
+    "name": "Tier 4 Dirt",
+    "world": null
+   },
+   {
+    "effects": {
+     "gilded": "20%",
+     "infernal": "Arch Crit Damage +6%",
+     "polychrome": "35-50%",
+     "standard": "-10% Health, +10% Exp/Loot"
+    },
+    "gild": {
+     "gems": 1375.0,
+     "gold": 25000000.0,
+     "pp": 500000000.0
+    },
+    "name": "Tier 1 Common",
+    "world": null
+   },
+   {
+    "effects": {
+     "gilded": "20%",
+     "infernal": "Arch Super Crit Damage +7%",
+     "polychrome": "35-50%",
+     "standard": "-10% Health, +10% Exp/Loot"
+    },
+    "gild": {
+     "gems": 1500.0,
+     "gold": 25000000.0,
+     "pp": 500000000.0
+    },
+    "name": "Tier 2 Common",
+    "world": null
+   },
+   {
+    "effects": {
+     "gilded": "20%",
+     "infernal": "Arch Ultra Crit Damage +8%",
+     "polychrome": "35-50%",
+     "standard": "-10% Health, +10% Exp/Loot"
+    },
+    "gild": {
+     "gems": 1625.0,
+     "gold": 25000000.0,
+     "pp": 500000000.0
+    },
+    "name": "Tier 3 Common",
+    "world": null
+   },
+   {
+    "effects": {
+     "gilded": "20%",
+     "infernal": "All Arch Crit Chances 1.5%",
+     "polychrome": "35-50%",
+     "standard": "-10% Health, +10% Exp/Loot"
+    },
+    "gild": {
+     "gems": 3750.0,
+     "gold": 25000000.0,
+     "pp": 500000000.0
+    },
+    "name": "Tier 4 Common",
+    "world": null
+   },
+   {
+    "effects": {
+     "gilded": "20%",
+     "infernal": "Crosshair Auto-Tap +5%",
+     "polychrome": "35-50%",
+     "standard": "-10% Health, +10% Exp/Loot"
+    },
+    "gild": {
+     "gems": 1750.0,
+     "gold": 25000000.0,
+     "pp": 500000000.0
+    },
+    "name": "Tier 1 Rare",
+    "world": null
+   },
+   {
+    "effects": {
+     "gilded": "20%",
+     "infernal": "Arch Flat Damage +20",
+     "polychrome": "35-50%",
+     "standard": "-10% Health, +10% Exp/Loot"
+    },
+    "gild": {
+     "gems": 1875.0,
+     "gold": 25000000.0,
+     "pp": 500000000.0
+    },
+    "name": "Tier 2 Rare",
+    "world": null
+   },
+   {
+    "effects": {
+     "gilded": "20%",
+     "infernal": "Armor Pen +40%",
+     "polychrome": "35-50%",
+     "standard": "-10% Health, +10% Exp/Loot"
+    },
+    "gild": {
+     "gems": 2000.0,
+     "gold": 25000000.0,
+     "pp": 500000000.0
+    },
+    "name": "Tier 3 Rare",
+    "world": null
+   },
+   {
+    "effects": {
+     "gilded": "20%",
+     "infernal": "Loot Mod Gain +8%",
+     "polychrome": "35-50%",
+     "standard": "-10% Health, +10% Exp/Loot"
+    },
+    "gild": {
+     "gems": 3875.0,
+     "gold": 25000000.0,
+     "pp": 500000000.0
+    },
+    "name": "Tier 4 Rare",
+    "world": null
+   },
+   {
+    "effects": {
+     "gilded": "20%",
+     "infernal": "Gold Crosshair Multi +20%",
+     "polychrome": "35-50%",
+     "standard": "-10% Health, +10% Exp/Loot"
+    },
+    "gild": {
+     "gems": 2125.0,
+     "gold": 25000000.0,
+     "pp": 500000000.0
+    },
+    "name": "Tier 1 Epic",
+    "world": null
+   },
+   {
+    "effects": {
+     "gilded": "20%",
+     "infernal": "Arch Super Crit Chance +4%",
+     "polychrome": "35-50%",
+     "standard": "-10% Health, +10% Exp/Loot"
+    },
+    "gild": {
+     "gems": 2250.0,
+     "gold": 25000000.0,
+     "pp": 500000000.0
+    },
+    "name": "Tier 2 Epic",
+    "world": null
+   },
+   {
+    "effects": {
+     "gilded": "20%",
+     "infernal": "Max Stamina +5%",
+     "polychrome": "35-50%",
+     "standard": "-10% Health, +10% Exp/Loot"
+    },
+    "gild": {
+     "gems": 2375.0,
+     "gold": 25000000.0,
+     "pp": 500000000.0
+    },
+    "name": "Tier 3 Epic",
+    "world": null
+   },
+   {
+    "effects": {
+     "gilded": "20%",
+     "infernal": "Arch Crit Damage +10%",
+     "polychrome": "35-50%",
+     "standard": "-10% Health, +10% Exp/Loot"
+    },
+    "gild": {
+     "gems": 4000.0,
+     "gold": 25000000.0,
+     "pp": 500000000.0
+    },
+    "name": "Tier 4 Epic",
+    "world": null
+   },
+   {
+    "effects": {
+     "gilded": "20%",
+     "infernal": "Fragment Gain +4%",
+     "polychrome": "35-50%",
+     "standard": "-10% Health, +10% Exp/Loot"
+    },
+    "gild": {
+     "gems": 2500.0,
+     "gold": 25000000.0,
+     "pp": 500000000.0
+    },
+    "name": "Tier 1 Legendary",
+    "world": null
+   },
+   {
+    "effects": {
+     "gilded": "20%",
+     "infernal": "Golden Crosshair Chance +5%",
+     "polychrome": "35-50%",
+     "standard": "-10% Health, +10% Exp/Loot"
+    },
+    "gild": {
+     "gems": 2625.0,
+     "gold": 25000000.0,
+     "pp": 500000000.0
+    },
+    "name": "Tier 2 Legendary",
+    "world": null
+   },
+   {
+    "effects": {
+     "gilded": "20%",
+     "infernal": "Flat Armor Pen +40",
+     "polychrome": "35-50%",
+     "standard": "-10% Health, +10% Exp/Loot"
+    },
+    "gild": {
+     "gems": 2750.0,
+     "gold": 25000000.0,
+     "pp": 500000000.0
+    },
+    "name": "Tier 3 Legendary",
+    "world": null
+   },
+   {
+    "effects": {
+     "gilded": "20%",
+     "infernal": "Flat Maximum Stamina +20",
+     "polychrome": "35-50%",
+     "standard": "-10% Health, +10% Exp/Loot"
+    },
+    "gild": {
+     "gems": 4125.0,
+     "gold": 25000000.0,
+     "pp": 500000000.0
+    },
+    "name": "Tier 4 Legendary",
+    "world": null
+   },
+   {
+    "effects": {
+     "gilded": "20%",
+     "infernal": "Gleaming Floor Chance +1.3%",
+     "polychrome": "35-50%",
+     "standard": "-10% Health, +10% Exp/Loot"
+    },
+    "gild": {
+     "gems": 2875.0,
+     "gold": 25000000.0,
+     "pp": 500000000.0
+    },
+    "name": "Tier 1 Mythic",
+    "world": null
+   },
+   {
+    "effects": {
+     "gilded": "20%",
+     "infernal": "Loot Mod Chance +0.8%",
+     "polychrome": "35-50%",
+     "standard": "-10% Health, +10% Exp/Loot"
+    },
+    "gild": {
+     "gems": 3000.0,
+     "gold": 25000000.0,
+     "pp": 500000000.0
+    },
+    "name": "Tier 2 Mythic",
+    "world": null
+   },
+   {
+    "effects": {
+     "gilded": "20%",
+     "infernal": "Stamina Mod Chance +0.7%",
+     "polychrome": "35-50%",
+     "standard": "-10% Health, +10% Exp/Loot"
+    },
+    "gild": {
+     "gems": 3125.0,
+     "gold": 25000000.0,
+     "pp": 500000000.0
+    },
+    "name": "Tier 3 Mythic",
+    "world": null
+   },
+   {
+    "effects": {
+     "gilded": "20%",
+     "infernal": "Ability Instacharge +1%",
+     "polychrome": "35-50%",
+     "standard": "-10% Health, +10% Exp/Loot"
+    },
+    "gild": {
+     "gems": 4250.0,
+     "gold": 25000000.0,
+     "pp": 500000000.0
+    },
+    "name": "Tier 4 Mythic",
+    "world": null
+   },
+   {
+    "effects": {
+     "gilded": "20%",
+     "infernal": "Arch Damage +10%",
+     "polychrome": "35-50%",
+     "standard": "-10% Health, +10% Exp/Loot"
+    },
+    "gild": {
+     "gems": 3250.0,
+     "gold": 25000000.0,
+     "pp": 500000000.0
+    },
+    "name": "Tier 1 Divine",
+    "world": null
+   },
+   {
+    "effects": {
+     "gilded": "20%",
+     "infernal": "Gleaming Floor Chance +1.25%",
+     "polychrome": "35-50%",
+     "standard": "-10% Health, +10% Exp/Loot"
+    },
+    "gild": {
+     "gems": 3375.0,
+     "gold": 25000000.0,
+     "pp": 500000000.0
+    },
+    "name": "Tier 2 Divine",
+    "world": null
+   },
+   {
+    "effects": {
+     "gilded": "20%",
+     "infernal": "Stamina Mod Gain +1",
+     "polychrome": "35-50%",
+     "standard": "-10% Health, +10% Exp/Loot"
+    },
+    "gild": {
+     "gems": 3500.0,
+     "gold": 25000000.0,
+     "pp": 500000000.0
+    },
+    "name": "Tier 3 Divine",
+    "world": null
+   },
+   {
+    "effects": {
+     "gilded": "20%",
+     "infernal": "All Mod Chances +0.5%",
+     "polychrome": "35-50%",
+     "standard": "-10% Health, +10% Exp/Loot"
+    },
+    "gild": {
+     "gems": 4375.0,
+     "gold": 25000000.0,
+     "pp": 500000000.0
+    },
+    "name": "Tier 4 Divine",
+    "world": null
+   }
+  ],
+  "Bars": [
+   {
+    "effects": {
+     "gilded": "2x",
+     "infernal": "+0.12x/+0.02x",
+     "polychrome": "4x-19x",
+     "standard": "Tin Bar Gain 1.50x"
+    },
+    "gild": {
+     "gems": 50.0,
+     "gold": 25000000.0,
+     "pp": 250000.0
+    },
+    "name": "Tin Bar",
+    "world": 1
+   },
+   {
+    "effects": {
+     "gilded": "2x",
+     "infernal": "+0.12x/+0.02x",
+     "polychrome": "4x-19x",
+     "standard": "Copper Bar Gain 1.50x"
+    },
+    "gild": {
+     "gems": 60.0,
+     "gold": 25000000.0,
+     "pp": 250000.0
+    },
+    "name": "Copper Bar",
+    "world": 1
+   },
+   {
+    "effects": {
+     "gilded": "2x",
+     "infernal": "+0.12x/+0.02x",
+     "polychrome": "4x-19x",
+     "standard": "Mithril Bar Gain 1.50x"
+    },
+    "gild": {
+     "gems": 70.0,
+     "gold": 25000000.0,
+     "pp": 250000.0
+    },
+    "name": "Mithril Bar",
+    "world": 1
+   },
+   {
+    "effects": {
+     "gilded": "2x",
+     "infernal": "+0.12x/+0.02x",
+     "polychrome": "4x-19x",
+     "standard": "Adamant Bar Gain 1.50x"
+    },
+    "gild": {
+     "gems": 80.0,
+     "gold": 25000000.0,
+     "pp": 250000.0
+    },
+    "name": "Adamant Bar",
+    "world": 1
+   },
+   {
+    "effects": {
+     "gilded": "2x",
+     "infernal": "+0.12x/+0.02x",
+     "polychrome": "4x-19x",
+     "standard": "Runite Bar Gain 1.50x"
+    },
+    "gild": {
+     "gems": 90.0,
+     "gold": 25000000.0,
+     "pp": 250000.0
+    },
+    "name": "Runite Bar",
+    "world": 1
+   },
+   {
+    "effects": {
+     "gilded": "2x",
+     "infernal": "+0.12x/+0.02x",
+     "polychrome": "4x-19x",
+     "standard": "Citrine Bar Gain 1.50x"
+    },
+    "gild": {
+     "gems": 100.0,
+     "gold": 25000000.0,
+     "pp": 250000.0
+    },
+    "name": "Citrine Bar",
+    "world": 1
+   },
+   {
+    "effects": {
+     "gilded": "2x",
+     "infernal": "+0.12x/+0.02x",
+     "polychrome": "4x-19x",
+     "standard": "Amethyst Bar Gain 1.50x"
+    },
+    "gild": {
+     "gems": 110.0,
+     "gold": 25000000.0,
+     "pp": 250000.0
+    },
+    "name": "Amethyst Bar",
+    "world": 1
+   },
+   {
+    "effects": {
+     "gilded": "2x",
+     "infernal": "+0.12x/+0.02x",
+     "polychrome": "4x-19x",
+     "standard": "Topaz Bar Gain 1.50x"
+    },
+    "gild": {
+     "gems": 120.0,
+     "gold": 25000000.0,
+     "pp": 250000.0
+    },
+    "name": "Topaz Bar",
+    "world": 1
+   },
+   {
+    "effects": {
+     "gilded": "2x",
+     "infernal": "+0.12x/+0.02x",
+     "polychrome": "4x-19x",
+     "standard": "Obsidian Bar Gain 1.50x"
+    },
+    "gild": {
+     "gems": 130.0,
+     "gold": 25000000.0,
+     "pp": 250000.0
+    },
+    "name": "Obsidian Bar",
+    "world": 1
+   },
+   {
+    "effects": {
+     "gilded": "2x",
+     "infernal": "+0.12x/+0.02x",
+     "polychrome": "4x-19x",
+     "standard": "Demonite Bar Gain 1.50x"
+    },
+    "gild": {
+     "gems": 140.0,
+     "gold": 25000000.0,
+     "pp": 250000.0
+    },
+    "name": "Demonite Bar",
+    "world": 1
+   },
+   {
+    "effects": {
+     "gilded": "2x",
+     "infernal": "+0.12x/+0.02x",
+     "polychrome": "4x-19x",
+     "standard": "VR-Tin Bar Gain 1.50x"
+    },
+    "gild": {
+     "gems": 150.0,
+     "gold": 25000000.0,
+     "pp": 250000.0
+    },
+    "name": "VR-Tin Bar",
+    "world": 1
+   },
+   {
+    "effects": {
+     "gilded": "2x",
+     "infernal": "+0.12x/+0.02x",
+     "polychrome": "4x-19x",
+     "standard": "VR-Amethyst Bar Gain 1.50x"
+    },
+    "gild": {
+     "gems": 160.0,
+     "gold": 25000000.0,
+     "pp": 250000.0
+    },
+    "name": "VR-Amethyst Bar",
+    "world": 1
+   },
+   {
+    "effects": {
+     "gilded": "2x",
+     "infernal": "+0.12x/+0.02x",
+     "polychrome": "4x-19x",
+     "standard": "VR-Demonite Bar Gain 1.50x"
+    },
+    "gild": {
+     "gems": 170.0,
+     "gold": 25000000.0,
+     "pp": 250000.0
+    },
+    "name": "VR-Demonite Bar",
+    "world": 1
+   },
+   {
+    "effects": {
+     "gilded": "2x",
+     "infernal": "+0.12x/+0.02x",
+     "polychrome": "4x-19x",
+     "standard": "VR-ERROR Bar Gain 1.50x"
+    },
+    "gild": {
+     "gems": 180.0,
+     "gold": 25000000.0,
+     "pp": 250000.0
+    },
+    "name": "VR-ERROR Bar",
+    "world": 1
+   },
+   {
+    "effects": {
+     "gilded": "2x",
+     "infernal": "+0.12x/+0.02x",
+     "polychrome": "4x-19x",
+     "standard": "Lunarium Bar Gain 1.50x"
+    },
+    "gild": {
+     "gems": 190.0,
+     "gold": 25000000.0,
+     "pp": 250000.0
+    },
+    "name": "Lunarium Bar",
+    "world": 1
+   },
+   {
+    "effects": {
+     "gilded": "2x",
+     "infernal": "+0.12x/+0.02x",
+     "polychrome": "4x-19x",
+     "standard": "Earth-C-137 Bar Gain 1.50x"
+    },
+    "gild": {
+     "gems": 200.0,
+     "gold": 25000000.0,
+     "pp": 250000.0
+    },
+    "name": "Earth-C-137 Bar",
+    "world": 1
+   },
+   {
+    "effects": {
+     "gilded": "2x",
+     "infernal": "+0.12x/+0.02x",
+     "polychrome": "4x-19x",
+     "standard": "Meteorite Bar Gain 1.50x"
+    },
+    "gild": {
+     "gems": 210.0,
+     "gold": 25000000.0,
+     "pp": 250000.0
+    },
+    "name": "Meteorite Bar",
+    "world": 1
+   },
+   {
+    "effects": {
+     "gilded": "2x",
+     "infernal": "+0.12x/+0.02x",
+     "polychrome": "4x-19x",
+     "standard": "Singularity Bar Gain 1.50x"
+    },
+    "gild": {
+     "gems": 220.0,
+     "gold": 25000000.0,
+     "pp": 250000.0
+    },
+    "name": "Singularity Bar",
+    "world": 1
+   },
+   {
+    "effects": {
+     "gilded": "2x",
+     "infernal": "+0.12x/+0.02x",
+     "polychrome": "4x-19x",
+     "standard": "Halium Bar Gain 1.50x"
+    },
+    "gild": {
+     "gems": 230.0,
+     "gold": 25000000.0,
+     "pp": 250000.0
+    },
+    "name": "Halium Bar",
+    "world": 1
+   },
+   {
+    "effects": {
+     "gilded": "2x",
+     "infernal": "+0.12x/+0.02x",
+     "polychrome": "4x-19x",
+     "standard": "Blasphemite Bar Gain 1.50x"
+    },
+    "gild": {
+     "gems": 240.0,
+     "gold": 25000000.0,
+     "pp": 250000.0
+    },
+    "name": "Blasphemite Bar",
+    "world": 1
+   },
+   {
+    "effects": {
+     "gilded": "2x",
+     "infernal": "+0.12x/+0.02x",
+     "polychrome": "4x-19x",
+     "standard": "Angelite Bar Gain 1.50x"
+    },
+    "gild": {
+     "gems": 250.0,
+     "gold": 25000000.0,
+     "pp": 250000.0
+    },
+    "name": "Angelite Bar",
+    "world": 1
+   },
+   {
+    "effects": {
+     "gilded": "2x",
+     "infernal": "+0.12x/+0.02x",
+     "polychrome": "4x-19x",
+     "standard": "Elysium Bar Gain 1.50x"
+    },
+    "gild": {
+     "gems": 260.0,
+     "gold": 25000000.0,
+     "pp": 250000.0
+    },
+    "name": "Elysium Bar",
+    "world": 1
+   },
+   {
+    "effects": {
+     "gilded": "2x",
+     "infernal": "+0.12x/+0.02x",
+     "polychrome": "4x-19x",
+     "standard": "Enemite Bar Gain 1.50x"
+    },
+    "gild": {
+     "gems": 270.0,
+     "gold": 25000000.0,
+     "pp": 250000.0
+    },
+    "name": "Enemite Bar",
+    "world": 1
+   },
+   {
+    "effects": {
+     "gilded": "2x",
+     "infernal": "+0.12x/+0.02x",
+     "polychrome": "4x-19x",
+     "standard": "Beepboopium Bar Gain 1.50x"
+    },
+    "gild": {
+     "gems": 280.0,
+     "gold": 25000000.0,
+     "pp": 250000.0
+    },
+    "name": "Beepboopium Bar",
+    "world": 1
+   },
+   {
+    "effects": {
+     "gilded": "2x",
+     "infernal": "+0.12x/+0.02x",
+     "polychrome": "4x-19x",
+     "standard": "Radion-73 Bar Gain 1.50x"
+    },
+    "gild": {
+     "gems": 290.0,
+     "gold": 25000000.0,
+     "pp": 250000.0
+    },
+    "name": "Radion-73 Bar",
+    "world": 1
+   },
+   {
+    "effects": {
+     "gilded": "2x",
+     "infernal": "+0.12x/+0.02x",
+     "polychrome": "4x-19x",
+     "standard": "Cranium Bar Gain 1.50x"
+    },
+    "gild": {
+     "gems": 300.0,
+     "gold": 25000000.0,
+     "pp": 250000.0
+    },
+    "name": "Cranium Bar",
+    "world": 1
+   },
+   {
+    "effects": {
+     "gilded": "2x",
+     "infernal": "+0.12x/+0.02x",
+     "polychrome": "4x-19x",
+     "standard": "Lapis Bar Gain 1.50x"
+    },
+    "gild": {
+     "gems": 310.0,
+     "gold": 25000000.0,
+     "pp": 250000.0
+    },
+    "name": "Lapis Bar",
+    "world": 2
+   },
+   {
+    "effects": {
+     "gilded": "2x",
+     "infernal": "+0.12x/+0.02x",
+     "polychrome": "4x-19x",
+     "standard": "Quartz Bar Gain 1.50x"
+    },
+    "gild": {
+     "gems": 320.0,
+     "gold": 25000000.0,
+     "pp": 250000.0
+    },
+    "name": "Quartz Bar",
+    "world": 2
+   },
+   {
+    "effects": {
+     "gilded": "2x",
+     "infernal": "+0.12x/+0.02x",
+     "polychrome": "4x-19x",
+     "standard": "Glacialite Bar Gain 1.50x"
+    },
+    "gild": {
+     "gems": 330.0,
+     "gold": 25000000.0,
+     "pp": 250000.0
+    },
+    "name": "Glacialite Bar",
+    "world": 2
+   },
+   {
+    "effects": {
+     "gilded": "2x",
+     "infernal": "+0.12x/+0.02x",
+     "polychrome": "4x-19x",
+     "standard": "Twinklestone Bar Gain 1.50x"
+    },
+    "gild": {
+     "gems": 340.0,
+     "gold": 25000000.0,
+     "pp": 250000.0
+    },
+    "name": "Twinklestone Bar",
+    "world": 2
+   },
+   {
+    "effects": {
+     "gilded": "2x",
+     "infernal": "+0.12x/+0.02x",
+     "polychrome": "4x-19x",
+     "standard": "Sandcasium Bar Gain 1.50x"
+    },
+    "gild": {
+     "gems": 350.0,
+     "gold": 25000000.0,
+     "pp": 250000.0
+    },
+    "name": "Sandcasium Bar",
+    "world": 2
+   },
+   {
+    "effects": {
+     "gilded": "2x",
+     "infernal": "+0.12x/+0.02x",
+     "polychrome": "4x-19x",
+     "standard": "Clamite Bar Gain 1.50x"
+    },
+    "gild": {
+     "gems": 360.0,
+     "gold": 25000000.0,
+     "pp": 250000.0
+    },
+    "name": "Clamite Bar",
+    "world": 2
+   },
+   {
+    "effects": {
+     "gilded": "2x",
+     "infernal": "+0.12x/+0.02x",
+     "polychrome": "4x-19x",
+     "standard": "Thunderstone Bar Gain 1.50x"
+    },
+    "gild": {
+     "gems": 370.0,
+     "gold": 25000000.0,
+     "pp": 250000.0
+    },
+    "name": "Thunderstone Bar",
+    "world": 2
+   },
+   {
+    "effects": {
+     "gilded": "2x",
+     "infernal": "+0.12x/+0.02x",
+     "polychrome": "4x-19x",
+     "standard": "Crabrock Bar Gain 1.50x"
+    },
+    "gild": {
+     "gems": 380.0,
+     "gold": 25000000.0,
+     "pp": 250000.0
+    },
+    "name": "Crabrock Bar",
+    "world": 2
+   },
+   {
+    "effects": {
+     "gilded": "2x",
+     "infernal": "+0.12x/+0.02x",
+     "polychrome": "4x-19x",
+     "standard": "Hailstone Bar Gain 1.50x"
+    },
+    "gild": {
+     "gems": 390.0,
+     "gold": 25000000.0,
+     "pp": 250000.0
+    },
+    "name": "Hailstone Bar",
+    "world": 2
+   },
+   {
+    "effects": {
+     "gilded": "2x",
+     "infernal": "+0.12x/+0.02x",
+     "polychrome": "4x-19x",
+     "standard": "Frostbite Bar Gain 1.50x"
+    },
+    "gild": {
+     "gems": 400.0,
+     "gold": 25000000.0,
+     "pp": 250000.0
+    },
+    "name": "Frostbite Bar",
+    "world": 2
+   },
+   {
+    "effects": {
+     "gilded": "2x",
+     "infernal": "+0.12x/+0.02x",
+     "polychrome": "4x-19x",
+     "standard": "Icebloom Bar Gain 1.50x"
+    },
+    "gild": {
+     "gems": 410.0,
+     "gold": 25000000.0,
+     "pp": 250000.0
+    },
+    "name": "Icebloom Bar",
+    "world": 2
+   },
+   {
+    "effects": {
+     "gilded": "2x",
+     "infernal": "+0.12x/+0.02x",
+     "polychrome": "4x-19x",
+     "standard": "Pinguinus Bar Gain 1.50x"
+    },
+    "gild": {
+     "gems": 420.0,
+     "gold": 25000000.0,
+     "pp": 250000.0
+    },
+    "name": "Pinguinus Bar",
+    "world": 2
+   },
+   {
+    "effects": {
+     "gilded": "2x",
+     "infernal": "+0.12x/+0.02x",
+     "polychrome": "4x-19x",
+     "standard": "Macawrock Bar Gain 1.50x"
+    },
+    "gild": {
+     "gems": 430.0,
+     "gold": 25000000.0,
+     "pp": 250000.0
+    },
+    "name": "Macawrock Bar",
+    "world": 2
+   },
+   {
+    "effects": {
+     "gilded": "2x",
+     "infernal": "+0.12x/+0.02x",
+     "polychrome": "4x-19x",
+     "standard": "Cocore Bar Gain 1.50x"
+    },
+    "gild": {
+     "gems": 440.0,
+     "gold": 25000000.0,
+     "pp": 250000.0
+    },
+    "name": "Cocore Bar",
+    "world": 2
+   },
+   {
+    "effects": {
+     "gilded": "2x",
+     "infernal": "+0.12x/+0.02x",
+     "polychrome": "4x-19x",
+     "standard": "Rafflenium Bar Gain 1.50x"
+    },
+    "gild": {
+     "gems": 450.0,
+     "gold": 25000000.0,
+     "pp": 250000.0
+    },
+    "name": "Rafflenium Bar",
+    "world": 2
+   },
+   {
+    "effects": {
+     "gilded": "2x",
+     "infernal": "+0.12x/+0.02x",
+     "polychrome": "4x-19x",
+     "standard": "Carnivorian Bar Gain 1.50x"
+    },
+    "gild": {
+     "gems": 460.0,
+     "gold": 25000000.0,
+     "pp": 250000.0
+    },
+    "name": "Carnivorian Bar",
+    "world": 2
+   },
+   {
+    "effects": {
+     "gilded": "2x",
+     "infernal": "+0.12x/+0.02x",
+     "polychrome": "4x-19x",
+     "standard": "Infernite Bar Gain 1.50x"
+    },
+    "gild": {
+     "gems": 470.0,
+     "gold": 25000000.0,
+     "pp": 250000.0
+    },
+    "name": "Infernite Bar",
+    "world": 2
+   },
+   {
+    "effects": {
+     "gilded": "2x",
+     "infernal": "+0.12x/+0.02x",
+     "polychrome": "4x-19x",
+     "standard": "Blood-Onyx Bar Gain 1.50x"
+    },
+    "gild": {
+     "gems": 480.0,
+     "gold": 25000000.0,
+     "pp": 250000.0
+    },
+    "name": "Blood-Onyx Bar",
+    "world": 2
+   },
+   {
+    "effects": {
+     "gilded": "2x",
+     "infernal": "+0.12x/+0.02x",
+     "polychrome": "4x-19x",
+     "standard": "Cyrogem Bar Gain 1.50x"
+    },
+    "gild": {
+     "gems": 490.0,
+     "gold": 25000000.0,
+     "pp": 250000.0
+    },
+    "name": "Cyrogem Bar",
+    "world": 2
+   },
+   {
+    "effects": {
+     "gilded": "2x",
+     "infernal": "+0.12x/+0.02x",
+     "polychrome": "4x-19x",
+     "standard": "Pinnaclite Bar Gain 1.50x"
+    },
+    "gild": {
+     "gems": 500.0,
+     "gold": 25000000.0,
+     "pp": 250000.0
+    },
+    "name": "Pinnaclite Bar",
+    "world": 2
+   },
+   {
+    "effects": {
+     "gilded": "2x",
+     "infernal": "+0.12x/+0.02x",
+     "polychrome": "4x-19x",
+     "standard": "Omeletite Bar Gain 1.50x"
+    },
+    "gild": {
+     "gems": 1500.0,
+     "gold": 25000000.0,
+     "pp": 2500000000000.0
+    },
+    "name": "Omeletite Bar",
+    "world": 3
+   },
+   {
+    "effects": {
+     "gilded": "2x",
+     "infernal": "+0.12x/+0.02x",
+     "polychrome": "4x-19x",
+     "standard": "Resinite Bar Gain 1.50x"
+    },
+    "gild": {
+     "gems": 1500.0,
+     "gold": 25000000.0,
+     "pp": 2500000000000.0
+    },
+    "name": "Resinite Bar",
+    "world": 3
+   },
+   {
+    "effects": {
+     "gilded": "2x",
+     "infernal": "+0.12x/+0.02x",
+     "polychrome": "4x-19x",
+     "standard": "Impactium Bar Gain 1.50x"
+    },
+    "gild": {
+     "gems": 1500.0,
+     "gold": 25000000.0,
+     "pp": 2500000000000.0
+    },
+    "name": "Impactium Bar",
+    "world": 3
+   },
+   {
+    "effects": {
+     "gilded": "2x",
+     "infernal": "+0.12x/+0.02x",
+     "polychrome": "4x-19x",
+     "standard": "Tricerastone Bar Gain 1.50x"
+    },
+    "gild": {
+     "gems": 1500.0,
+     "gold": 25000000.0,
+     "pp": 2500000000000.0
+    },
+    "name": "Tricerastone Bar",
+    "world": 3
+   },
+   {
+    "effects": {
+     "gilded": "2x",
+     "infernal": "+0.12x/+0.02x",
+     "polychrome": "4x-19x",
+     "standard": "Duelysium Bar Gain 1.50x"
+    },
+    "gild": {
+     "gems": 1500.0,
+     "gold": 25000000.0,
+     "pp": 2500000000000.0
+    },
+    "name": "Duelysium Bar",
+    "world": 3
+   },
+   {
+    "effects": {
+     "gilded": "2x",
+     "infernal": "+0.12x/+0.02x",
+     "polychrome": "4x-19x",
+     "standard": "Arcusite Bar Gain 1.50x"
+    },
+    "gild": {
+     "gems": 1500.0,
+     "gold": 25000000.0,
+     "pp": 2500000000000.0
+    },
+    "name": "Arcusite Bar",
+    "world": 3
+   },
+   {
+    "effects": {
+     "gilded": "2x",
+     "infernal": "+0.12x/+0.02x",
+     "polychrome": "4x-19x",
+     "standard": "Phalanxite Bar Gain 1.50x"
+    },
+    "gild": {
+     "gems": 1500.0,
+     "gold": 25000000.0,
+     "pp": 2500000000000.0
+    },
+    "name": "Phalanxite Bar",
+    "world": 3
+   },
+   {
+    "effects": {
+     "gilded": "2x",
+     "infernal": "+0.12x/+0.02x",
+     "polychrome": "4x-19x",
+     "standard": "Guardium Bar Gain 1.50x"
+    },
+    "gild": {
+     "gems": 1500.0,
+     "gold": 25000000.0,
+     "pp": 2500000000000.0
+    },
+    "name": "Guardium Bar",
+    "world": 3
+   },
+   {
+    "effects": {
+     "gilded": "2x",
+     "infernal": "+0.12x/+0.02x",
+     "polychrome": "4x-19x",
+     "standard": "Cognite Bar Gain 1.50x"
+    },
+    "gild": {
+     "gems": 1500.0,
+     "gold": 25000000.0,
+     "pp": 2500000000000.0
+    },
+    "name": "Cognite Bar",
+    "world": 3
+   },
+   {
+    "effects": {
+     "gilded": "2x",
+     "infernal": "+0.12x/+0.02x",
+     "polychrome": "4x-19x",
+     "standard": "Telophite Bar Gain 1.50x"
+    },
+    "gild": {
+     "gems": 1500.0,
+     "gold": 25000000.0,
+     "pp": 2500000000000.0
+    },
+    "name": "Telophite Bar",
+    "world": 3
+   },
+   {
+    "effects": {
+     "gilded": "2x",
+     "infernal": "+0.12x/+0.02x",
+     "polychrome": "4x-19x",
+     "standard": "Steamstone Bar Gain 1.50x"
+    },
+    "gild": {
+     "gems": 1500.0,
+     "gold": 25000000.0,
+     "pp": 2500000000000.0
+    },
+    "name": "Steamstone Bar",
+    "world": 3
+   },
+   {
+    "effects": {
+     "gilded": "2x",
+     "infernal": "+0.12x/+0.02x",
+     "polychrome": "4x-19x",
+     "standard": "Equinine Bar Gain 1.50x"
+    },
+    "gild": {
+     "gems": 1500.0,
+     "gold": 25000000.0,
+     "pp": 2500000000000.0
+    },
+    "name": "Equinine Bar",
+    "world": 3
+   },
+   {
+    "effects": {
+     "gilded": "2x",
+     "infernal": "+0.12x/+0.02x",
+     "polychrome": "4x-19x",
+     "standard": "Dynamite Bar Gain 1.50x"
+    },
+    "gild": {
+     "gems": 1500.0,
+     "gold": 25000000.0,
+     "pp": 2500000000000.0
+    },
+    "name": "Dynamite Bar",
+    "world": 3
+   },
+   {
+    "effects": {
+     "gilded": "2x",
+     "infernal": "+0.12x/+0.02x",
+     "polychrome": "4x-19x",
+     "standard": "Genevium Bar Gain 1.50x"
+    },
+    "gild": {
+     "gems": 1500.0,
+     "gold": 25000000.0,
+     "pp": 2500000000000.0
+    },
+    "name": "Genevium Bar",
+    "world": 3
+   },
+   {
+    "effects": {
+     "gilded": "2x",
+     "infernal": "+0.12x/+0.02x",
+     "polychrome": "4x-19x",
+     "standard": "Manhattite Bar Gain 1.50x"
+    },
+    "gild": {
+     "gems": 1500.0,
+     "gold": 25000000.0,
+     "pp": 2500000000000.0
+    },
+    "name": "Manhattite Bar",
+    "world": 3
+   },
+   {
+    "effects": {
+     "gilded": "2x",
+     "infernal": "+0.12x/+0.02x",
+     "polychrome": "4x-19x",
+     "standard": "Rationium Bar Gain 1.50x"
+    },
+    "gild": {
+     "gems": 1500.0,
+     "gold": 25000000.0,
+     "pp": 2500000000000.0
+    },
+    "name": "Rationium Bar",
+    "world": 3
+   },
+   {
+    "effects": {
+     "gilded": "2x",
+     "infernal": "+0.12x/+0.02x",
+     "polychrome": "4x-19x",
+     "standard": "Vaporium Bar Gain 1.50x"
+    },
+    "gild": {
+     "gems": 1500.0,
+     "gold": 25000000.0,
+     "pp": 2500000000000.0
+    },
+    "name": "Vaporium Bar",
+    "world": 3
+   },
+   {
+    "effects": {
+     "gilded": "2x",
+     "infernal": "+0.12x/+0.02x",
+     "polychrome": "4x-19x",
+     "standard": "Palmite Bar Gain 1.50x"
+    },
+    "gild": {
+     "gems": 1500.0,
+     "gold": 25000000.0,
+     "pp": 2500000000000.0
+    },
+    "name": "Palmite Bar",
+    "world": 3
+   },
+   {
+    "effects": {
+     "gilded": "2x",
+     "infernal": "+0.12x/+0.02x",
+     "polychrome": "4x-19x",
+     "standard": "Ransomite Bar Gain 1.50x"
+    },
+    "gild": {
+     "gems": 1500.0,
+     "gold": 25000000.0,
+     "pp": 2500000000000.0
+    },
+    "name": "Ransomite Bar",
+    "world": 3
+   },
+   {
+    "effects": {
+     "gilded": "2x",
+     "infernal": "+0.12x/+0.02x",
+     "polychrome": "4x-19x",
+     "standard": "MVPD-1988 Bar Gain 1.50x"
+    },
+    "gild": {
+     "gems": 1500.0,
+     "gold": 25000000.0,
+     "pp": 2500000000000.0
+    },
+    "name": "MVPD-1988 Bar",
+    "world": 3
+   },
+   {
+    "effects": {
+     "gilded": "2x",
+     "infernal": "+0.12x/+0.02x",
+     "polychrome": "4x-19x",
+     "standard": "Chronite Bar Gain 1.50x"
+    },
+    "gild": {
+     "gems": 125000.0,
+     "gold": 25000000.0,
+     "pp": 2500000000000.0
+    },
+    "name": "Chronite Bar",
+    "world": 4
+   },
+   {
+    "effects": {
+     "gilded": "2x",
+     "infernal": "+0.12x/+0.02x",
+     "polychrome": "4x-19x",
+     "standard": "Hattium Bar Gain 1.50x"
+    },
+    "gild": {
+     "gems": 125000.0,
+     "gold": 25000000.0,
+     "pp": 2500000000000.0
+    },
+    "name": "Hattium Bar",
+    "world": 4
+   },
+   {
+    "effects": {
+     "gilded": "2x",
+     "infernal": "+0.12x/+0.02x",
+     "polychrome": "4x-19x",
+     "standard": "Pishalvite Bar Gain 1.50x"
+    },
+    "gild": {
+     "gems": 125000.0,
+     "gold": 25000000.0,
+     "pp": 2500000000000.0
+    },
+    "name": "Pishalvite Bar",
+    "world": 4
+   },
+   {
+    "effects": {
+     "gilded": "2x",
+     "infernal": "+0.12x/+0.02x",
+     "polychrome": "4x-19x",
+     "standard": "Teatimium Bar Gain 1.50x"
+    },
+    "gild": {
+     "gems": 125000.0,
+     "gold": 25000000.0,
+     "pp": 2500000000000.0
+    },
+    "name": "Teatimium Bar",
+    "world": 4
+   },
+   {
+    "effects": {
+     "gilded": "2x",
+     "infernal": "+0.12x/+0.02x",
+     "polychrome": "4x-19x",
+     "standard": "Rumium Bar Gain 1.50x"
+    },
+    "gild": {
+     "gems": 125000.0,
+     "gold": 25000000.0,
+     "pp": 2500000000000.0
+    },
+    "name": "Rumium Bar",
+    "world": 4
+   },
+   {
+    "effects": {
+     "gilded": "2x",
+     "infernal": "+0.12x/+0.02x",
+     "polychrome": "4x-19x",
+     "standard": "Anchorium Bar Gain 1.50x"
+    },
+    "gild": {
+     "gems": 125000.0,
+     "gold": 25000000.0,
+     "pp": 2500000000000.0
+    },
+    "name": "Anchorium Bar",
+    "world": 4
+   },
+   {
+    "effects": {
+     "gilded": "2x",
+     "infernal": "+0.12x/+0.02x",
+     "polychrome": "4x-19x",
+     "standard": "Mateyum Bar Gain 1.50x"
+    },
+    "gild": {
+     "gems": 125000.0,
+     "gold": 25000000.0,
+     "pp": 2500000000000.0
+    },
+    "name": "Mateyum Bar",
+    "world": 4
+   },
+   {
+    "effects": {
+     "gilded": "2x",
+     "infernal": "+0.12x/+0.02x",
+     "polychrome": "4x-19x",
+     "standard": "Hookite Bar Gain 1.50x"
+    },
+    "gild": {
+     "gems": 125000.0,
+     "gold": 25000000.0,
+     "pp": 2500000000000.0
+    },
+    "name": "Hookite Bar",
+    "world": 4
+   },
+   {
+    "effects": {
+     "gilded": "2x",
+     "infernal": "+0.12x/+0.02x",
+     "polychrome": "4x-19x",
+     "standard": "Carpetite Bar Gain 1.50x"
+    },
+    "gild": {
+     "gems": 125000.0,
+     "gold": 25000000.0,
+     "pp": 2500000000000.0
+    },
+    "name": "Carpetite Bar",
+    "world": 4
+   },
+   {
+    "effects": {
+     "gilded": "2x",
+     "infernal": "+0.12x/+0.02x",
+     "polychrome": "4x-19x",
+     "standard": "Djinnium Bar Gain 1.50x"
+    },
+    "gild": {
+     "gems": 125000.0,
+     "gold": 25000000.0,
+     "pp": 2500000000000.0
+    },
+    "name": "Djinnium Bar",
+    "world": 4
+   },
+   {
+    "effects": {
+     "gilded": "2x",
+     "infernal": "+0.12x/+0.02x",
+     "polychrome": "4x-19x",
+     "standard": "Sinbadium Bar Gain 1.50x"
+    },
+    "gild": {
+     "gems": 125000.0,
+     "gold": 25000000.0,
+     "pp": 2500000000000.0
+    },
+    "name": "Sinbadium Bar",
+    "world": 4
+   },
+   {
+    "effects": {
+     "gilded": "2x",
+     "infernal": "+0.12x/+0.02x",
+     "polychrome": "4x-19x",
+     "standard": "Turbanite Bar Gain 1.50x"
+    },
+    "gild": {
+     "gems": 125000.0,
+     "gold": 25000000.0,
+     "pp": 2500000000000.0
+    },
+    "name": "Turbanite Bar",
+    "world": 4
+   },
+   {
+    "effects": {},
+    "gild": {
+     "gems": 1250000.0,
+     "gold": 25000000.0,
+     "pp": 2500000000000.0
+    },
+    "name": "Carriagum Bar",
+    "world": 4
+   },
+   {
+    "effects": {},
+    "gild": {
+     "gems": 1250000.0,
+     "gold": 25000000.0,
+     "pp": 2500000000000.0
+    },
+    "name": "Crystal-Rose Bar",
+    "world": 4
+   },
+   {
+    "effects": {},
+    "gild": {
+     "gems": 1250000.0,
+     "gold": 25000000.0,
+     "pp": 2500000000000.0
+    },
+    "name": "Frogstone Bar",
+    "world": 4
+   },
+   {
+    "effects": {},
+    "gild": {
+     "gems": 1250000.0,
+     "gold": 25000000.0,
+     "pp": 2500000000000.0
+    },
+    "name": "Slipperite Bar",
+    "world": 4
+   },
+   {
+    "effects": {},
+    "gild": {
+     "gems": 1250000.0,
+     "gold": 25000000.0,
+     "pp": 2500000000000.0
+    },
+    "name": "Jellystone Bar",
+    "world": 4
+   },
+   {
+    "effects": {},
+    "gild": {
+     "gems": 1250000.0,
+     "gold": 25000000.0,
+     "pp": 2500000000000.0
+    },
+    "name": "Lollipopite Bar",
+    "world": 4
+   },
+   {
+    "effects": {},
+    "gild": {
+     "gems": 1250000.0,
+     "gold": 25000000.0,
+     "pp": 2500000000000.0
+    },
+    "name": "Mintium Bar",
+    "world": 4
+   },
+   {
+    "effects": {},
+    "gild": {
+     "gems": 1250000.0,
+     "gold": 25000000.0,
+     "pp": 2500000000000.0
+    },
+    "name": "Neopolium Bar",
+    "world": 4
+   }
+  ],
+  "Bombs": [
+   {
+    "effects": {
+     "gilded": "2x",
+     "infernal": "{{NA}}",
+     "polychrome": "3x",
+     "standard": "On Recharge: 50% to Gain 2x Basic Bomb"
+    },
+    "gild": {
+     "gems": 100.0,
+     "gold": 25000000.0,
+     "pp": 250000.0
+    },
+    "name": "Basic Bomb",
+    "world": null
+   },
+   {
+    "effects": {
+     "gilded": "2x",
+     "infernal": "{{NA}}",
+     "polychrome": "3x",
+     "standard": "On Recharge: 50% to Gain 2x Chain Bomb"
+    },
+    "gild": {
+     "gems": 125.0,
+     "gold": 25000000.0,
+     "pp": 250000.0
+    },
+    "name": "Chain Bomb",
+    "world": null
+   },
+   {
+    "effects": {
+     "gilded": "2x",
+     "infernal": "{{NA}}",
+     "polychrome": "3x",
+     "standard": "On Recharge: 50% to Gain 2x Bomb of Plenty"
+    },
+    "gild": {
+     "gems": 150.0,
+     "gold": 25000000.0,
+     "pp": 250000.0
+    },
+    "name": "Bomb of Plenty",
+    "world": null
+   },
+   {
+    "effects": {
+     "gilded": "2x",
+     "infernal": "{{NA}}",
+     "polychrome": "3x",
+     "standard": "On Recharge: 50% to Gain 2x Exp Bomb"
+    },
+    "gild": {
+     "gems": 175.0,
+     "gold": 25000000.0,
+     "pp": 250000.0
+    },
+    "name": "Exp Bomb",
+    "world": null
+   },
+   {
+    "effects": {
+     "gilded": "2x",
+     "infernal": "{{NA}}",
+     "polychrome": "3x",
+     "standard": "On Recharge: 50% to Gain 2x MEGABOMB"
+    },
+    "gild": {
+     "gems": 200.0,
+     "gold": 25000000.0,
+     "pp": 250000.0
+    },
+    "name": "MEGABOMB",
+    "world": null
+   },
+   {
+    "effects": {
+     "gilded": "2x",
+     "infernal": "{{NA}}",
+     "polychrome": "3x",
+     "standard": "On Recharge: 50% to Gain 2x Infinity Bomb"
+    },
+    "gild": {
+     "gems": 225.0,
+     "gold": 25000000.0,
+     "pp": 250000.0
+    },
+    "name": "Infinity Bomb",
+    "world": null
+   },
+   {
+    "effects": {
+     "gilded": "2x",
+     "infernal": "{{NA}}",
+     "polychrome": "3x",
+     "standard": "On Recharge: 50% to Gain 2x Transmuter Bomb"
+    },
+    "gild": {
+     "gems": 250.0,
+     "gold": 25000000.0,
+     "pp": 250000.0
+    },
+    "name": "Transmuter Bomb",
+    "world": null
+   },
+   {
+    "effects": {
+     "gilded": "2x",
+     "infernal": "{{NA}}",
+     "polychrome": "3x",
+     "standard": "On Recharge: 50% to Gain 2x Gem Bomb"
+    },
+    "gild": {
+     "gems": 275.0,
+     "gold": 25000000.0,
+     "pp": 250000.0
+    },
+    "name": "Gem Bomb",
+    "world": null
+   },
+   {
+    "effects": {
+     "gilded": "2x",
+     "infernal": "{{NA}}",
+     "polychrome": "3x",
+     "standard": "On Recharge: 50% to Gain 2x Cherry Bomb"
+    },
+    "gild": {
+     "gems": 300.0,
+     "gold": 25000000.0,
+     "pp": 250000.0
+    },
+    "name": "Cherry Bomb",
+    "world": null
+   },
+   {
+    "effects": {
+     "gilded": "2x",
+     "infernal": "{{NA}}",
+     "polychrome": "3x",
+     "standard": "On Recharge: 50% to Gain 2x Battery Bomb"
+    },
+    "gild": {
+     "gems": 325.0,
+     "gold": 25000000.0,
+     "pp": 250000.0
+    },
+    "name": "Battery Bomb",
+    "world": null
+   },
+   {
+    "effects": {
+     "gilded": "2x",
+     "infernal": "{{NA}}",
+     "polychrome": "3x",
+     "standard": "On Recharge: 50% to Gain 2x D20 Bomb"
+    },
+    "gild": {
+     "gems": 350.0,
+     "gold": 25000000.0,
+     "pp": 250000.0
+    },
+    "name": "D20 Bomb",
+    "world": null
+   },
+   {
+    "effects": {
+     "gilded": "2x",
+     "infernal": "{{NA}}",
+     "polychrome": "3x",
+     "standard": "On Recharge: 50% to Gain 2x Founders Bomb"
+    },
+    "gild": {
+     "gems": 375.0,
+     "gold": 25000000.0,
+     "pp": 250000.0
+    },
+    "name": "Founders Bomb",
+    "world": null
+   },
+   {
+    "effects": {
+     "gilded": "2x",
+     "infernal": "{{NA}}",
+     "polychrome": "3x",
+     "standard": "On Recharge: 50% to Gain 2x Veinmorpher Bomb"
+    },
+    "gild": {
+     "gems": 400.0,
+     "gold": 25000000.0,
+     "pp": 250000.0
+    },
+    "name": "Veinmorpher Bomb",
+    "world": null
+   }
+  ],
+  "Drones": [
+   {
+    "effects": {
+     "gilded": "+5",
+     "infernal": "Pickaxe/Bomb Damage +45%",
+     "polychrome": "+10",
+     "standard": "Grade Cap for Bear Drone +2"
+    },
+    "gild": {
+     "gems": 1000.0,
+     "gold": 25000000.0,
+     "pp": 2000000.0
+    },
+    "name": "Bear Drone",
+    "world": null
+   },
+   {
+    "effects": {
+     "gilded": "+5",
+     "infernal": "Golden Floor Multi +14%",
+     "polychrome": "+10",
+     "standard": "Grade Cap for Chain Drone +2"
+    },
+    "gild": {
+     "gems": 1000.0,
+     "gold": 25000000.0,
+     "pp": 2250000.0
+    },
+    "name": "Chain Drone",
+    "world": null
+   },
+   {
+    "effects": {
+     "gilded": "+5",
+     "infernal": "Coal Capacity +6%",
+     "polychrome": "+10",
+     "standard": "Grade Cap for Midas Drone +2"
+    },
+    "gild": {
+     "gems": 1000.0,
+     "gold": 25000000.0,
+     "pp": 2500000.0
+    },
+    "name": "Midas Drone",
+    "world": null
+   },
+   {
+    "effects": {
+     "gilded": "+5",
+     "infernal": "Lootfrog Loot Multi +10%",
+     "polychrome": "+10",
+     "standard": "Grade Cap for Frogger Drone +2"
+    },
+    "gild": {
+     "gems": 1000.0,
+     "gold": 25000000.0,
+     "pp": 2750000.0
+    },
+    "name": "Frogger Drone",
+    "world": null
+   },
+   {
+    "effects": {
+     "gilded": "+5",
+     "infernal": "Vein Income Multi +11%",
+     "polychrome": "+10",
+     "standard": "Grade Cap for Veinseeker Drone +2"
+    },
+    "gild": {
+     "gems": 1000.0,
+     "gold": 25000000.0,
+     "pp": 3000000.0
+    },
+    "name": "Veinseeker Drone",
+    "world": null
+   },
+   {
+    "effects": {
+     "gilded": "+5",
+     "infernal": "Star Supergiant Multi +9%",
+     "polychrome": "+10",
+     "standard": "Grade Cap for Starburst Drone +2"
+    },
+    "gild": {
+     "gems": 1000.0,
+     "gold": 25000000.0,
+     "pp": 3250000.0
+    },
+    "name": "Starburst Drone",
+    "world": null
+   },
+   {
+    "effects": {
+     "gilded": "+5",
+     "infernal": "Elixir Crit Multi +7%",
+     "polychrome": "+10",
+     "standard": "Grade Cap for Elixir Drone +2"
+    },
+    "gild": {
+     "gems": 1000.0,
+     "gold": 25000000.0,
+     "pp": 3500000.0
+    },
+    "name": "Elixir Drone",
+    "world": null
+   },
+   {
+    "effects": {
+     "gilded": "+5",
+     "infernal": "Void Portal Base Multi +9%",
+     "polychrome": "+10",
+     "standard": "Grade Cap for Void Drone +2"
+    },
+    "gild": {
+     "gems": 1000.0,
+     "gold": 25000000.0,
+     "pp": 3750000.0
+    },
+    "name": "Void Drone",
+    "world": null
+   },
+   {
+    "effects": {
+     "gilded": "+5",
+     "infernal": "Tier 2 Dock Power +11%",
+     "polychrome": "+10",
+     "standard": "Grade Cap for Angler Drone +2"
+    },
+    "gild": {
+     "gems": 1000.0,
+     "gold": 25000000.0,
+     "pp": 4000000.0
+    },
+    "name": "Angler Drone",
+    "world": null
+   },
+   {
+    "effects": {
+     "gilded": "+5",
+     "infernal": "Prismatic Floor Chance +1%",
+     "polychrome": "+10",
+     "standard": "Grade Cap for Prism Drone +2"
+    },
+    "gild": {
+     "gems": 250000.0,
+     "gold": 25000000.0,
+     "pp": 4250000.0
+    },
+    "name": "Prism Drone",
+    "world": null
+   },
+   {
+    "effects": {
+     "gilded": "+5",
+     "infernal": "Galactic Portal Multi 15%",
+     "polychrome": "+10",
+     "standard": "Grade Cap for Minotaur Drone +2"
+    },
+    "gild": {
+     "gems": 250000.0,
+     "gold": 25000000.0,
+     "pp": 4500000.0
+    },
+    "name": "Minotaur Drone",
+    "world": null
+   }
+  ],
+  "Essences": [
+   {
+    "effects": {
+     "gilded": "+2",
+     "infernal": "{{NA}}",
+     "polychrome": "+4",
+     "standard": "Soft Essence Max Loot +1"
+    },
+    "gild": {
+     "gems": 1500000.0,
+     "gold": 25000000.0,
+     "pp": 100000000.0
+    },
+    "name": "Soft Essence",
+    "world": null
+   },
+   {
+    "effects": {
+     "gilded": "+2",
+     "infernal": "{{NA}}",
+     "polychrome": "+4",
+     "standard": "Dense Essence Max Loot +1"
+    },
+    "gild": {
+     "gems": 1500000.0,
+     "gold": 25000000.0,
+     "pp": 100000000.0
+    },
+    "name": "Dense Essence",
+    "world": null
+   },
+   {
+    "effects": {
+     "gilded": "+2",
+     "infernal": "{{NA}}",
+     "polychrome": "+4",
+     "standard": "Jagged Essence Max Loot +1"
+    },
+    "gild": {
+     "gems": 1500000.0,
+     "gold": 25000000.0,
+     "pp": 100000000.0
+    },
+    "name": "Jagged Essence",
+    "world": null
+   },
+   {
+    "effects": {
+     "gilded": "+2",
+     "infernal": "{{NA}}",
+     "polychrome": "+4",
+     "standard": "Necrotic Essence Max Loot +1"
+    },
+    "gild": {
+     "gems": 1500000.0,
+     "gold": 25000000.0,
+     "pp": 100000000.0
+    },
+    "name": "Necrotic Essence",
+    "world": null
+   },
+   {
+    "effects": {
+     "gilded": "+2",
+     "infernal": "{{NA}}",
+     "polychrome": "+4",
+     "standard": "Essence Max Loot +1"
+    },
+    "gild": {},
+    "name": "Unknown Essence",
+    "world": null
+   }
+  ],
+  "Fish": [
+   {
+    "effects": {
+     "gilded": "2x",
+     "infernal": "+0.08x/+0.005x",
+     "polychrome": "4x-9.2x",
+     "standard": "Guppy Fish Gain 1.50x"
+    },
+    "gild": {
+     "gems": 1000.0,
+     "gold": 25000000.0,
+     "pp": 1000000000.0
+    },
+    "name": "Guppy",
+    "world": null
+   },
+   {
+    "effects": {
+     "gilded": "2x",
+     "infernal": "+0.08x/+0.005x",
+     "polychrome": "4x-9.2x",
+     "standard": "Bass Fish Gain 1.50x"
+    },
+    "gild": {
+     "gems": 1250.0,
+     "gold": 25000000.0,
+     "pp": 1250000000.0
+    },
+    "name": "Bass",
+    "world": null
+   },
+   {
+    "effects": {
+     "gilded": "2x",
+     "infernal": "+0.08x/+0.005x",
+     "polychrome": "4x-9.2x",
+     "standard": "Catfish Fish Gain 1.50x"
+    },
+    "gild": {
+     "gems": 1500.0,
+     "gold": 25000000.0,
+     "pp": 1500000000.0
+    },
+    "name": "Catfish",
+    "world": null
+   },
+   {
+    "effects": {
+     "gilded": "2x",
+     "infernal": "+0.08x/+0.005x",
+     "polychrome": "4x-9.2x",
+     "standard": "Golden Trout Fish Gain 1.50x"
+    },
+    "gild": {
+     "gems": 1750.0,
+     "gold": 25000000.0,
+     "pp": 1750000000.0
+    },
+    "name": "Golden Trout",
+    "world": null
+   },
+   {
+    "effects": {
+     "gilded": "2x",
+     "infernal": "+0.08x/+0.005x",
+     "polychrome": "4x-9.2x",
+     "standard": "Sandscale Carp Fish Gain 1.50x"
+    },
+    "gild": {
+     "gems": 2000.0,
+     "gold": 25000000.0,
+     "pp": 2000000000.0
+    },
+    "name": "Sandscale Carp",
+    "world": null
+   },
+   {
+    "effects": {
+     "gilded": "2x",
+     "infernal": "+0.08x/+0.005x",
+     "polychrome": "4x-9.2x",
+     "standard": "Armored Roller Fish Gain 1.50x"
+    },
+    "gild": {
+     "gems": 2250.0,
+     "gold": 25000000.0,
+     "pp": 2250000000.0
+    },
+    "name": "Armored Roller",
+    "world": null
+   },
+   {
+    "effects": {
+     "gilded": "2x",
+     "infernal": "+0.08x/+0.005x",
+     "polychrome": "4x-9.2x",
+     "standard": "Spiny Puffer Fish Gain 1.50x"
+    },
+    "gild": {
+     "gems": 2500.0,
+     "gold": 25000000.0,
+     "pp": 2500000000.0
+    },
+    "name": "Spiny Puffer",
+    "world": null
+   },
+   {
+    "effects": {
+     "gilded": "2x",
+     "infernal": "+0.08x/+0.005x",
+     "polychrome": "4x-9.2x",
+     "standard": "Scarabshoe Crab Fish Gain 1.50x"
+    },
+    "gild": {
+     "gems": 2750.0,
+     "gold": 25000000.0,
+     "pp": 2750000000.0
+    },
+    "name": "Scarabshoe Crab",
+    "world": null
+   },
+   {
+    "effects": {
+     "gilded": "2x",
+     "infernal": "+0.08x/+0.005x",
+     "polychrome": "4x-9.2x",
+     "standard": "Snow-bellied Swarmer Fish Gain 1.50x"
+    },
+    "gild": {
+     "gems": 3000.0,
+     "gold": 25000000.0,
+     "pp": 3000000000.0
+    },
+    "name": "Snow-bellied Swarmer",
+    "world": null
+   },
+   {
+    "effects": {
+     "gilded": "2x",
+     "infernal": "+0.08x/+0.005x",
+     "polychrome": "4x-9.2x",
+     "standard": "Frostshell Crab Fish Gain 1.50x"
+    },
+    "gild": {
+     "gems": 3250.0,
+     "gold": 25000000.0,
+     "pp": 3250000000.0
+    },
+    "name": "Frostshell Crab",
+    "world": null
+   },
+   {
+    "effects": {
+     "gilded": "2x",
+     "infernal": "+0.08x/+0.005x",
+     "polychrome": "4x-9.2x",
+     "standard": "Frostdrip Spearfish Fish Gain 1.50x"
+    },
+    "gild": {
+     "gems": 3500.0,
+     "gold": 25000000.0,
+     "pp": 3500000000.0
+    },
+    "name": "Frostdrip Spearfish",
+    "world": null
+   },
+   {
+    "effects": {
+     "gilded": "2x",
+     "infernal": "+0.08x/+0.005x",
+     "polychrome": "4x-9.2x",
+     "standard": "Auroreel Fish Gain 1.50x"
+    },
+    "gild": {
+     "gems": 3750.0,
+     "gold": 25000000.0,
+     "pp": 3750000000.0
+    },
+    "name": "Auroreel",
+    "world": null
+   },
+   {
+    "effects": {
+     "gilded": "2x",
+     "infernal": "+0.08x/+0.005x",
+     "polychrome": "4x-9.2x",
+     "standard": "Coralstar Fish Gain 1.50x"
+    },
+    "gild": {
+     "gems": 4000.0,
+     "gold": 25000000.0,
+     "pp": 4000000000.0
+    },
+    "name": "Coralstar",
+    "world": null
+   },
+   {
+    "effects": {
+     "gilded": "2x",
+     "infernal": "+0.08x/+0.005x",
+     "polychrome": "4x-9.2x",
+     "standard": "Anchorfin Stingray Fish Gain 1.50x"
+    },
+    "gild": {
+     "gems": 4250.0,
+     "gold": 25000000.0,
+     "pp": 4250000000.0
+    },
+    "name": "Anchorfin Stingray",
+    "world": null
+   },
+   {
+    "effects": {
+     "gilded": "2x",
+     "infernal": "+0.08x/+0.005x",
+     "polychrome": "4x-9.2x",
+     "standard": "Pearlescent Tetra Fish Gain 1.50x"
+    },
+    "gild": {
+     "gems": 4500.0,
+     "gold": 25000000.0,
+     "pp": 4500000000.0
+    },
+    "name": "Pearlescent Tetra",
+    "world": null
+   },
+   {
+    "effects": {
+     "gilded": "2x",
+     "infernal": "+0.08x/+0.005x",
+     "polychrome": "4x-9.2x",
+     "standard": "Gem Whale Fish Gain 1.50x"
+    },
+    "gild": {
+     "gems": 4750.0,
+     "gold": 25000000.0,
+     "pp": 4750000000.0
+    },
+    "name": "Gem Whale",
+    "world": null
+   },
+   {
+    "effects": {
+     "gilded": "2x",
+     "infernal": "+0.08x/+0.005x",
+     "polychrome": "4x-9.2x",
+     "standard": "Ionizing Eel Fish Gain 1.50x"
+    },
+    "gild": {
+     "gems": 5000.0,
+     "gold": 25000000.0,
+     "pp": 5000000000.0
+    },
+    "name": "Ionizing Eel",
+    "world": null
+   },
+   {
+    "effects": {
+     "gilded": "2x",
+     "infernal": "+0.08x/+0.005x",
+     "polychrome": "4x-9.2x",
+     "standard": "Gammangler Fish Fish Gain 1.50x"
+    },
+    "gild": {
+     "gems": 5250.0,
+     "gold": 25000000.0,
+     "pp": 5250000000.0
+    },
+    "name": "Gammangler Fish",
+    "world": null
+   },
+   {
+    "effects": {
+     "gilded": "2x",
+     "infernal": "+0.08x/+0.005x",
+     "polychrome": "4x-9.2x",
+     "standard": "Elephant's Blob Fish Gain 1.50x"
+    },
+    "gild": {
+     "gems": 5500.0,
+     "gold": 25000000.0,
+     "pp": 5500000000.0
+    },
+    "name": "Elephant's Blob",
+    "world": null
+   },
+   {
+    "effects": {
+     "gilded": "2x",
+     "infernal": "+0.08x/+0.005x",
+     "polychrome": "4x-9.2x",
+     "standard": "Wastefish Fish Gain 1.50x"
+    },
+    "gild": {
+     "gems": 5750.0,
+     "gold": 25000000.0,
+     "pp": 5750000000.0
+    },
+    "name": "Wastefish",
+    "world": null
+   },
+   {
+    "effects": {
+     "gilded": "2x",
+     "infernal": "+0.08x/+0.005x",
+     "polychrome": "4x-9.2x",
+     "standard": "Hadal Crusher Fish Gain 1.50x"
+    },
+    "gild": {
+     "gems": 6000.0,
+     "gold": 25000000.0,
+     "pp": 6000000000.0
+    },
+    "name": "Hadal Crusher",
+    "world": null
+   },
+   {
+    "effects": {
+     "gilded": "2x",
+     "infernal": "+0.08x/+0.005x",
+     "polychrome": "4x-9.2x",
+     "standard": "Live Sea Mine Fish Gain 1.50x"
+    },
+    "gild": {
+     "gems": 6250.0,
+     "gold": 25000000.0,
+     "pp": 6250000000.0
+    },
+    "name": "Live Sea Mine",
+    "world": null
+   },
+   {
+    "effects": {
+     "gilded": "2x",
+     "infernal": "+0.08x/+0.005x",
+     "polychrome": "4x-9.2x",
+     "standard": "Ventilator Remora Fish Gain 1.50x"
+    },
+    "gild": {
+     "gems": 6500.0,
+     "gold": 25000000.0,
+     "pp": 6500000000.0
+    },
+    "name": "Ventilator Remora",
+    "world": null
+   },
+   {
+    "effects": {
+     "gilded": "2x",
+     "infernal": "+0.08x/+0.005x",
+     "polychrome": "4x-9.2x",
+     "standard": "Wreckshell Pilferer Fish Gain 1.50x"
+    },
+    "gild": {
+     "gems": 6750.0,
+     "gold": 25000000.0,
+     "pp": 6750000000.0
+    },
+    "name": "Wreckshell Pilferer",
+    "world": null
+   },
+   {
+    "effects": {
+     "gilded": "2x",
+     "infernal": "+0.08x/+0.005x",
+     "polychrome": "4x-9.2x",
+     "standard": "Stonescale Carp Fish Gain 1.50x"
+    },
+    "gild": {
+     "gems": 7000.0,
+     "gold": 25000000.0,
+     "pp": 7000000000.0
+    },
+    "name": "Stonescale Carp",
+    "world": null
+   },
+   {
+    "effects": {
+     "gilded": "2x",
+     "infernal": "+0.08x/+0.005x",
+     "polychrome": "4x-9.2x",
+     "standard": "Sturgem Fish Gain 1.50x"
+    },
+    "gild": {
+     "gems": 7250.0,
+     "gold": 25000000.0,
+     "pp": 7250000000.0
+    },
+    "name": "Sturgem",
+    "world": null
+   },
+   {
+    "effects": {
+     "gilded": "2x",
+     "infernal": "+0.08x/+0.005x",
+     "polychrome": "4x-9.2x",
+     "standard": "Conductive Eel Fish Gain 1.50x"
+    },
+    "gild": {
+     "gems": 7500.0,
+     "gold": 25000000.0,
+     "pp": 7500000000.0
+    },
+    "name": "Conductive Eel",
+    "world": null
+   },
+   {
+    "effects": {
+     "gilded": "2x",
+     "infernal": "+0.08x/+0.005x",
+     "polychrome": "4x-9.2x",
+     "standard": "Arapaim-al Fish Gain 1.50x"
+    },
+    "gild": {
+     "gems": 7750.0,
+     "gold": 25000000.0,
+     "pp": 7750000000.0
+    },
+    "name": "Arapaim-al",
+    "world": null
+   },
+   {
+    "effects": {
+     "gilded": "2x",
+     "infernal": "+0.08x/+0.005x",
+     "polychrome": "4x-9.2x",
+     "standard": "Molten Archerfish Fish Gain 1.50x"
+    },
+    "gild": {
+     "gems": 8000.0,
+     "gold": 25000000.0,
+     "pp": 8000000000.0
+    },
+    "name": "Molten Archerfish",
+    "world": null
+   },
+   {
+    "effects": {
+     "gilded": "2x",
+     "infernal": "+0.08x/+0.005x",
+     "polychrome": "4x-9.2x",
+     "standard": "Lava Snail Fish Gain 1.50x"
+    },
+    "gild": {
+     "gems": 8250.0,
+     "gold": 25000000.0,
+     "pp": 8250000000.0
+    },
+    "name": "Lava Snail",
+    "world": null
+   },
+   {
+    "effects": {
+     "gilded": "2x",
+     "infernal": "+0.08x/+0.005x",
+     "polychrome": "4x-9.2x",
+     "standard": "Obsidian-Tooth Barracuda Fish Gain 1.50x"
+    },
+    "gild": {
+     "gems": 8500.0,
+     "gold": 25000000.0,
+     "pp": 8500000000.0
+    },
+    "name": "Obsidian-Tooth Barracuda",
+    "world": null
+   },
+   {
+    "effects": {
+     "gilded": "2x",
+     "infernal": "+0.08x/+0.005x",
+     "polychrome": "4x-9.2x",
+     "standard": "Basalturtle Fish Gain 1.50x"
+    },
+    "gild": {
+     "gems": 8750.0,
+     "gold": 25000000.0,
+     "pp": 8750000000.0
+    },
+    "name": "Basalturtle",
+    "world": null
+   },
+   {
+    "effects": {
+     "gilded": "2x",
+     "infernal": "+0.08x/+0.005x",
+     "polychrome": "4x-9.2x",
+     "standard": "Sunglazed Flying Fish Fish Gain 1.50x"
+    },
+    "gild": {
+     "gems": 9000.0,
+     "gold": 25000000.0,
+     "pp": 9000000000.0
+    },
+    "name": "Sunglazed Flying Fish",
+    "world": null
+   },
+   {
+    "effects": {
+     "gilded": "2x",
+     "infernal": "+0.08x/+0.005x",
+     "polychrome": "4x-9.2x",
+     "standard": "Cloudcutter Manta Fish Gain 1.50x"
+    },
+    "gild": {
+     "gems": 9250.0,
+     "gold": 25000000.0,
+     "pp": 9250000000.0
+    },
+    "name": "Cloudcutter Manta",
+    "world": null
+   },
+   {
+    "effects": {
+     "gilded": "2x",
+     "infernal": "+0.08x/+0.005x",
+     "polychrome": "4x-9.2x",
+     "standard": "Shocksailfish Fish Gain 1.50x"
+    },
+    "gild": {
+     "gems": 9500.0,
+     "gold": 25000000.0,
+     "pp": 9500000000.0
+    },
+    "name": "Shocksailfish",
+    "world": null
+   },
+   {
+    "effects": {
+     "gilded": "2x",
+     "infernal": "+0.08x/+0.005x",
+     "polychrome": "4x-9.2x",
+     "standard": "Lunar Sunfish Fish Gain 1.50x"
+    },
+    "gild": {
+     "gems": 9750.0,
+     "gold": 25000000.0,
+     "pp": 9750000000.0
+    },
+    "name": "Lunar Sunfish",
+    "world": null
+   },
+   {
+    "effects": {
+     "gilded": "2x",
+     "infernal": "+0.08x/+0.005x",
+     "polychrome": "4x-9.2x",
+     "standard": "Lanternfish Comet Fish Gain 1.50x"
+    },
+    "gild": {
+     "gems": 10000.0,
+     "gold": 25000000.0,
+     "pp": 10000000000.0
+    },
+    "name": "Lanternfish Comet",
+    "world": null
+   },
+   {
+    "effects": {
+     "gilded": "2x",
+     "infernal": "+0.08x/+0.005x",
+     "polychrome": "4x-9.2x",
+     "standard": "UFO Fish Gain 1.50x"
+    },
+    "gild": {
+     "gems": 10250.0,
+     "gold": 25000000.0,
+     "pp": 10250000000.0
+    },
+    "name": "UFO",
+    "world": null
+   },
+   {
+    "effects": {
+     "gilded": "2x",
+     "infernal": "+0.08x/+0.005x",
+     "polychrome": "4x-9.2x",
+     "standard": "Sub-Solar Squid Fish Gain 1.50x"
+    },
+    "gild": {
+     "gems": 10500.0,
+     "gold": 25000000.0,
+     "pp": 10500000000.0
+    },
+    "name": "Sub-Solar Squid",
+    "world": null
+   },
+   {
+    "effects": {
+     "gilded": "2x",
+     "infernal": "+0.08x/+0.005x",
+     "polychrome": "4x-9.2x",
+     "standard": "Planetary Jellyfish Fish Gain 1.50x"
+    },
+    "gild": {
+     "gems": 10750.0,
+     "gold": 25000000.0,
+     "pp": 10750000000.0
+    },
+    "name": "Planetary Jellyfish",
+    "world": null
+   },
+   {
+    "effects": {
+     "gilded": "2x",
+     "infernal": "+0.08x/+0.005x",
+     "polychrome": "4x-9.2x",
+     "standard": "Heliocentric Clam Fish Gain 1.50x"
+    },
+    "gild": {
+     "gems": 11000.0,
+     "gold": 25000000.0,
+     "pp": 11000000000.0
+    },
+    "name": "Heliocentric Clam",
+    "world": null
+   },
+   {
+    "effects": {
+     "gilded": "2x",
+     "infernal": "+0.08x/+0.005x",
+     "polychrome": "4x-9.2x",
+     "standard": "Gamma Rayburst Shrimp Fish Gain 1.50x"
+    },
+    "gild": {
+     "gems": 11250.0,
+     "gold": 25000000.0,
+     "pp": 11250000000.0
+    },
+    "name": "Gamma Rayburst Shrimp",
+    "world": null
+   },
+   {
+    "effects": {
+     "gilded": "2x",
+     "infernal": "+0.08x/+0.005x",
+     "polychrome": "4x-9.2x",
+     "standard": "Galaxia Whale Fish Gain 1.50x"
+    },
+    "gild": {
+     "gems": 11500.0,
+     "gold": 25000000.0,
+     "pp": 11500000000.0
+    },
+    "name": "Galaxia Whale",
+    "world": null
+   },
+   {
+    "effects": {
+     "gilded": "2x",
+     "infernal": "+0.08x/+0.005x",
+     "polychrome": "4x-9.2x",
+     "standard": "Dark Matter Blackdragon Fish Gain 1.50x"
+    },
+    "gild": {
+     "gems": 11750.0,
+     "gold": 25000000.0,
+     "pp": 11750000000.0
+    },
+    "name": "Dark Matter Blackdragon",
+    "world": null
+   }
+  ],
+  "Legendary Fish": [
+   {
+    "effects": {
+     "gilded": "+50%",
+     "infernal": "+0.20x/+0.001x",
+     "polychrome": "+100%",
+     "standard": "Rainbow Floor Multi +25%"
+    },
+    "gild": {
+     "gems": 30000.0,
+     "gold": 25000000.0,
+     "pp": 1e+17
+    },
+    "name": "Rainbow Trout",
+    "world": null
+   },
+   {
+    "effects": {
+     "gilded": "+80%",
+     "infernal": "+0.20x/+0.001x",
+     "polychrome": "+140%",
+     "standard": "Golden Portal Multi +40%"
+    },
+    "gild": {
+     "gems": 60000.0,
+     "gold": 25000000.0,
+     "pp": 2e+17
+    },
+    "name": "Dune's Eelworm",
+    "world": null
+   },
+   {
+    "effects": {
+     "gilded": "+60%",
+     "infernal": "+0.20x/+0.001x",
+     "polychrome": "+100%",
+     "standard": "Rainbow Vein Multi +30%"
+    },
+    "gild": {
+     "gems": 90000.0,
+     "gold": 25000000.0,
+     "pp": 3e+17
+    },
+    "name": "Glacial Shellstealer",
+    "world": null
+   },
+   {
+    "effects": {
+     "gilded": "+70%",
+     "infernal": "+0.20x/+0.001x",
+     "polychrome": "+125%",
+     "standard": "Star Supernova Multi +35%"
+    },
+    "gild": {
+     "gems": 120000.0,
+     "gold": 25000000.0,
+     "pp": 4e+17
+    },
+    "name": "Megalodon",
+    "world": null
+   },
+   {
+    "effects": {
+     "gilded": "+500%",
+     "infernal": "+0.20x/+0.001x",
+     "polychrome": "+1100%",
+     "standard": "Bomb Damage/Exp Gain +300%"
+    },
+    "gild": {
+     "gems": 150000.0,
+     "gold": 25000000.0,
+     "pp": 5e+17
+    },
+    "name": "Radioactive Slug",
+    "world": null
+   },
+   {
+    "effects": {
+     "gilded": "+2",
+     "infernal": "+0.20x/+0.001x",
+     "polychrome": "+4",
+     "standard": "Divine Relics Cap +1"
+    },
+    "gild": {
+     "gems": 180000.0,
+     "gold": 25000000.0,
+     "pp": 6e+17
+    },
+    "name": "Cthulhu",
+    "world": null
+   },
+   {
+    "effects": {
+     "gilded": "+28%",
+     "infernal": "+0.20x/+0.001x",
+     "polychrome": "+52%",
+     "standard": "Banked Freebie Cap +14%"
+    },
+    "gild": {
+     "gems": 210000.0,
+     "gold": 25000000.0,
+     "pp": 7e+17
+    },
+    "name": "Glimmering Geoduck",
+    "world": null
+   },
+   {
+    "effects": {
+     "gilded": "+80%",
+     "infernal": "+0.20x/+0.001x",
+     "polychrome": "+140%",
+     "standard": "Bar Output Multiplier +40%"
+    },
+    "gild": {
+     "gems": 240000.0,
+     "gold": 25000000.0,
+     "pp": 8e+17
+    },
+    "name": "Laviathan",
+    "world": null
+   },
+   {
+    "effects": {
+     "gilded": "+28%",
+     "infernal": "+0.20x/+0.001x",
+     "polychrome": "+56%",
+     "standard": "Super Stonks Multiplier +14%"
+    },
+    "gild": {
+     "gems": 270000.0,
+     "gold": 25000000.0,
+     "pp": 9e+17
+    },
+    "name": "Storm Serpent",
+    "world": null
+   },
+   {
+    "effects": {
+     "gilded": "+20%",
+     "infernal": "+0.20x/+0.001x",
+     "polychrome": "+30%",
+     "standard": "Gems From Freebie +10%"
+    },
+    "gild": {
+     "gems": 300000.0,
+     "gold": 25000000.0,
+     "pp": 1e+18
+    },
+    "name": "Melting Gibbous",
+    "world": null
+   },
+   {
+    "effects": {
+     "gilded": "+0.30%",
+     "infernal": "+0.20x/+0.001x",
+     "polychrome": "+0.60%",
+     "standard": "Super Stonks Chance +0.15%"
+    },
+    "gild": {
+     "gems": 330000.0,
+     "gold": 25000000.0,
+     "pp": 1.1000000000000001e+18
+    },
+    "name": "Blackened Basker",
+    "world": null
+   }
+  ],
+  "Misc": [
+   {
+    "effects": {
+     "gilded": "1.10x",
+     "infernal": "+0.02x/+0.0x",
+     "polychrome": "1.20x",
+     "standard": "All Star Value 1.05x"
+    },
+    "gild": {
+     "gems": 1500.0,
+     "gold": 25000000.0,
+     "pp": 250000.0
+    },
+    "name": "Super Star",
+    "world": null
+   },
+   {
+    "effects": {
+     "gilded": "1.16x",
+     "infernal": "+0.02x/+0.0x",
+     "polychrome": "1.24x",
+     "standard": "Novagiant Combo Multiplier 1.08x"
+    },
+    "gild": {
+     "gems": 1500.0,
+     "gold": 25000000.0,
+     "pp": 250000.0
+    },
+    "name": "Novagiant Combo",
+    "world": null
+   },
+   {
+    "effects": {
+     "gilded": "1.20x",
+     "infernal": "+0.02x/+0.0x",
+     "polychrome": "1.40x",
+     "standard": "Experience Gain 1.10x"
+    },
+    "gild": {
+     "gems": 1500.0,
+     "gold": 25000000.0,
+     "pp": 250000.0
+    },
+    "name": "Miner Name",
+    "world": null
+   },
+   {
+    "effects": {
+     "gilded": "1.20x",
+     "infernal": "+0.02x/+0.0x",
+     "polychrome": "1.30x",
+     "standard": "Lootbug Loot Multiplier 1.10x"
+    },
+    "gild": {
+     "gems": 1500.0,
+     "gold": 25000000.0,
+     "pp": 250000.0
+    },
+    "name": "Lootbug",
+    "world": null
+   },
+   {
+    "effects": {
+     "gilded": "+4%",
+     "infernal": "+0.02x/+0.0x",
+     "polychrome": "+6%",
+     "standard": "Golden Lootbug Chance +2%"
+    },
+    "gild": {
+     "gems": 1500.0,
+     "gold": 25000000.0,
+     "pp": 250000.0
+    },
+    "name": "Golden Lootbug",
+    "world": null
+   },
+   {
+    "effects": {
+     "gilded": "0.90x",
+     "infernal": "+0.02x/+0.0x",
+     "polychrome": "0.80x",
+     "standard": "Floor Clear Req 0.95x"
+    },
+    "gild": {
+     "gems": 1500.0,
+     "gold": 25000000.0,
+     "pp": 250000.0
+    },
+    "name": "Prestige",
+    "world": null
+   },
+   {
+    "effects": {
+     "gilded": "+2",
+     "infernal": "+0.02x/+0.0x",
+     "polychrome": "+4",
+     "standard": "Freebie Gems +1"
+    },
+    "gild": {
+     "gems": 1500.0,
+     "gold": 25000000.0,
+     "pp": 250000.0
+    },
+    "name": "Freebie",
+    "world": null
+   },
+   {
+    "effects": {
+     "gilded": "1.20x",
+     "infernal": "+0.02x/+0.0x",
+     "polychrome": "1.30x",
+     "standard": "Stonks Multiplier 1.10x"
+    },
+    "gild": {
+     "gems": 1500.0,
+     "gold": 25000000.0,
+     "pp": 250000.0
+    },
+    "name": "Stonks",
+    "world": null
+   },
+   {
+    "effects": {
+     "gilded": "+1%",
+     "infernal": "+0.02x/+0.0x",
+     "polychrome": "+2%",
+     "standard": "Super Stonks Chance +0.50%"
+    },
+    "gild": {
+     "gems": 1500.0,
+     "gold": 25000000.0,
+     "pp": 250000.0
+    },
+    "name": "Super Stonks",
+    "world": null
+   },
+   {
+    "effects": {
+     "gilded": "+1%",
+     "infernal": "+0.02x/+0.0x",
+     "polychrome": "+2%",
+     "standard": "Ultra Stonks Chance +0.50%"
+    },
+    "gild": {
+     "gems": 1500.0,
+     "gold": 25000000.0,
+     "pp": 250000.0
+    },
+    "name": "Ultra Stonks",
+    "world": null
+   },
+   {
+    "effects": {
+     "gilded": "+2",
+     "infernal": "+0.02x/+0.0x",
+     "polychrome": "+3",
+     "standard": "Contract Point gain +1"
+    },
+    "gild": {
+     "gems": 1500.0,
+     "gold": 25000000.0,
+     "pp": 250000.0
+    },
+    "name": "Contract",
+    "world": null
+   },
+   {
+    "effects": {
+     "gilded": "1.10x",
+     "infernal": "+0.02x/+0.0x",
+     "polychrome": "1.20x",
+     "standard": "Void Portal Multiplier 1.05x"
+    },
+    "gild": {
+     "gems": 1500.0,
+     "gold": 25000000.0,
+     "pp": 250000.0
+    },
+    "name": "Void Portal",
+    "world": null
+   },
+   {
+    "effects": {
+     "gilded": "1.16x",
+     "infernal": "+0.02x/+0.0x",
+     "polychrome": "1.24x",
+     "standard": "Golden Void Portal Multi 1.08x"
+    },
+    "gild": {
+     "gems": 1500.0,
+     "gold": 25000000.0,
+     "pp": 250000.0
+    },
+    "name": "Golden Void Portal",
+    "world": null
+   },
+   {
+    "effects": {
+     "gilded": "1.16x",
+     "infernal": "+0.02x/+0.0x",
+     "polychrome": "1.24x",
+     "standard": "Rainbow Void Portal Multiplier 1.08x"
+    },
+    "gild": {
+     "gems": 1500.0,
+     "gold": 25000000.0,
+     "pp": 250000.0
+    },
+    "name": "Rainbow Void Portal",
+    "world": null
+   },
+   {
+    "effects": {
+     "gilded": "+16%",
+     "infernal": "+0.02x/+0.0x",
+     "polychrome": "+24%",
+     "standard": "Galactic Void Portal Multi +8%"
+    },
+    "gild": {
+     "gems": 1500.0,
+     "gold": 25000000.0,
+     "pp": 250000.0
+    },
+    "name": "Galactic Void Portal",
+    "world": null
+   },
+   {
+    "effects": {
+     "gilded": "1.12x",
+     "infernal": "+0.02x/+0.0x",
+     "polychrome": "1.24x",
+     "standard": "Golden Floor Multiplier 1.06x"
+    },
+    "gild": {
+     "gems": 1500.0,
+     "gold": 25000000.0,
+     "pp": 250000.0
+    },
+    "name": "World 1",
+    "world": 1
+   },
+   {
+    "effects": {
+     "gilded": "1.12x",
+     "infernal": "+0.02x/+0.0x",
+     "polychrome": "1.24x",
+     "standard": "Rainbow Floor Multiplier 1.06x"
+    },
+    "gild": {
+     "gems": 1500.0,
+     "gold": 25000000.0,
+     "pp": 250000.0
+    },
+    "name": "World 2",
+    "world": 2
+   },
+   {
+    "effects": {
+     "gilded": "1.12x",
+     "infernal": "+0.02x/+0.0x",
+     "polychrome": "1.24x",
+     "standard": "Galactic Floor Multi 1.06x"
+    },
+    "gild": {
+     "gems": 1500.0,
+     "gold": 25000000.0,
+     "pp": 250000.0
+    },
+    "name": "World 3",
+    "world": 3
+   },
+   {
+    "effects": {
+     "gilded": "1.12x",
+     "infernal": "+0.02x/+0.0x",
+     "polychrome": "1.24x",
+     "standard": "All Floor Multi 1.06x"
+    },
+    "gild": {
+     "gems": 1500.0,
+     "gold": 25000000.0,
+     "pp": 250000.0
+    },
+    "name": "World 4",
+    "world": 4
+   },
+   {
+    "effects": {
+     "gilded": "1.12x",
+     "infernal": "+0.02x/+0.0x",
+     "polychrome": "1.24x",
+     "standard": "Golden Ore Multiplier 1.06x"
+    },
+    "gild": {
+     "gems": 1500.0,
+     "gold": 25000000.0,
+     "pp": 250000.0
+    },
+    "name": "Golden Ore",
+    "world": null
+   },
+   {
+    "effects": {
+     "gilded": "1.12x",
+     "infernal": "+0.02x/+0.0x",
+     "polychrome": "1.24x",
+     "standard": "Rainbow Ore Multiplier 1.06x"
+    },
+    "gild": {
+     "gems": 1500.0,
+     "gold": 25000000.0,
+     "pp": 250000.0
+    },
+    "name": "Rainbow Ore",
+    "world": null
+   },
+   {
+    "effects": {
+     "gilded": "+10",
+     "infernal": "+0.02x/+0.0x",
+     "polychrome": "+20",
+     "standard": "Sushi Ticks +5"
+    },
+    "gild": {
+     "gems": 1500.0,
+     "gold": 25000000.0,
+     "pp": 250000.0
+    },
+    "name": "Sushi",
+    "world": null
+   },
+   {
+    "effects": {
+     "gilded": "-6.00%",
+     "infernal": "+0.02x/+0.0x",
+     "polychrome": "-10.00%",
+     "standard": "Arch Ability Cooldown -3.00%"
+    },
+    "gild": {
+     "gems": 1500.0,
+     "gold": 25000000.0,
+     "pp": 250000.0
+    },
+    "name": "Arch Ability",
+    "world": null
+   },
+   {
+    "effects": {
+     "gilded": "1.16x",
+     "infernal": "+0.02x/+0.0x",
+     "polychrome": "1.24x",
+     "standard": "Golden Vein Multiplier 1.08x"
+    },
+    "gild": {
+     "gems": 1500.0,
+     "gold": 25000000.0,
+     "pp": 250000.0
+    },
+    "name": "Golden Vein",
+    "world": null
+   },
+   {
+    "effects": {
+     "gilded": "1.16x",
+     "infernal": "+0.02x/+0.0x",
+     "polychrome": "1.24x",
+     "standard": "Rainbow Vein Multiplier 1.08x"
+    },
+    "gild": {
+     "gems": 1500.0,
+     "gold": 25000000.0,
+     "pp": 250000.0
+    },
+    "name": "Rainbow Vein",
+    "world": null
+   },
+   {
+    "effects": {
+     "gilded": "1.16x",
+     "infernal": "+0.02x/+0.0x",
+     "polychrome": "1.24x",
+     "standard": "Gleaming Vein Multiplier 1.08x"
+    },
+    "gild": {
+     "gems": 1500.0,
+     "gold": 25000000.0,
+     "pp": 250000.0
+    },
+    "name": "Gleaming Vein",
+    "world": null
+   },
+   {
+    "effects": {
+     "gilded": "1.05x",
+     "infernal": "+0.02x/+0.0x",
+     "polychrome": "1.10x",
+     "standard": "Fuel Duration 1.02x"
+    },
+    "gild": {
+     "gems": 1500.0,
+     "gold": 25000000.0,
+     "pp": 250000.0
+    },
+    "name": "Fuel",
+    "world": null
+   },
+   {
+    "effects": {
+     "gilded": "10%",
+     "infernal": "+0.02x/+0.0x",
+     "polychrome": "15%",
+     "standard": "Drone Experience Gain 5%"
+    },
+    "gild": {
+     "gems": 1500.0,
+     "gold": 25000000.0,
+     "pp": 250000.0
+    },
+    "name": "Blue Cow",
+    "world": null
+   },
+   {
+    "effects": {
+     "gilded": "1.20x",
+     "infernal": "+0.02x/+0.0x",
+     "polychrome": "1.40x",
+     "standard": "Pickaxe Damage 1.10x"
+    },
+    "gild": {
+     "gems": 1500.0,
+     "gold": 25000000.0,
+     "pp": 250000.0
+    },
+    "name": "Alex",
+    "world": null
+   },
+   {
+    "effects": {
+     "gilded": "0.20%",
+     "infernal": "+0.02x/+0.0x",
+     "polychrome": "0.30%",
+     "standard": "10x Contract Chance 0.10%"
+    },
+    "gild": {
+     "gems": 1500.0,
+     "gold": 25000000.0,
+     "pp": 250000.0
+    },
+    "name": "FrozenAra",
+    "world": null
+   },
+   {
+    "effects": {
+     "gilded": "1.20x",
+     "infernal": "+0.02x/+0.0x",
+     "polychrome": "1.40x",
+     "standard": "Prestige Point Gain 1.10x"
+    },
+    "gild": {
+     "gems": 1500.0,
+     "gold": 25000000.0,
+     "pp": 250000.0
+    },
+    "name": "Celio's Hat",
+    "world": null
+   },
+   {
+    "effects": {
+     "gilded": "1.08x",
+     "infernal": "+0.02x/+0.0x",
+     "polychrome": "1.12x",
+     "standard": "Coal Capacity 1.04x"
+    },
+    "gild": {
+     "gems": 1500.0,
+     "gold": 25000000.0,
+     "pp": 250000.0
+    },
+    "name": "Vydn",
+    "world": null
+   },
+   {
+    "effects": {
+     "gilded": "+6%",
+     "infernal": "+0.02x/+0.0x",
+     "polychrome": "+10%",
+     "standard": "Rainbow Floor Multi +3%"
+    },
+    "gild": {
+     "gems": 1500.0,
+     "gold": 25000000.0,
+     "pp": 250000.0
+    },
+    "name": "Lute",
+    "world": null
+   },
+   {
+    "effects": {
+     "gilded": "1.08x",
+     "infernal": "+0.02x/+0.0x",
+     "polychrome": "1.12x",
+     "standard": "Ore Sell Price 1.04x"
+    },
+    "gild": {
+     "gems": 1500.0,
+     "gold": 25000000.0,
+     "pp": 250000.0
+    },
+    "name": "Julk",
+    "world": null
+   },
+   {
+    "effects": {
+     "gilded": "1.04x",
+     "infernal": "+0.02x/+0.0x",
+     "polychrome": "1.08x",
+     "standard": "Vein Income Multi 1.02x"
+    },
+    "gild": {
+     "gems": 1500.0,
+     "gold": 25000000.0,
+     "pp": 250000.0
+    },
+    "name": "Tellacon",
+    "world": null
+   },
+   {
+    "effects": {
+     "gilded": "-2%",
+     "infernal": "-0.02x/-0.0x",
+     "polychrome": "-4%",
+     "standard": "Pet Quest Req -1%"
+    },
+    "gild": {
+     "gems": 1500.0,
+     "gold": 25000000.0,
+     "pp": 250000.0
+    },
+    "name": "Buns",
+    "world": null
+   },
+   {
+    "effects": {
+     "gilded": "1.05x",
+     "infernal": "+0.02x/+0.0x",
+     "polychrome": "1.10x",
+     "standard": "Fishing Rod Power Multi 1.02x"
+    },
+    "gild": {
+     "gems": 1500.0,
+     "gold": 25000000.0,
+     "pp": 250000.0
+    },
+    "name": "Fishing Rod",
+    "world": null
+   },
+   {
+    "effects": {
+     "gilded": "+2%",
+     "infernal": "+0.02x/+0.0x",
+     "polychrome": "+4%",
+     "standard": "Fish Income Multi +1%"
+    },
+    "gild": {
+     "gems": 1500.0,
+     "gold": 25000000.0,
+     "pp": 250000.0
+    },
+    "name": "Tap Tap",
+    "world": null
+   },
+   {
+    "effects": {
+     "gilded": "1.03x",
+     "infernal": "+0.02x/+0.0x",
+     "polychrome": "1.06x",
+     "standard": "Item Duration 1.01x"
+    },
+    "gild": {
+     "gems": 1500.0,
+     "gold": 25000000.0,
+     "pp": 250000.0
+    },
+    "name": "Code",
+    "world": null
+   },
+   {
+    "effects": {
+     "gilded": "1.02x",
+     "infernal": "+0.02x/+0.0x",
+     "polychrome": "1.03x",
+     "standard": "All Floor Multiplier 1.01x"
+    },
+    "gild": {
+     "gems": 1500.0,
+     "gold": 25000000.0,
+     "pp": 250000.0
+    },
+    "name": "Yummy Pizza",
+    "world": null
+   },
+   {
+    "effects": {
+     "gilded": "+2",
+     "infernal": "+0.02x/+0.0x",
+     "polychrome": "+4",
+     "standard": "Lootfrog Capacity +1"
+    },
+    "gild": {
+     "gems": 1500.0,
+     "gold": 25000000.0,
+     "pp": 250000.0
+    },
+    "name": "Lootfrog",
+    "world": null
+   },
+   {
+    "effects": {
+     "gilded": "+1%",
+     "infernal": "+0.02x/+0.0x",
+     "polychrome": "+2%",
+     "standard": "Golden Lootfrogs Chance +0.5%"
+    },
+    "gild": {
+     "gems": 1500.0,
+     "gold": 25000000.0,
+     "pp": 250000.0
+    },
+    "name": "Golden Lootfrog",
+    "world": null
+   },
+   {
+    "effects": {
+     "gilded": "1.18x",
+     "infernal": "+0.02x/+0.0x",
+     "polychrome": "1.27x",
+     "standard": "Big Lootfrog Multi 1.09x"
+    },
+    "gild": {
+     "gems": 1500.0,
+     "gold": 25000000.0,
+     "pp": 250000.0
+    },
+    "name": "Big Lootfrog",
+    "world": null
+   },
+   {
+    "effects": {
+     "gilded": "+0.40x",
+     "infernal": "+0.02x/+0.0x",
+     "polychrome": "+0.60x",
+     "standard": "Massive Lootfrog Chance +0.20%"
+    },
+    "gild": {
+     "gems": 1500.0,
+     "gold": 25000000.0,
+     "pp": 250000.0
+    },
+    "name": "Massive Lootfrog",
+    "world": null
+   },
+   {
+    "effects": {
+     "gilded": "1.04x",
+     "infernal": "+0.02x/+0.0x",
+     "polychrome": "1.06x",
+     "standard": "Golden Floor Multi 1.02x"
+    },
+    "gild": {
+     "gems": 1500.0,
+     "gold": 25000000.0,
+     "pp": 250000.0
+    },
+    "name": "Floor 73",
+    "world": null
+   },
+   {
+    "effects": {
+     "gilded": "+2%",
+     "infernal": "+0.02x/+0.0x",
+     "polychrome": "+3%",
+     "standard": "Extra Relic Chest Chance +1%"
+    },
+    "gild": {
+     "gems": 1500.0,
+     "gold": 25000000.0,
+     "pp": 250000.0
+    },
+    "name": "Relic",
+    "world": null
+   },
+   {
+    "effects": {
+     "gilded": "1.10x",
+     "infernal": "+0.02x/+0.0x",
+     "polychrome": "1.15x",
+     "standard": "Bomb Damage 1.05x"
+    },
+    "gild": {
+     "gems": 1500.0,
+     "gold": 25000000.0,
+     "pp": 250000.0
+    },
+    "name": "Bone",
+    "world": null
+   },
+   {
+    "effects": {
+     "gilded": "-4s",
+     "infernal": "+0.02x/+0.0x",
+     "polychrome": "-6s",
+     "standard": "Freebie Timer -2s"
+    },
+    "gild": {
+     "gems": 1500.0,
+     "gold": 25000000.0,
+     "pp": 250000.0
+    },
+    "name": "Store",
+    "world": null
+   },
+   {
+    "effects": {
+     "gilded": "+2%",
+     "infernal": "+0.02x/+0.0x",
+     "polychrome": "+4%",
+     "standard": "Wizard Loot Multi +1%"
+    },
+    "gild": {
+     "gems": 1500.0,
+     "gold": 25000000.0,
+     "pp": 250000.0
+    },
+    "name": "Cookie Clicker",
+    "world": null
+   },
+   {
+    "effects": {
+     "gilded": "+4%",
+     "infernal": "+0.02x/+0.0x",
+     "polychrome": "+7%",
+     "standard": "Mana Cap +2%"
+    },
+    "gild": {
+     "gems": 1500.0,
+     "gold": 25000000.0,
+     "pp": 250000.0
+    },
+    "name": "Mana",
+    "world": null
+   },
+   {
+    "effects": {
+     "gilded": "+2%",
+     "infernal": "+0.02x/+0.0x",
+     "polychrome": "+4%",
+     "standard": "Pet Level Up Chance +1%"
+    },
+    "gild": {},
+    "name": "Pet Pet",
+    "world": null
+   }
+  ],
+  "Orbs": [
+   {
+    "effects": {
+     "gilded": "+30%",
+     "infernal": "{{NA}}",
+     "polychrome": "+50%-75%",
+     "standard": "White Orb Trade Multiplier +15%"
+    },
+    "gild": {
+     "gems": 1500000.0,
+     "gold": 25000000.0,
+     "pp": 100000000.0
+    },
+    "name": "White Orb",
+    "world": null
+   },
+   {
+    "effects": {
+     "gilded": "+30%",
+     "infernal": "{{NA}}",
+     "polychrome": "+50%-75%",
+     "standard": "Green Orb Trade Multiplier +15%"
+    },
+    "gild": {
+     "gems": 1500000.0,
+     "gold": 25000000.0,
+     "pp": 100000000.0
+    },
+    "name": "Green Orb",
+    "world": null
+   },
+   {
+    "effects": {
+     "gilded": "+30%",
+     "infernal": "{{NA}}",
+     "polychrome": "+50%-75%",
+     "standard": "Purple Orb Trade Multiplier +15%"
+    },
+    "gild": {
+     "gems": 1500000.0,
+     "gold": 25000000.0,
+     "pp": 100000000.0
+    },
+    "name": "Purple Orb",
+    "world": null
+   },
+   {
+    "effects": {
+     "gilded": "+30%",
+     "infernal": "{{NA}}",
+     "polychrome": "+50%-75%",
+     "standard": "Orange Orb Trade Multiplier +15%"
+    },
+    "gild": {
+     "gems": 1500000.0,
+     "gold": 25000000.0,
+     "pp": 100000000.0
+    },
+    "name": "Orange Orb",
+    "world": null
+   },
+   {
+    "effects": {
+     "gilded": "+30%",
+     "infernal": "{{NA}}",
+     "polychrome": "+50%-75%",
+     "standard": "Red Orb Trade Multiplier +15%"
+    },
+    "gild": {
+     "gems": 1500000.0,
+     "gold": 25000000.0,
+     "pp": 100000000.0
+    },
+    "name": "Red Orb",
+    "world": null
+   },
+   {
+    "effects": {
+     "gilded": "+30%",
+     "infernal": "{{NA}}",
+     "polychrome": "+50%-75%",
+     "standard": "Yellow Orb Trade Multiplier +15%"
+    },
+    "gild": {
+     "gems": 1500000.0,
+     "gold": 25000000.0,
+     "pp": 100000000.0
+    },
+    "name": "Yellow Orb",
+    "world": null
+   }
+  ],
+  "Ores": [
+   {
+    "effects": {
+     "gilded": "2x",
+     "infernal": "+0.12x/+0.02x",
+     "polychrome": "4x-12.91x",
+     "standard": "Tin Ore Gain 1.50x"
+    },
+    "gild": {
+     "gems": 50.0,
+     "gold": 25000000.0,
+     "pp": 250000.0
+    },
+    "name": "Tin Ore",
+    "world": 1
+   },
+   {
+    "effects": {
+     "gilded": "2x",
+     "infernal": "+0.12x/+0.02x",
+     "polychrome": "4x-12.91x",
+     "standard": "Copper Ore Gain 1.50x"
+    },
+    "gild": {
+     "gems": 60.0,
+     "gold": 25000000.0,
+     "pp": 250000.0
+    },
+    "name": "Copper Ore",
+    "world": 1
+   },
+   {
+    "effects": {
+     "gilded": "2x",
+     "infernal": "+0.12x/+0.02x",
+     "polychrome": "4x-12.91x",
+     "standard": "Mithril Ore Gain 1.50x"
+    },
+    "gild": {
+     "gems": 70.0,
+     "gold": 25000000.0,
+     "pp": 250000.0
+    },
+    "name": "Mithril Ore",
+    "world": 1
+   },
+   {
+    "effects": {
+     "gilded": "2x",
+     "infernal": "+0.12x/+0.02x",
+     "polychrome": "4x-12.91x",
+     "standard": "Adamant Ore Gain 1.50x"
+    },
+    "gild": {
+     "gems": 80.0,
+     "gold": 25000000.0,
+     "pp": 250000.0
+    },
+    "name": "Adamant Ore",
+    "world": 1
+   },
+   {
+    "effects": {
+     "gilded": "2x",
+     "infernal": "+0.12x/+0.02x",
+     "polychrome": "4x-12.91x",
+     "standard": "Runite Ore Gain 1.50x"
+    },
+    "gild": {
+     "gems": 90.0,
+     "gold": 25000000.0,
+     "pp": 250000.0
+    },
+    "name": "Runite Ore",
+    "world": 1
+   },
+   {
+    "effects": {
+     "gilded": "2x",
+     "infernal": "+0.12x/+0.02x",
+     "polychrome": "4x-12.91x",
+     "standard": "Citrine Ore Gain 1.50x"
+    },
+    "gild": {
+     "gems": 100.0,
+     "gold": 25000000.0,
+     "pp": 250000.0
+    },
+    "name": "Citrine Ore",
+    "world": 1
+   },
+   {
+    "effects": {
+     "gilded": "2x",
+     "infernal": "+0.12x/+0.02x",
+     "polychrome": "4x-12.91x",
+     "standard": "Amethyst Ore Gain 1.50x"
+    },
+    "gild": {
+     "gems": 110.0,
+     "gold": 25000000.0,
+     "pp": 250000.0
+    },
+    "name": "Amethyst Ore",
+    "world": 1
+   },
+   {
+    "effects": {
+     "gilded": "2x",
+     "infernal": "+0.12x/+0.02x",
+     "polychrome": "4x-12.91x",
+     "standard": "Topaz Ore Gain 1.50x"
+    },
+    "gild": {
+     "gems": 120.0,
+     "gold": 25000000.0,
+     "pp": 250000.0
+    },
+    "name": "Topaz Ore",
+    "world": 1
+   },
+   {
+    "effects": {
+     "gilded": "2x",
+     "infernal": "+0.12x/+0.02x",
+     "polychrome": "4x-12.91x",
+     "standard": "Obsidian Ore Gain 1.50x"
+    },
+    "gild": {
+     "gems": 130.0,
+     "gold": 25000000.0,
+     "pp": 250000.0
+    },
+    "name": "Obsidian Ore",
+    "world": 1
+   },
+   {
+    "effects": {
+     "gilded": "2x",
+     "infernal": "+0.12x/+0.02x",
+     "polychrome": "4x-12.91x",
+     "standard": "Demonite Ore Gain 1.50x"
+    },
+    "gild": {
+     "gems": 140.0,
+     "gold": 25000000.0,
+     "pp": 250000.0
+    },
+    "name": "Demonite Ore",
+    "world": 1
+   },
+   {
+    "effects": {
+     "gilded": "2x",
+     "infernal": "+0.12x/+0.02x",
+     "polychrome": "4x-12.91x",
+     "standard": "VR-Tin Ore Gain 1.50x"
+    },
+    "gild": {
+     "gems": 150.0,
+     "gold": 25000000.0,
+     "pp": 250000.0
+    },
+    "name": "VR-Tin Ore",
+    "world": 1
+   },
+   {
+    "effects": {
+     "gilded": "2x",
+     "infernal": "+0.12x/+0.02x",
+     "polychrome": "4x-12.91x",
+     "standard": "VR-Amethyst Ore Gain 1.50x"
+    },
+    "gild": {
+     "gems": 160.0,
+     "gold": 25000000.0,
+     "pp": 250000.0
+    },
+    "name": "VR-Amethyst Ore",
+    "world": 1
+   },
+   {
+    "effects": {
+     "gilded": "2x",
+     "infernal": "+0.12x/+0.02x",
+     "polychrome": "4x-12.91x",
+     "standard": "VR-Demonite Ore Gain 1.50x"
+    },
+    "gild": {
+     "gems": 170.0,
+     "gold": 25000000.0,
+     "pp": 250000.0
+    },
+    "name": "VR-Demonite Ore",
+    "world": 1
+   },
+   {
+    "effects": {
+     "gilded": "2x",
+     "infernal": "+0.12x/+0.02x",
+     "polychrome": "4x-12.91x",
+     "standard": "VR-ERROR Ore Gain 1.50x"
+    },
+    "gild": {
+     "gems": 180.0,
+     "gold": 25000000.0,
+     "pp": 250000.0
+    },
+    "name": "VR-ERROR Ore",
+    "world": 1
+   },
+   {
+    "effects": {
+     "gilded": "2x",
+     "infernal": "+0.12x/+0.02x",
+     "polychrome": "4x-12.91x",
+     "standard": "Lunarium Ore Gain 1.50x"
+    },
+    "gild": {
+     "gems": 190.0,
+     "gold": 25000000.0,
+     "pp": 250000.0
+    },
+    "name": "Lunarium Ore",
+    "world": 1
+   },
+   {
+    "effects": {
+     "gilded": "2x",
+     "infernal": "+0.12x/+0.02x",
+     "polychrome": "4x-12.91x",
+     "standard": "Earth-C-137 Ore Gain 1.50x"
+    },
+    "gild": {
+     "gems": 200.0,
+     "gold": 25000000.0,
+     "pp": 250000.0
+    },
+    "name": "Earth-C-137 Ore",
+    "world": 1
+   },
+   {
+    "effects": {
+     "gilded": "2x",
+     "infernal": "+0.12x/+0.02x",
+     "polychrome": "4x-12.91x",
+     "standard": "Meteorite Ore Gain 1.50x"
+    },
+    "gild": {
+     "gems": 210.0,
+     "gold": 25000000.0,
+     "pp": 250000.0
+    },
+    "name": "Meteorite Ore",
+    "world": 1
+   },
+   {
+    "effects": {
+     "gilded": "2x",
+     "infernal": "+0.12x/+0.02x",
+     "polychrome": "4x-12.91x",
+     "standard": "Singularity Ore Gain 1.50x"
+    },
+    "gild": {
+     "gems": 220.0,
+     "gold": 25000000.0,
+     "pp": 250000.0
+    },
+    "name": "Singularity Ore",
+    "world": 1
+   },
+   {
+    "effects": {
+     "gilded": "2x",
+     "infernal": "+0.12x/+0.02x",
+     "polychrome": "4x-12.91x",
+     "standard": "Halium Ore Gain 1.50x"
+    },
+    "gild": {
+     "gems": 230.0,
+     "gold": 25000000.0,
+     "pp": 250000.0
+    },
+    "name": "Halium Ore",
+    "world": 1
+   },
+   {
+    "effects": {
+     "gilded": "2x",
+     "infernal": "+0.12x/+0.02x",
+     "polychrome": "4x-12.91x",
+     "standard": "Blasphemite Ore Gain 1.50x"
+    },
+    "gild": {
+     "gems": 240.0,
+     "gold": 25000000.0,
+     "pp": 250000.0
+    },
+    "name": "Blasphemite Ore",
+    "world": 1
+   },
+   {
+    "effects": {
+     "gilded": "2x",
+     "infernal": "+0.12x/+0.02x",
+     "polychrome": "4x-12.91x",
+     "standard": "Angelite Ore Gain 1.50x"
+    },
+    "gild": {
+     "gems": 250.0,
+     "gold": 25000000.0,
+     "pp": 250000.0
+    },
+    "name": "Angelite Ore",
+    "world": 1
+   },
+   {
+    "effects": {
+     "gilded": "2x",
+     "infernal": "+0.12x/+0.02x",
+     "polychrome": "4x-12.91x",
+     "standard": "Elysium Ore Gain 1.50x"
+    },
+    "gild": {
+     "gems": 260.0,
+     "gold": 25000000.0,
+     "pp": 250000.0
+    },
+    "name": "Elysium Ore",
+    "world": 1
+   },
+   {
+    "effects": {
+     "gilded": "2x",
+     "infernal": "+0.12x/+0.02x",
+     "polychrome": "4x-12.91x",
+     "standard": "Enemite Ore Gain 1.50x"
+    },
+    "gild": {
+     "gems": 270.0,
+     "gold": 25000000.0,
+     "pp": 250000.0
+    },
+    "name": "Enemite Ore",
+    "world": 1
+   },
+   {
+    "effects": {
+     "gilded": "2x",
+     "infernal": "+0.12x/+0.02x",
+     "polychrome": "4x-12.91x",
+     "standard": "Beepboopium Ore Gain 1.50x"
+    },
+    "gild": {
+     "gems": 280.0,
+     "gold": 25000000.0,
+     "pp": 250000.0
+    },
+    "name": "Beepboopium Ore",
+    "world": 1
+   },
+   {
+    "effects": {
+     "gilded": "2x",
+     "infernal": "+0.12x/+0.02x",
+     "polychrome": "4x-12.91x",
+     "standard": "Radion-73 Ore Gain 1.50x"
+    },
+    "gild": {
+     "gems": 290.0,
+     "gold": 25000000.0,
+     "pp": 250000.0
+    },
+    "name": "Radion-73 Ore",
+    "world": 1
+   },
+   {
+    "effects": {
+     "gilded": "2x",
+     "infernal": "+0.12x/+0.02x",
+     "polychrome": "4x-12.91x",
+     "standard": "Cranium Ore Gain 1.50x"
+    },
+    "gild": {
+     "gems": 300.0,
+     "gold": 25000000.0,
+     "pp": 250000.0
+    },
+    "name": "Cranium Ore",
+    "world": 1
+   },
+   {
+    "effects": {
+     "gilded": "2x",
+     "infernal": "+0.12x/+0.02x",
+     "polychrome": "4x-12.91x",
+     "standard": "Lapis Ore Gain 1.50x"
+    },
+    "gild": {
+     "gems": 310.0,
+     "gold": 25000000.0,
+     "pp": 250000.0
+    },
+    "name": "Lapis Ore",
+    "world": 2
+   },
+   {
+    "effects": {
+     "gilded": "2x",
+     "infernal": "+0.12x/+0.02x",
+     "polychrome": "4x-12.91x",
+     "standard": "Quartz Ore Gain 1.50x"
+    },
+    "gild": {
+     "gems": 320.0,
+     "gold": 25000000.0,
+     "pp": 250000.0
+    },
+    "name": "Quartz Ore",
+    "world": 2
+   },
+   {
+    "effects": {
+     "gilded": "2x",
+     "infernal": "+0.12x/+0.02x",
+     "polychrome": "4x-12.91x",
+     "standard": "Glacialite Ore Gain 1.50x"
+    },
+    "gild": {
+     "gems": 330.0,
+     "gold": 25000000.0,
+     "pp": 250000.0
+    },
+    "name": "Glacialite Ore",
+    "world": 2
+   },
+   {
+    "effects": {
+     "gilded": "2x",
+     "infernal": "+0.12x/+0.02x",
+     "polychrome": "4x-12.91x",
+     "standard": "Twinklestone Ore Gain 1.50x"
+    },
+    "gild": {
+     "gems": 340.0,
+     "gold": 25000000.0,
+     "pp": 250000.0
+    },
+    "name": "Twinklestone Ore",
+    "world": 2
+   },
+   {
+    "effects": {
+     "gilded": "2x",
+     "infernal": "+0.12x/+0.02x",
+     "polychrome": "4x-12.91x",
+     "standard": "Sandcasium Ore Gain 1.50x"
+    },
+    "gild": {
+     "gems": 350.0,
+     "gold": 25000000.0,
+     "pp": 250000.0
+    },
+    "name": "Sandcasium Ore",
+    "world": 2
+   },
+   {
+    "effects": {
+     "gilded": "2x",
+     "infernal": "+0.12x/+0.02x",
+     "polychrome": "4x-12.91x",
+     "standard": "Clamite Ore Gain 1.50x"
+    },
+    "gild": {
+     "gems": 360.0,
+     "gold": 25000000.0,
+     "pp": 250000.0
+    },
+    "name": "Clamite Ore",
+    "world": 2
+   },
+   {
+    "effects": {
+     "gilded": "2x",
+     "infernal": "+0.12x/+0.02x",
+     "polychrome": "4x-12.91x",
+     "standard": "Thunderstone Ore Gain 1.50x"
+    },
+    "gild": {
+     "gems": 370.0,
+     "gold": 25000000.0,
+     "pp": 250000.0
+    },
+    "name": "Thunderstone Ore",
+    "world": 2
+   },
+   {
+    "effects": {
+     "gilded": "2x",
+     "infernal": "+0.12x/+0.02x",
+     "polychrome": "4x-12.91x",
+     "standard": "Crabrock Ore Gain 1.50x"
+    },
+    "gild": {
+     "gems": 380.0,
+     "gold": 25000000.0,
+     "pp": 250000.0
+    },
+    "name": "Crabrock Ore",
+    "world": 2
+   },
+   {
+    "effects": {
+     "gilded": "2x",
+     "infernal": "+0.12x/+0.02x",
+     "polychrome": "4x-12.91x",
+     "standard": "Hailstone Ore Gain 1.50x"
+    },
+    "gild": {
+     "gems": 390.0,
+     "gold": 25000000.0,
+     "pp": 250000.0
+    },
+    "name": "Hailstone Ore",
+    "world": 2
+   },
+   {
+    "effects": {
+     "gilded": "2x",
+     "infernal": "+0.12x/+0.02x",
+     "polychrome": "4x-12.91x",
+     "standard": "Frostbite Ore Gain 1.50x"
+    },
+    "gild": {
+     "gems": 400.0,
+     "gold": 25000000.0,
+     "pp": 250000.0
+    },
+    "name": "Frostbite Ore",
+    "world": 2
+   },
+   {
+    "effects": {
+     "gilded": "2x",
+     "infernal": "+0.12x/+0.02x",
+     "polychrome": "4x-12.91x",
+     "standard": "Icebloom Ore Gain 1.50x"
+    },
+    "gild": {
+     "gems": 410.0,
+     "gold": 25000000.0,
+     "pp": 250000.0
+    },
+    "name": "Icebloom Ore",
+    "world": 2
+   },
+   {
+    "effects": {
+     "gilded": "2x",
+     "infernal": "+0.12x/+0.02x",
+     "polychrome": "4x-12.91x",
+     "standard": "Pinguinus Ore Gain 1.50x"
+    },
+    "gild": {
+     "gems": 420.0,
+     "gold": 25000000.0,
+     "pp": 250000.0
+    },
+    "name": "Pinguinus Ore",
+    "world": 2
+   },
+   {
+    "effects": {
+     "gilded": "2x",
+     "infernal": "+0.12x/+0.02x",
+     "polychrome": "4x-12.91x",
+     "standard": "Macawrock Ore Gain 1.50x"
+    },
+    "gild": {
+     "gems": 430.0,
+     "gold": 25000000.0,
+     "pp": 250000.0
+    },
+    "name": "Macawrock Ore",
+    "world": 2
+   },
+   {
+    "effects": {
+     "gilded": "2x",
+     "infernal": "+0.12x/+0.02x",
+     "polychrome": "4x-12.91x",
+     "standard": "Cocore Ore Gain 1.50x"
+    },
+    "gild": {
+     "gems": 440.0,
+     "gold": 25000000.0,
+     "pp": 250000.0
+    },
+    "name": "Cocore Ore",
+    "world": 2
+   },
+   {
+    "effects": {
+     "gilded": "2x",
+     "infernal": "+0.12x/+0.02x",
+     "polychrome": "4x-12.91x",
+     "standard": "Rafflenium Ore Gain 1.50x"
+    },
+    "gild": {
+     "gems": 450.0,
+     "gold": 25000000.0,
+     "pp": 250000.0
+    },
+    "name": "Rafflenium Ore",
+    "world": 2
+   },
+   {
+    "effects": {
+     "gilded": "2x",
+     "infernal": "+0.12x/+0.02x",
+     "polychrome": "4x-12.91x",
+     "standard": "Carnivorian Ore Gain 1.50x"
+    },
+    "gild": {
+     "gems": 460.0,
+     "gold": 25000000.0,
+     "pp": 250000.0
+    },
+    "name": "Carnivorian Ore",
+    "world": 2
+   },
+   {
+    "effects": {
+     "gilded": "2x",
+     "infernal": "+0.12x/+0.02x",
+     "polychrome": "4x-12.91x",
+     "standard": "Infernite Ore Gain 1.50x"
+    },
+    "gild": {
+     "gems": 470.0,
+     "gold": 25000000.0,
+     "pp": 250000.0
+    },
+    "name": "Infernite Ore",
+    "world": 2
+   },
+   {
+    "effects": {
+     "gilded": "2x",
+     "infernal": "+0.12x/+0.02x",
+     "polychrome": "4x-12.91x",
+     "standard": "Blood-Onyx Ore Gain 1.50x"
+    },
+    "gild": {
+     "gems": 480.0,
+     "gold": 25000000.0,
+     "pp": 250000.0
+    },
+    "name": "Blood-Onyx Ore",
+    "world": 2
+   },
+   {
+    "effects": {
+     "gilded": "2x",
+     "infernal": "+0.12x/+0.02x",
+     "polychrome": "4x-12.91x",
+     "standard": "Cyrogem Ore Gain 1.50x"
+    },
+    "gild": {
+     "gems": 490.0,
+     "gold": 25000000.0,
+     "pp": 250000.0
+    },
+    "name": "Cyrogem Ore",
+    "world": 2
+   },
+   {
+    "effects": {
+     "gilded": "2x",
+     "infernal": "+0.12x/+0.02x",
+     "polychrome": "4x-12.91x",
+     "standard": "Pinnaclite Ore Gain 1.50x"
+    },
+    "gild": {
+     "gems": 500.0,
+     "gold": 25000000.0,
+     "pp": 250000.0
+    },
+    "name": "Pinnaclite Ore",
+    "world": 2
+   },
+   {
+    "effects": {
+     "gilded": "2x",
+     "infernal": "+0.12x/+0.02x",
+     "polychrome": "4x-12.91x",
+     "standard": "Omeletite Ore Gain 1.50x"
+    },
+    "gild": {
+     "gems": 1500.0,
+     "gold": 25000000.0,
+     "pp": 2500000000000.0
+    },
+    "name": "Omeletite Ore",
+    "world": 3
+   },
+   {
+    "effects": {
+     "gilded": "2x",
+     "infernal": "+0.12x/+0.02x",
+     "polychrome": "4x-12.91x",
+     "standard": "Resinite Ore Gain 1.50x"
+    },
+    "gild": {
+     "gems": 1500.0,
+     "gold": 25000000.0,
+     "pp": 2500000000000.0
+    },
+    "name": "Resinite Ore",
+    "world": 3
+   },
+   {
+    "effects": {
+     "gilded": "2x",
+     "infernal": "+0.12x/+0.02x",
+     "polychrome": "4x-12.91x",
+     "standard": "Impactium Ore Gain 1.50x"
+    },
+    "gild": {
+     "gems": 1500.0,
+     "gold": 25000000.0,
+     "pp": 2500000000000.0
+    },
+    "name": "Impactium Ore",
+    "world": 3
+   },
+   {
+    "effects": {
+     "gilded": "2x",
+     "infernal": "+0.12x/+0.02x",
+     "polychrome": "4x-12.91x",
+     "standard": "Tricerastone Ore Gain 1.50x"
+    },
+    "gild": {
+     "gems": 1500.0,
+     "gold": 25000000.0,
+     "pp": 2500000000000.0
+    },
+    "name": "Tricerastone Ore",
+    "world": 3
+   },
+   {
+    "effects": {
+     "gilded": "2x",
+     "infernal": "+0.12x/+0.02x",
+     "polychrome": "4x-12.91x",
+     "standard": "Duelysium Ore Gain 1.50x"
+    },
+    "gild": {
+     "gems": 1500.0,
+     "gold": 25000000.0,
+     "pp": 2500000000000.0
+    },
+    "name": "Duelysium Ore",
+    "world": 3
+   },
+   {
+    "effects": {
+     "gilded": "2x",
+     "infernal": "+0.12x/+0.02x",
+     "polychrome": "4x-12.91x",
+     "standard": "Arcusite Ore Gain 1.50x"
+    },
+    "gild": {
+     "gems": 1500.0,
+     "gold": 25000000.0,
+     "pp": 2500000000000.0
+    },
+    "name": "Arcusite Ore",
+    "world": 3
+   },
+   {
+    "effects": {
+     "gilded": "2x",
+     "infernal": "+0.12x/+0.02x",
+     "polychrome": "4x-12.91x",
+     "standard": "Phalanxite Ore Gain 1.50x"
+    },
+    "gild": {
+     "gems": 1500.0,
+     "gold": 25000000.0,
+     "pp": 2500000000000.0
+    },
+    "name": "Phalanxite Ore",
+    "world": 3
+   },
+   {
+    "effects": {
+     "gilded": "2x",
+     "infernal": "+0.12x/+0.02x",
+     "polychrome": "4x-12.91x",
+     "standard": "Guardium Ore Gain 1.50x"
+    },
+    "gild": {
+     "gems": 1500.0,
+     "gold": 25000000.0,
+     "pp": 2500000000000.0
+    },
+    "name": "Guardium Ore",
+    "world": 3
+   },
+   {
+    "effects": {
+     "gilded": "2x",
+     "infernal": "+0.12x/+0.02x",
+     "polychrome": "4x-12.91x",
+     "standard": "Cognite Ore Gain 1.50x"
+    },
+    "gild": {
+     "gems": 1500.0,
+     "gold": 25000000.0,
+     "pp": 2500000000000.0
+    },
+    "name": "Cognite Ore",
+    "world": 3
+   },
+   {
+    "effects": {
+     "gilded": "2x",
+     "infernal": "+0.12x/+0.02x",
+     "polychrome": "4x-12.91x",
+     "standard": "Telophite Ore Gain 1.50x"
+    },
+    "gild": {
+     "gems": 1500.0,
+     "gold": 25000000.0,
+     "pp": 2500000000000.0
+    },
+    "name": "Telophite Ore",
+    "world": 3
+   },
+   {
+    "effects": {
+     "gilded": "2x",
+     "infernal": "+0.12x/+0.02x",
+     "polychrome": "4x-12.91x",
+     "standard": "Steamstone Ore Gain 1.50x"
+    },
+    "gild": {
+     "gems": 1500.0,
+     "gold": 25000000.0,
+     "pp": 2500000000000.0
+    },
+    "name": "Steamstone Ore",
+    "world": 3
+   },
+   {
+    "effects": {
+     "gilded": "2x",
+     "infernal": "+0.12x/+0.02x",
+     "polychrome": "4x-12.91x",
+     "standard": "Equinine Ore Gain 1.50x"
+    },
+    "gild": {
+     "gems": 1500.0,
+     "gold": 25000000.0,
+     "pp": 2500000000000.0
+    },
+    "name": "Equinine Ore",
+    "world": 3
+   },
+   {
+    "effects": {
+     "gilded": "2x",
+     "infernal": "+0.12x/+0.02x",
+     "polychrome": "4x-12.91x",
+     "standard": "Dynamite Ore Gain 1.50x"
+    },
+    "gild": {
+     "gems": 1500.0,
+     "gold": 25000000.0,
+     "pp": 2500000000000.0
+    },
+    "name": "Dynamite Ore",
+    "world": 3
+   },
+   {
+    "effects": {
+     "gilded": "2x",
+     "infernal": "+0.12x/+0.02x",
+     "polychrome": "4x-12.91x",
+     "standard": "Genevium Ore Gain 1.50x"
+    },
+    "gild": {
+     "gems": 1500.0,
+     "gold": 25000000.0,
+     "pp": 2500000000000.0
+    },
+    "name": "Genevium Ore",
+    "world": 3
+   },
+   {
+    "effects": {
+     "gilded": "2x",
+     "infernal": "+0.12x/+0.02x",
+     "polychrome": "4x-12.91x",
+     "standard": "Manhattite Ore Gain 1.50x"
+    },
+    "gild": {
+     "gems": 1500.0,
+     "gold": 25000000.0,
+     "pp": 2500000000000.0
+    },
+    "name": "Manhattite Ore",
+    "world": 3
+   },
+   {
+    "effects": {
+     "gilded": "2x",
+     "infernal": "+0.12x/+0.02x",
+     "polychrome": "4x-12.91x",
+     "standard": "Rationium Ore Gain 1.50x"
+    },
+    "gild": {
+     "gems": 1500.0,
+     "gold": 25000000.0,
+     "pp": 2500000000000.0
+    },
+    "name": "Rationium Ore",
+    "world": 3
+   },
+   {
+    "effects": {
+     "gilded": "2x",
+     "infernal": "+0.12x/+0.02x",
+     "polychrome": "4x-12.91x",
+     "standard": "Vaporium Ore Gain 1.50x"
+    },
+    "gild": {
+     "gems": 1500.0,
+     "gold": 25000000.0,
+     "pp": 2500000000000.0
+    },
+    "name": "Vaporium Ore",
+    "world": 3
+   },
+   {
+    "effects": {
+     "gilded": "2x",
+     "infernal": "+0.12x/+0.02x",
+     "polychrome": "4x-12.91x",
+     "standard": "Palmite Ore Gain 1.50x"
+    },
+    "gild": {
+     "gems": 1500.0,
+     "gold": 25000000.0,
+     "pp": 2500000000000.0
+    },
+    "name": "Palmite Ore",
+    "world": 3
+   },
+   {
+    "effects": {
+     "gilded": "2x",
+     "infernal": "+0.12x/+0.02x",
+     "polychrome": "4x-12.91x",
+     "standard": "Ransomite Ore Gain 1.50x"
+    },
+    "gild": {
+     "gems": 1500.0,
+     "gold": 25000000.0,
+     "pp": 2500000000000.0
+    },
+    "name": "Ransomite Ore",
+    "world": 3
+   },
+   {
+    "effects": {
+     "gilded": "2x",
+     "infernal": "+0.12x/+0.02x",
+     "polychrome": "4x-12.91x",
+     "standard": "MVPD-1988 Ore Gain 1.50x"
+    },
+    "gild": {
+     "gems": 1500.0,
+     "gold": 25000000.0,
+     "pp": 2500000000000.0
+    },
+    "name": "MVPD-1988 Ore",
+    "world": 3
+   },
+   {
+    "effects": {
+     "gilded": "2x",
+     "infernal": "+0.12x/+0.02x",
+     "polychrome": "4x-12.91x",
+     "standard": "Chronite Ore Gain 1.50x"
+    },
+    "gild": {
+     "gems": 125000.0,
+     "gold": 25000000.0,
+     "pp": 2500000000000.0
+    },
+    "name": "Chronite Ore",
+    "world": 4
+   },
+   {
+    "effects": {
+     "gilded": "2x",
+     "infernal": "+0.12x/+0.02x",
+     "polychrome": "4x-12.91x",
+     "standard": "Hattium Ore Gain 1.50x"
+    },
+    "gild": {
+     "gems": 125000.0,
+     "gold": 25000000.0,
+     "pp": 2500000000000.0
+    },
+    "name": "Hattium Ore",
+    "world": 4
+   },
+   {
+    "effects": {
+     "gilded": "2x",
+     "infernal": "+0.12x/+0.02x",
+     "polychrome": "4x-12.91x",
+     "standard": "Pishalvite Ore Gain 1.50x"
+    },
+    "gild": {
+     "gems": 125000.0,
+     "gold": 25000000.0,
+     "pp": 2500000000000.0
+    },
+    "name": "Pishalvite Ore",
+    "world": 4
+   },
+   {
+    "effects": {
+     "gilded": "2x",
+     "infernal": "+0.12x/+0.02x",
+     "polychrome": "4x-12.91x",
+     "standard": "Teatimium Ore Gain 1.50x"
+    },
+    "gild": {
+     "gems": 125000.0,
+     "gold": 25000000.0,
+     "pp": 2500000000000.0
+    },
+    "name": "Teatimium Ore",
+    "world": 4
+   },
+   {
+    "effects": {
+     "gilded": "2x",
+     "infernal": "+0.12x/+0.02x",
+     "polychrome": "4x-12.91x",
+     "standard": "Rumium Ore Gain 1.50x"
+    },
+    "gild": {
+     "gems": 125000.0,
+     "gold": 25000000.0,
+     "pp": 2500000000000.0
+    },
+    "name": "Rumium Ore",
+    "world": 4
+   },
+   {
+    "effects": {
+     "gilded": "2x",
+     "infernal": "+0.12x/+0.02x",
+     "polychrome": "4x-12.91x",
+     "standard": "Anchorium Ore Gain 1.50x"
+    },
+    "gild": {
+     "gems": 125000.0,
+     "gold": 25000000.0,
+     "pp": 2500000000000.0
+    },
+    "name": "Anchorium Ore",
+    "world": 4
+   },
+   {
+    "effects": {
+     "gilded": "2x",
+     "infernal": "+0.12x/+0.02x",
+     "polychrome": "4x-12.91x",
+     "standard": "Mateyum Ore Gain 1.50x"
+    },
+    "gild": {
+     "gems": 125000.0,
+     "gold": 25000000.0,
+     "pp": 2500000000000.0
+    },
+    "name": "Mateyum Ore",
+    "world": 4
+   },
+   {
+    "effects": {
+     "gilded": "2x",
+     "infernal": "+0.12x/+0.02x",
+     "polychrome": "4x-12.91x",
+     "standard": "Hookite Ore Gain 1.50x"
+    },
+    "gild": {
+     "gems": 125000.0,
+     "gold": 25000000.0,
+     "pp": 2500000000000.0
+    },
+    "name": "Hookite Ore",
+    "world": 4
+   },
+   {
+    "effects": {
+     "gilded": "2x",
+     "infernal": "+0.12x/+0.02x",
+     "polychrome": "4x-12.91x",
+     "standard": "Carpetite Ore Gain 1.50x"
+    },
+    "gild": {
+     "gems": 125000.0,
+     "gold": 25000000.0,
+     "pp": 2500000000000.0
+    },
+    "name": "Carpetite Ore",
+    "world": 4
+   },
+   {
+    "effects": {
+     "gilded": "2x",
+     "infernal": "+0.12x/+0.02x",
+     "polychrome": "4x-12.91x",
+     "standard": "Djinnium Ore Gain 1.50x"
+    },
+    "gild": {
+     "gems": 125000.0,
+     "gold": 25000000.0,
+     "pp": 2500000000000.0
+    },
+    "name": "Djinnium Ore",
+    "world": 4
+   },
+   {
+    "effects": {
+     "gilded": "2x",
+     "infernal": "+0.12x/+0.02x",
+     "polychrome": "4x-12.91x",
+     "standard": "Sinbadium Ore Gain 1.50x"
+    },
+    "gild": {
+     "gems": 125000.0,
+     "gold": 25000000.0,
+     "pp": 2500000000000.0
+    },
+    "name": "Sinbadium Ore",
+    "world": 4
+   },
+   {
+    "effects": {
+     "gilded": "2x",
+     "infernal": "+0.12x/+0.02x",
+     "polychrome": "4x-12.91x",
+     "standard": "Turbanite Ore Gain 1.50x"
+    },
+    "gild": {
+     "gems": 125000.0,
+     "gold": 25000000.0,
+     "pp": 2500000000000.0
+    },
+    "name": "Turbanite Ore",
+    "world": 4
+   },
+   {
+    "effects": {},
+    "gild": {
+     "gems": 1250000.0,
+     "gold": 25000000.0,
+     "pp": 2500000000000.0
+    },
+    "name": "Carriagum Ore",
+    "world": 4
+   },
+   {
+    "effects": {},
+    "gild": {
+     "gems": 1250000.0,
+     "gold": 25000000.0,
+     "pp": 2500000000000.0
+    },
+    "name": "Crystal-Rose Ore",
+    "world": 4
+   },
+   {
+    "effects": {},
+    "gild": {
+     "gems": 1250000.0,
+     "gold": 25000000.0,
+     "pp": 2500000000000.0
+    },
+    "name": "Frogstone Ore",
+    "world": 4
+   },
+   {
+    "effects": {},
+    "gild": {
+     "gems": 1250000.0,
+     "gold": 25000000.0,
+     "pp": 2500000000000.0
+    },
+    "name": "Slipperite Ore",
+    "world": 4
+   },
+   {
+    "effects": {},
+    "gild": {
+     "gems": 1250000.0,
+     "gold": 25000000.0,
+     "pp": 2500000000000.0
+    },
+    "name": "Jellystone Ore",
+    "world": 4
+   },
+   {
+    "effects": {},
+    "gild": {
+     "gems": 1250000.0,
+     "gold": 25000000.0,
+     "pp": 2500000000000.0
+    },
+    "name": "Lollipopite Ore",
+    "world": 4
+   },
+   {
+    "effects": {},
+    "gild": {
+     "gems": 1250000.0,
+     "gold": 25000000.0,
+     "pp": 2500000000000.0
+    },
+    "name": "Mintium Ore",
+    "world": 4
+   },
+   {
+    "effects": {},
+    "gild": {
+     "gems": 1250000.0,
+     "gold": 25000000.0,
+     "pp": 2500000000000.0
+    },
+    "name": "Neopolium Ore",
+    "world": 4
+   }
+  ],
+  "Pets": [
+   {
+    "effects": {
+     "gilded": "+10%",
+     "infernal": "Bomb Recharge Speed +3.25%",
+     "polychrome": "+15%",
+     "standard": "Bomb Capacity +5%"
+    },
+    "gild": {
+     "gems": 750.0,
+     "gold": 25000000.0,
+     "pp": 3500000.0
+    },
+    "name": "Crab",
+    "world": null
+   },
+   {
+    "effects": {
+     "gilded": "+6%",
+     "infernal": "Pickaxe Damage +25%",
+     "polychrome": "+10%",
+     "standard": "Pickaxe Super/Ultra Crit Chance +3%"
+    },
+    "gild": {
+     "gems": 900.0,
+     "gold": 25000000.0,
+     "pp": 4250000.0
+    },
+    "name": "Dwarf",
+    "world": null
+   },
+   {
+    "effects": {
+     "gilded": "+10%",
+     "infernal": "Vein Income Multi +9%",
+     "polychrome": "+15%",
+     "standard": "Lootbug Spawn Rate +5%"
+    },
+    "gild": {
+     "gems": 1050.0,
+     "gold": 25000000.0,
+     "pp": 5000000.0
+    },
+    "name": "Duck",
+    "world": null
+   },
+   {
+    "effects": {
+     "gilded": "x0.88",
+     "infernal": "Item Duration +2.5%",
+     "polychrome": "x0.80",
+     "standard": "Contract Upgrade Cost Reduction x0.94"
+    },
+    "gild": {
+     "gems": 1200.0,
+     "gold": 25000000.0,
+     "pp": 5750000.0
+    },
+    "name": "Rabbit",
+    "world": null
+   },
+   {
+    "effects": {
+     "gilded": "+2x",
+     "infernal": "Golden Ore Multi +6%",
+     "polychrome": "+4x",
+     "standard": "Golden Floor Multi +1x"
+    },
+    "gild": {
+     "gems": 1350.0,
+     "gold": 25000000.0,
+     "pp": 6500000.0
+    },
+    "name": "Penguin",
+    "world": null
+   },
+   {
+    "effects": {
+     "gilded": "-6%",
+     "infernal": "Bar Output Multi +4%",
+     "polychrome": "-10%",
+     "standard": "Bar Craft Cost -3%"
+    },
+    "gild": {
+     "gems": 1500.0,
+     "gold": 25000000.0,
+     "pp": 7250000.0
+    },
+    "name": "Axolotl",
+    "world": null
+   },
+   {
+    "effects": {
+     "gilded": "+10%",
+     "infernal": "Super Stonks Multiplier +10%",
+     "polychrome": "+15%",
+     "standard": "Triple Lootbug Chance +5%"
+    },
+    "gild": {
+     "gems": 1650.0,
+     "gold": 25000000.0,
+     "pp": 8000000.0
+    },
+    "name": "Whale",
+    "world": null
+   },
+   {
+    "effects": {
+     "gilded": "+20%",
+     "infernal": "Rainbow Vein Multi +6.5%",
+     "polychrome": "+30%",
+     "standard": "Vein Spawn Rate +10%"
+    },
+    "gild": {
+     "gems": 1800.0,
+     "gold": 25000000.0,
+     "pp": 8750000.0
+    },
+    "name": "Totem",
+    "world": null
+   },
+   {
+    "effects": {
+     "gilded": "+2",
+     "infernal": "Stonks Chance +0.02%",
+     "polychrome": "+3",
+     "standard": "All Artifact Caps +1"
+    },
+    "gild": {
+     "gems": 1950.0,
+     "gold": 25000000.0,
+     "pp": 9500000.0
+    },
+    "name": "Happy-Bot",
+    "world": null
+   },
+   {
+    "effects": {
+     "gilded": "+20%",
+     "infernal": "Galactic Floor Chance +0.85%",
+     "polychrome": "+30%",
+     "standard": "Rainbow Floor Multiplier +10%"
+    },
+    "gild": {
+     "gems": 2100.0,
+     "gold": 25000000.0,
+     "pp": 10250000.0
+    },
+    "name": "Leprechaun",
+    "world": null
+   },
+   {
+    "effects": {
+     "gilded": "+10%",
+     "infernal": "Star Radiant Chance +0.25%",
+     "polychrome": "+15%",
+     "standard": "Super Star Spawn Rate +5%"
+    },
+    "gild": {
+     "gems": 2250.0,
+     "gold": 25000000.0,
+     "pp": 11000000.0
+    },
+    "name": "Starfish",
+    "world": null
+   },
+   {
+    "effects": {
+     "gilded": "2x",
+     "infernal": "Gleaming Vein Chance +0.85%",
+     "polychrome": "4x",
+     "standard": "Experience Gain 1.5x"
+    },
+    "gild": {
+     "gems": 2300.0,
+     "gold": 25000000.0,
+     "pp": 11750000.0
+    },
+    "name": "Dino",
+    "world": null
+   },
+   {
+    "effects": {
+     "gilded": "+2%",
+     "infernal": "5x Fishing Tick Chance +0.9%",
+     "polychrome": "+4%",
+     "standard": "Tiny Notice Chance +1%"
+    },
+    "gild": {
+     "gems": 2550.0,
+     "gold": 25000000.0,
+     "pp": 12500000.0
+    },
+    "name": "Mr Nibbles",
+    "world": null
+   },
+   {
+    "effects": {
+     "gilded": "+2%",
+     "infernal": "All Floor Multipliers +3%",
+     "polychrome": "+4%",
+     "standard": "Galactic Floor Chance +1%"
+    },
+    "gild": {
+     "gems": 2700.0,
+     "gold": 25000000.0,
+     "pp": 13250000.0
+    },
+    "name": "Nagini",
+    "world": null
+   },
+   {
+    "effects": {
+     "gilded": "+24%",
+     "infernal": "Lootfrog Loot Multi +4%",
+     "polychrome": "+50%",
+     "standard": "Rainbow portal Multiplier +12%"
+    },
+    "gild": {
+     "gems": 125000.0,
+     "gold": 25000000.0,
+     "pp": 14000000.0
+    },
+    "name": "Butterfly",
+    "world": null
+   },
+   {
+    "effects": {
+     "gilded": "+2%",
+     "infernal": "Essence Ultra Shiny Chance +0.32%",
+     "polychrome": "+4%",
+     "standard": "Essence Super Shiny Chance +1%"
+    },
+    "gild": {
+     "gems": 125000.0,
+     "gold": 25000000.0,
+     "pp": 14750000.0
+    },
+    "name": "Rhino",
+    "world": null
+   }
+  ],
+  "Runes": [
+   {
+    "effects": {
+     "gilded": "+30%",
+     "infernal": "{{NA}}",
+     "polychrome": "+50%-90%",
+     "standard": "Ash Rune Craft Multiplier +15%"
+    },
+    "gild": {
+     "gems": 1500000.0,
+     "gold": 25000000.0,
+     "pp": 100000000.0
+    },
+    "name": "Ash Rune",
+    "world": null
+   },
+   {
+    "effects": {
+     "gilded": "+30%",
+     "infernal": "{{NA}}",
+     "polychrome": "+50%-90%",
+     "standard": "Brine Rune Craft Multiplier +15%"
+    },
+    "gild": {
+     "gems": 1500000.0,
+     "gold": 25000000.0,
+     "pp": 100000000.0
+    },
+    "name": "Brine Rune",
+    "world": null
+   },
+   {
+    "effects": {
+     "gilded": "+30%",
+     "infernal": "{{NA}}",
+     "polychrome": "+50%-90%",
+     "standard": "Chasm Rune Craft Multiplier +15%"
+    },
+    "gild": {
+     "gems": 1500000.0,
+     "gold": 25000000.0,
+     "pp": 100000000.0
+    },
+    "name": "Chasm Rune",
+    "world": null
+   },
+   {
+    "effects": {
+     "gilded": "+30%",
+     "infernal": "{{NA}}",
+     "polychrome": "+50%-90%",
+     "standard": "Rune Craft Multiplier +15%"
+    },
+    "gild": {
+     "gems": 1500000.0,
+     "gold": 25000000.0,
+     "pp": 100000000.0
+    },
+    "name": "Drift Rune",
+    "world": null
+   },
+   {
+    "effects": {
+     "gilded": "+30%",
+     "infernal": "{{NA}}",
+     "polychrome": "+50%-90%",
+     "standard": "Rune Craft Multiplier +15%"
+    },
+    "gild": {
+     "gems": 1500000.0,
+     "gold": 25000000.0,
+     "pp": 100000000.0
+    },
+    "name": "Echo Rune",
+    "world": null
+   }
+  ],
+  "Spells": [
+   {
+    "effects": {
+     "gilded": "+20%",
+     "infernal": "{{NA}}",
+     "polychrome": "+35%",
+     "standard": "Runic Surge Spell Effect +10%"
+    },
+    "gild": {
+     "gems": 1500000.0,
+     "gold": 25000000.0,
+     "pp": 100000000.0
+    },
+    "name": "Runic Surge",
+    "world": null
+   },
+   {
+    "effects": {
+     "gilded": "+20%",
+     "infernal": "{{NA}}",
+     "polychrome": "+35%",
+     "standard": "Rainbow Rift Spell Effect +10%"
+    },
+    "gild": {
+     "gems": 1500000.0,
+     "gold": 25000000.0,
+     "pp": 100000000.0
+    },
+    "name": "Rainbow Rift",
+    "world": null
+   },
+   {
+    "effects": {
+     "gilded": "+20%",
+     "infernal": "{{NA}}",
+     "polychrome": "+35%",
+     "standard": "Manaflow Spell Effect +10%"
+    },
+    "gild": {
+     "gems": 1500000.0,
+     "gold": 25000000.0,
+     "pp": 100000000.0
+    },
+    "name": "Manaflow",
+    "world": null
+   },
+   {
+    "effects": {
+     "gilded": "+20%",
+     "infernal": "{{NA}}",
+     "polychrome": "+35%",
+     "standard": "Radiancy Spell Effect +10%"
+    },
+    "gild": {
+     "gems": 1500000.0,
+     "gold": 25000000.0,
+     "pp": 100000000.0
+    },
+    "name": "Radiancy",
+    "world": null
+   },
+   {
+    "effects": {
+     "gilded": "+20%",
+     "infernal": "{{NA}}",
+     "polychrome": "+35%",
+     "standard": "Prismism Spell Effect +10%"
+    },
+    "gild": {
+     "gems": 1500000.0,
+     "gold": 25000000.0,
+     "pp": 100000000.0
+    },
+    "name": "Prismism",
+    "world": null
+   },
+   {
+    "effects": {
+     "gilded": "+20%",
+     "infernal": "{{NA}}",
+     "polychrome": "+35%",
+     "standard": "Veinboyant Spell Effect +10%"
+    },
+    "gild": {
+     "gems": 1500000.0,
+     "gold": 25000000.0,
+     "pp": 100000000.0
+    },
+    "name": "Veinboyant",
+    "world": null
+   },
+   {
+    "effects": {
+     "gilded": "+20%",
+     "infernal": "{{NA}}",
+     "polychrome": "+35%",
+     "standard": "Diggy Diggy Hole Spell Effect +10%"
+    },
+    "gild": {
+     "gems": 1500000.0,
+     "gold": 25000000.0,
+     "pp": 100000000.0
+    },
+    "name": "Diggy Diggy Hole",
+    "world": null
+   },
+   {
+    "effects": {
+     "gilded": "+20%",
+     "infernal": "{{NA}}",
+     "polychrome": "+35%",
+     "standard": "Blue Giant Spell Effect +10%"
+    },
+    "gild": {
+     "gems": 1500000.0,
+     "gold": 25000000.0,
+     "pp": 100000000.0
+    },
+    "name": "Blue Giant",
+    "world": null
+   },
+   {
+    "effects": {
+     "gilded": "+20%",
+     "infernal": "{{NA}}",
+     "polychrome": "+35%",
+     "standard": "Draconic Hoard Spell Effect +10%"
+    },
+    "gild": {
+     "gems": 1500000.0,
+     "gold": 25000000.0,
+     "pp": 100000000.0
+    },
+    "name": "Draconic Hoard",
+    "world": null
+   },
+   {
+    "effects": {
+     "gilded": "+20%",
+     "infernal": "{{NA}}",
+     "polychrome": "+35%",
+     "standard": "Rainbow Road Spell Effect +10%"
+    },
+    "gild": {
+     "gems": 1500000.0,
+     "gold": 25000000.0,
+     "pp": 100000000.0
+    },
+    "name": "Rainbow Road",
+    "world": null
+   },
+   {
+    "effects": {
+     "gilded": "+20%",
+     "infernal": "{{NA}}",
+     "polychrome": "+35%",
+     "standard": "Party Fever Spell Effect +10%"
+    },
+    "gild": {
+     "gems": 1500000.0,
+     "gold": 25000000.0,
+     "pp": 100000000.0
+    },
+    "name": "Party Fever",
+    "world": null
+   },
+   {
+    "effects": {
+     "gilded": "+20%",
+     "infernal": "{{NA}}",
+     "polychrome": "+35%",
+     "standard": "Bomb's Blessing Spell Effect +10%"
+    },
+    "gild": {
+     "gems": 1500000.0,
+     "gold": 25000000.0,
+     "pp": 100000000.0
+    },
+    "name": "Bomb's Blessing",
+    "world": null
+   },
+   {
+    "effects": {
+     "gilded": "+20%",
+     "infernal": "{{NA}}",
+     "polychrome": "+35%",
+     "standard": "Bug Magnet Spell Effect +10%"
+    },
+    "gild": {
+     "gems": 1500000.0,
+     "gold": 25000000.0,
+     "pp": 100000000.0
+    },
+    "name": "Bug Magnet",
+    "world": null
+   }
+  ],
+  "Stars": [
+   {
+    "effects": {
+     "gilded": "2x",
+     "infernal": "+0.20x/+0.01x",
+     "polychrome": "4x-7.84x",
+     "standard": "Aries Star Gain 1.50x"
+    },
+    "gild": {
+     "gems": 1000.0,
+     "gold": 25000000.0,
+     "pp": 100000000.0
+    },
+    "name": "Aries",
+    "world": null
+   },
+   {
+    "effects": {
+     "gilded": "2x",
+     "infernal": "+0.20x/+0.01x",
+     "polychrome": "4x-7.84x",
+     "standard": "Taurus Star Gain 1.50x"
+    },
+    "gild": {
+     "gems": 1000.0,
+     "gold": 25000000.0,
+     "pp": 100000000.0
+    },
+    "name": "Taurus",
+    "world": null
+   },
+   {
+    "effects": {
+     "gilded": "2x",
+     "infernal": "+0.20x/+0.01x",
+     "polychrome": "4x-7.84x",
+     "standard": "Gemini Star Gain 1.50x"
+    },
+    "gild": {
+     "gems": 1000.0,
+     "gold": 25000000.0,
+     "pp": 100000000.0
+    },
+    "name": "Gemini",
+    "world": null
+   },
+   {
+    "effects": {
+     "gilded": "2x",
+     "infernal": "+0.20x/+0.01x",
+     "polychrome": "4x-7.84x",
+     "standard": "Cancer Star Gain 1.50x"
+    },
+    "gild": {
+     "gems": 1000.0,
+     "gold": 25000000.0,
+     "pp": 100000000.0
+    },
+    "name": "Cancer",
+    "world": null
+   },
+   {
+    "effects": {
+     "gilded": "2x",
+     "infernal": "+0.20x/+0.01x",
+     "polychrome": "4x-7.84x",
+     "standard": "Leo Star Gain 1.50x"
+    },
+    "gild": {
+     "gems": 1000.0,
+     "gold": 25000000.0,
+     "pp": 100000000.0
+    },
+    "name": "Leo",
+    "world": null
+   },
+   {
+    "effects": {
+     "gilded": "2x",
+     "infernal": "+0.20x/+0.01x",
+     "polychrome": "4x-7.84x",
+     "standard": "Virgo Star Gain 1.50x"
+    },
+    "gild": {
+     "gems": 1000.0,
+     "gold": 25000000.0,
+     "pp": 100000000.0
+    },
+    "name": "Virgo",
+    "world": null
+   },
+   {
+    "effects": {
+     "gilded": "2x",
+     "infernal": "+0.20x/+0.01x",
+     "polychrome": "4x-7.84x",
+     "standard": "Libra Star Gain 1.50x"
+    },
+    "gild": {
+     "gems": 1000.0,
+     "gold": 25000000.0,
+     "pp": 100000000.0
+    },
+    "name": "Libra",
+    "world": null
+   },
+   {
+    "effects": {
+     "gilded": "2x",
+     "infernal": "+0.20x/+0.01x",
+     "polychrome": "4x-7.84x",
+     "standard": "Scorpio Star Gain 1.50x"
+    },
+    "gild": {
+     "gems": 1000.0,
+     "gold": 25000000.0,
+     "pp": 100000000.0
+    },
+    "name": "Scorpio",
+    "world": null
+   },
+   {
+    "effects": {
+     "gilded": "2x",
+     "infernal": "+0.20x/+0.01x",
+     "polychrome": "4x-7.84x",
+     "standard": "Sagittarius Star Gain 1.50x"
+    },
+    "gild": {
+     "gems": 1000.0,
+     "gold": 25000000.0,
+     "pp": 100000000.0
+    },
+    "name": "Sagittarius",
+    "world": null
+   },
+   {
+    "effects": {
+     "gilded": "2x",
+     "infernal": "+0.20x/+0.01x",
+     "polychrome": "4x-7.84x",
+     "standard": "Capricorn Star Gain 1.50x"
+    },
+    "gild": {
+     "gems": 1000.0,
+     "gold": 25000000.0,
+     "pp": 100000000.0
+    },
+    "name": "Capricorn",
+    "world": null
+   },
+   {
+    "effects": {
+     "gilded": "2x",
+     "infernal": "+0.20x/+0.01x",
+     "polychrome": "4x-7.84x",
+     "standard": "Aquarius Star Gain 1.50x"
+    },
+    "gild": {
+     "gems": 1000.0,
+     "gold": 25000000.0,
+     "pp": 100000000.0
+    },
+    "name": "Aquarius",
+    "world": null
+   },
+   {
+    "effects": {
+     "gilded": "2x",
+     "infernal": "+0.20x/+0.01x",
+     "polychrome": "4x-7.84x",
+     "standard": "Pisces Star Gain 1.50x"
+    },
+    "gild": {
+     "gems": 1000.0,
+     "gold": 25000000.0,
+     "pp": 100000000.0
+    },
+    "name": "Pisces",
+    "world": null
+   },
+   {
+    "effects": {
+     "gilded": "2x",
+     "infernal": "+0.20x/+0.01x",
+     "polychrome": "4x-7.84x",
+     "standard": "Ophiuchus Star Gain 1.50x"
+    },
+    "gild": {
+     "gems": 1000.0,
+     "gold": 25000000.0,
+     "pp": 100000000.0
+    },
+    "name": "Ophiuchus",
+    "world": null
+   },
+   {
+    "effects": {
+     "gilded": "2x",
+     "infernal": "+0.20x/+0.01x",
+     "polychrome": "4x-7.84x",
+     "standard": "Orion Star Gain 1.50x"
+    },
+    "gild": {
+     "gems": 2500.0,
+     "gold": 25000000.0,
+     "pp": 5500000000000.0
+    },
+    "name": "Orion",
+    "world": null
+   },
+   {
+    "effects": {
+     "gilded": "2x",
+     "infernal": "+0.20x/+0.01x",
+     "polychrome": "4x-7.84x",
+     "standard": "Hercules Star Gain 1.50x"
+    },
+    "gild": {
+     "gems": 2500.0,
+     "gold": 25000000.0,
+     "pp": 5500000000000.0
+    },
+    "name": "Hercules",
+    "world": null
+   },
+   {
+    "effects": {
+     "gilded": "2x",
+     "infernal": "+0.20x/+0.01x",
+     "polychrome": "4x-7.84x",
+     "standard": "Draco Star Gain 1.50x"
+    },
+    "gild": {
+     "gems": 2500.0,
+     "gold": 25000000.0,
+     "pp": 5500000000000.0
+    },
+    "name": "Draco",
+    "world": null
+   },
+   {
+    "effects": {
+     "gilded": "2x",
+     "infernal": "+0.20x/+0.01x",
+     "polychrome": "4x-7.84x",
+     "standard": "Cetus Star Gain 1.50x"
+    },
+    "gild": {
+     "gems": 2500.0,
+     "gold": 25000000.0,
+     "pp": 5500000000000.0
+    },
+    "name": "Cetus",
+    "world": null
+   },
+   {
+    "effects": {
+     "gilded": "2x",
+     "infernal": "+0.20x/+0.01x",
+     "polychrome": "4x-7.84x",
+     "standard": "Phoenix Star Gain 1.50x"
+    },
+    "gild": {
+     "gems": 2500.0,
+     "gold": 25000000.0,
+     "pp": 5500000000000.0
+    },
+    "name": "Phoenix",
+    "world": null
+   },
+   {
+    "effects": {
+     "gilded": "2x",
+     "infernal": "+0.20x/+0.01x",
+     "polychrome": "4x-7.84x",
+     "standard": "Eridanus Star Gain 1.50x"
+    },
+    "gild": {
+     "gems": 250000.0,
+     "gold": 25000000.0,
+     "pp": 5500000000000.0
+    },
+    "name": "Eridanus",
+    "world": null
+   },
+   {
+    "effects": {},
+    "gild": {
+     "gems": 1000000.0,
+     "gold": 25000000.0,
+     "pp": 5500000000000.0
+    },
+    "name": "Lynx",
+    "world": null
+   },
+   {
+    "effects": {},
+    "gild": {
+     "gems": 2500000.0,
+     "gold": 25000000.0,
+     "pp": 5500000000000.0
+    },
+    "name": "Vulpecula",
+    "world": null
+   },
+   {
+    "effects": {},
+    "gild": {
+     "gems": 2500000.0,
+     "gold": 25000000.0,
+     "pp": 5500000000000.0
+    },
+    "name": "Corvus",
+    "world": null
+   },
+   {
+    "effects": {},
+    "gild": {
+     "gems": 2500000.0,
+     "gold": 25000000.0,
+     "pp": 5500000000000.0
+    },
+    "name": "Hydra",
+    "world": null
+   }
+  ],
+  "Veins": [
+   {
+    "effects": {
+     "gilded": "2x",
+     "infernal": "+0.15x/+0.01x",
+     "polychrome": "4x-11.59x",
+     "standard": "Stone Vein Gain 1.50x"
+    },
+    "gild": {
+     "gems": 500.0,
+     "gold": 25000000.0,
+     "pp": 2500000.0
+    },
+    "name": "Stone Vein",
+    "world": 1
+   },
+   {
+    "effects": {
+     "gilded": "2x",
+     "infernal": "+0.15x/+0.01x",
+     "polychrome": "4x-11.59x",
+     "standard": "Magma Vein Gain 1.50x"
+    },
+    "gild": {
+     "gems": 600.0,
+     "gold": 25000000.0,
+     "pp": 3000000.0
+    },
+    "name": "Magma Vein",
+    "world": 1
+   },
+   {
+    "effects": {
+     "gilded": "2x",
+     "infernal": "+0.15x/+0.01x",
+     "polychrome": "4x-11.59x",
+     "standard": "Virtual Vein Gain 1.50x"
+    },
+    "gild": {
+     "gems": 700.0,
+     "gold": 25000000.0,
+     "pp": 3500000.0
+    },
+    "name": "Virtual Vein",
+    "world": 1
+   },
+   {
+    "effects": {
+     "gilded": "2x",
+     "infernal": "+0.15x/+0.01x",
+     "polychrome": "4x-11.59x",
+     "standard": "Space Vein Gain 1.50x"
+    },
+    "gild": {
+     "gems": 800.0,
+     "gold": 25000000.0,
+     "pp": 4000000.0
+    },
+    "name": "Space Vein",
+    "world": 1
+   },
+   {
+    "effects": {
+     "gilded": "2x",
+     "infernal": "+0.15x/+0.01x",
+     "polychrome": "4x-11.59x",
+     "standard": "Cloud Vein Gain 1.50x"
+    },
+    "gild": {
+     "gems": 900.0,
+     "gold": 25000000.0,
+     "pp": 4500000.0
+    },
+    "name": "Cloud Vein",
+    "world": 1
+   },
+   {
+    "effects": {
+     "gilded": "2x",
+     "infernal": "+0.15x/+0.01x",
+     "polychrome": "4x-11.59x",
+     "standard": "Atomic Vein Gain 1.50x"
+    },
+    "gild": {
+     "gems": 1000.0,
+     "gold": 25000000.0,
+     "pp": 5000000.0
+    },
+    "name": "Atomic Vein",
+    "world": 1
+   },
+   {
+    "effects": {
+     "gilded": "2x",
+     "infernal": "+0.15x/+0.01x",
+     "polychrome": "4x-11.59x",
+     "standard": "Deepsea Vein Gain 1.50x"
+    },
+    "gild": {
+     "gems": 1100.0,
+     "gold": 25000000.0,
+     "pp": 5500000.0
+    },
+    "name": "Deepsea Vein",
+    "world": 2
+   },
+   {
+    "effects": {
+     "gilded": "2x",
+     "infernal": "+0.15x/+0.01x",
+     "polychrome": "4x-11.59x",
+     "standard": "Beach Vein Gain 1.50x"
+    },
+    "gild": {
+     "gems": 1200.0,
+     "gold": 25000000.0,
+     "pp": 6000000.0
+    },
+    "name": "Beach Vein",
+    "world": 2
+   },
+   {
+    "effects": {
+     "gilded": "2x",
+     "infernal": "+0.15x/+0.01x",
+     "polychrome": "4x-11.59x",
+     "standard": "Valley Vein Gain 1.50x"
+    },
+    "gild": {
+     "gems": 1300.0,
+     "gold": 25000000.0,
+     "pp": 6500000.0
+    },
+    "name": "Valley Vein",
+    "world": 2
+   },
+   {
+    "effects": {
+     "gilded": "2x",
+     "infernal": "+0.15x/+0.01x",
+     "polychrome": "4x-11.59x",
+     "standard": "Jungle Vein Gain 1.50x"
+    },
+    "gild": {
+     "gems": 1400.0,
+     "gold": 25000000.0,
+     "pp": 7000000.0
+    },
+    "name": "Jungle Vein",
+    "world": 2
+   },
+   {
+    "effects": {
+     "gilded": "2x",
+     "infernal": "+0.15x/+0.01x",
+     "polychrome": "4x-11.59x",
+     "standard": "Volcano Vein Gain 1.50x"
+    },
+    "gild": {
+     "gems": 1500.0,
+     "gold": 25000000.0,
+     "pp": 7500000.0
+    },
+    "name": "Volcano Vein",
+    "world": 2
+   },
+   {
+    "effects": {
+     "gilded": "2x",
+     "infernal": "+0.15x/+0.01x",
+     "polychrome": "4x-11.59x",
+     "standard": "Jurassic Vein Gain 1.50x"
+    },
+    "gild": {
+     "gems": 1600.0,
+     "gold": 25000000.0,
+     "pp": 8000000.0
+    },
+    "name": "Jurassic Vein",
+    "world": 3
+   },
+   {
+    "effects": {
+     "gilded": "2x",
+     "infernal": "+0.15x/+0.01x",
+     "polychrome": "4x-11.59x",
+     "standard": "Roman Vein Gain 1.50x"
+    },
+    "gild": {
+     "gems": 1700.0,
+     "gold": 25000000.0,
+     "pp": 8500000.0
+    },
+    "name": "Roman Vein",
+    "world": 3
+   },
+   {
+    "effects": {
+     "gilded": "2x",
+     "infernal": "+0.15x/+0.01x",
+     "polychrome": "4x-11.59x",
+     "standard": "Industrial Vein Gain 1.50x"
+    },
+    "gild": {
+     "gems": 1800.0,
+     "gold": 25000000.0,
+     "pp": 9000000.0
+    },
+    "name": "Industrial Vein",
+    "world": 3
+   },
+   {
+    "effects": {
+     "gilded": "2x",
+     "infernal": "+0.15x/+0.01x",
+     "polychrome": "4x-11.59x",
+     "standard": "Warfront Vein Gain 1.50x"
+    },
+    "gild": {
+     "gems": 1900.0,
+     "gold": 25000000.0,
+     "pp": 9500000.0
+    },
+    "name": "Warfront Vein",
+    "world": 3
+   },
+   {
+    "effects": {
+     "gilded": "2x",
+     "infernal": "+0.15x/+0.01x",
+     "polychrome": "4x-11.59x",
+     "standard": "Neon Vein Gain 1.50x"
+    },
+    "gild": {
+     "gems": 2000.0,
+     "gold": 25000000.0,
+     "pp": 10000000.0
+    },
+    "name": "Neon Vein",
+    "world": 3
+   },
+   {
+    "effects": {},
+    "gild": {
+     "gems": 250000.0,
+     "gold": 25000000.0,
+     "pp": 10500000.0
+    },
+    "name": "Wonderland Vein",
+    "world": 4
+   },
+   {
+    "effects": {},
+    "gild": {
+     "gems": 250000.0,
+     "gold": 25000000.0,
+     "pp": 11000000.0
+    },
+    "name": "Pirate Vein",
+    "world": 4
+   },
+   {
+    "effects": {},
+    "gild": {
+     "gems": 250000.0,
+     "gold": 25000000.0,
+     "pp": 11500000.0
+    },
+    "name": "Arabian Vein",
+    "world": 4
+   },
+   {
+    "effects": {},
+    "gild": {
+     "gems": 1000000.0,
+     "gold": 25000000.0,
+     "pp": 12000000.0
+    },
+    "name": "Enchanted Vein",
+    "world": 4
+   },
+   {
+    "effects": {},
+    "gild": {
+     "gems": 2500000.0,
+     "gold": 25000000.0,
+     "pp": 12500000.0
+    },
+    "name": "Candyland Vein",
+    "world": 4
+   }
+  ]
+ },
+ "gaps": [
+  {
+   "category": "Ores",
+   "name": "Carriagum Ore",
+   "what": "card-effects"
+  },
+  {
+   "category": "Ores",
+   "name": "Crystal-Rose Ore",
+   "what": "card-effects"
+  },
+  {
+   "category": "Ores",
+   "name": "Frogstone Ore",
+   "what": "card-effects"
+  },
+  {
+   "category": "Ores",
+   "name": "Slipperite Ore",
+   "what": "card-effects"
+  },
+  {
+   "category": "Ores",
+   "name": "Jellystone Ore",
+   "what": "card-effects"
+  },
+  {
+   "category": "Ores",
+   "name": "Lollipopite Ore",
+   "what": "card-effects"
+  },
+  {
+   "category": "Ores",
+   "name": "Mintium Ore",
+   "what": "card-effects"
+  },
+  {
+   "category": "Ores",
+   "name": "Neopolium Ore",
+   "what": "card-effects"
+  },
+  {
+   "category": "Bars",
+   "name": "Carriagum Bar",
+   "what": "card-effects"
+  },
+  {
+   "category": "Bars",
+   "name": "Crystal-Rose Bar",
+   "what": "card-effects"
+  },
+  {
+   "category": "Bars",
+   "name": "Frogstone Bar",
+   "what": "card-effects"
+  },
+  {
+   "category": "Bars",
+   "name": "Slipperite Bar",
+   "what": "card-effects"
+  },
+  {
+   "category": "Bars",
+   "name": "Jellystone Bar",
+   "what": "card-effects"
+  },
+  {
+   "category": "Bars",
+   "name": "Lollipopite Bar",
+   "what": "card-effects"
+  },
+  {
+   "category": "Bars",
+   "name": "Mintium Bar",
+   "what": "card-effects"
+  },
+  {
+   "category": "Bars",
+   "name": "Neopolium Bar",
+   "what": "card-effects"
+  },
+  {
+   "category": "Misc",
+   "name": "Pet Pet",
+   "what": "card-gild"
+  },
+  {
+   "category": "Stars",
+   "name": "Lynx",
+   "what": "card-effects"
+  },
+  {
+   "category": "Stars",
+   "name": "Vulpecula",
+   "what": "card-effects"
+  },
+  {
+   "category": "Stars",
+   "name": "Corvus",
+   "what": "card-effects"
+  },
+  {
+   "category": "Stars",
+   "name": "Hydra",
+   "what": "card-effects"
+  },
+  {
+   "category": "Veins",
+   "name": "Wonderland Vein",
+   "what": "card-effects"
+  },
+  {
+   "category": "Veins",
+   "name": "Pirate Vein",
+   "what": "card-effects"
+  },
+  {
+   "category": "Veins",
+   "name": "Arabian Vein",
+   "what": "card-effects"
+  },
+  {
+   "category": "Veins",
+   "name": "Enchanted Vein",
+   "what": "card-effects"
+  },
+  {
+   "category": "Veins",
+   "name": "Candyland Vein",
+   "what": "card-effects"
+  },
+  {
+   "category": "Essences",
+   "name": "Unknown Essence",
+   "what": "card-gild"
+  }
+ ],
+ "ores": [
+  {
+   "effect": null,
+   "floors": [
+    1,
+    2
+   ],
+   "name": "Tin",
+   "world": 1
+  },
+  {
+   "effect": null,
+   "floors": [
+    1,
+    4
+   ],
+   "name": "Copper",
+   "world": 1
+  },
+  {
+   "effect": null,
+   "floors": [
+    3,
+    6
+   ],
+   "name": "Mithril",
+   "world": 1
+  },
+  {
+   "effect": null,
+   "floors": [
+    5,
+    8
+   ],
+   "name": "Adamant",
+   "world": 1
+  },
+  {
+   "effect": null,
+   "floors": [
+    7,
+    10
+   ],
+   "name": "Runite",
+   "world": 1
+  },
+  {
+   "effect": null,
+   "floors": [
+    9,
+    12
+   ],
+   "name": "Citrine",
+   "world": 1
+  },
+  {
+   "effect": null,
+   "floors": [
+    11,
+    14
+   ],
+   "name": "Amethyst",
+   "world": 1
+  },
+  {
+   "effect": null,
+   "floors": [
+    13,
+    16
+   ],
+   "name": "Topaz",
+   "world": 1
+  },
+  {
+   "effect": null,
+   "floors": [
+    15,
+    18
+   ],
+   "name": "Obsidian",
+   "world": 1
+  },
+  {
+   "effect": null,
+   "floors": [
+    17,
+    18
+   ],
+   "name": "Demonite",
+   "world": 1
+  },
+  {
+   "effect": null,
+   "floors": [
+    19,
+    20
+   ],
+   "name": "VR-Tin",
+   "world": 1
+  },
+  {
+   "effect": null,
+   "floors": [
+    19,
+    22
+   ],
+   "name": "VR-Amethyst",
+   "world": 1
+  },
+  {
+   "effect": null,
+   "floors": [
+    21,
+    24
+   ],
+   "name": "VR-Demonite",
+   "world": 1
+  },
+  {
+   "effect": null,
+   "floors": [
+    23,
+    24
+   ],
+   "name": "VR-ERROR",
+   "world": 1
+  },
+  {
+   "effect": null,
+   "floors": [
+    25,
+    26
+   ],
+   "name": "Lunarium",
+   "world": 1
+  },
+  {
+   "effect": null,
+   "floors": [
+    25,
+    28
+   ],
+   "name": "Earth-C-137",
+   "world": 1
+  },
+  {
+   "effect": null,
+   "floors": [
+    27,
+    30
+   ],
+   "name": "Meteorite",
+   "world": 1
+  },
+  {
+   "effect": null,
+   "floors": [
+    29,
+    30
+   ],
+   "name": "Singularity",
+   "world": 1
+  },
+  {
+   "effect": null,
+   "floors": [
+    31,
+    32
+   ],
+   "name": "Halium",
+   "world": 1
+  },
+  {
+   "effect": null,
+   "floors": [
+    31,
+    34
+   ],
+   "name": "Blasphemite",
+   "world": 1
+  },
+  {
+   "effect": null,
+   "floors": [
+    33,
+    36
+   ],
+   "name": "Angelite",
+   "world": 1
+  },
+  {
+   "effect": null,
+   "floors": [
+    35,
+    36
+   ],
+   "name": "Elysium",
+   "world": 1
+  },
+  {
+   "effect": null,
+   "floors": [
+    37,
+    38
+   ],
+   "name": "Enemite",
+   "world": 1
+  },
+  {
+   "effect": null,
+   "floors": [
+    37,
+    40
+   ],
+   "name": "Beepboopium",
+   "world": 1
+  },
+  {
+   "effect": null,
+   "floors": [
+    39,
+    42
+   ],
+   "name": "Radion-73",
+   "world": 1
+  },
+  {
+   "effect": null,
+   "floors": [
+    41,
+    42
+   ],
+   "name": "Cranium",
+   "world": 1
+  },
+  {
+   "effect": "Super crit+ only",
+   "floors": [
+    43,
+    44
+   ],
+   "name": "Lapis",
+   "world": 2
+  },
+  {
+   "effect": "Damage -50%",
+   "floors": [
+    43,
+    46
+   ],
+   "name": "Quartz",
+   "world": 2
+  },
+  {
+   "effect": "Bomb Damage -75%",
+   "floors": [
+    45,
+    48
+   ],
+   "name": "Glacialite",
+   "world": 2
+  },
+  {
+   "effect": "Health +200%",
+   "floors": [
+    47,
+    48
+   ],
+   "name": "Twinklestone",
+   "world": 2
+  },
+  {
+   "effect": "Bomb Damage -75%",
+   "floors": [
+    49,
+    50
+   ],
+   "name": "Sandcasium",
+   "world": 2
+  },
+  {
+   "effect": "Super crit+ only",
+   "floors": [
+    49,
+    52
+   ],
+   "name": "Clamite",
+   "world": 2
+  },
+  {
+   "effect": "Damage -60%",
+   "floors": [
+    51,
+    54
+   ],
+   "name": "Thunderstone",
+   "world": 2
+  },
+  {
+   "effect": "Health +300%",
+   "floors": [
+    53,
+    54
+   ],
+   "name": "Crabrock",
+   "world": 2
+  },
+  {
+   "effect": "Ultra crit+ only",
+   "floors": [
+    55,
+    56
+   ],
+   "name": "Hailstone",
+   "world": 2
+  },
+  {
+   "effect": "Ultra crit+ only",
+   "floors": [
+    55,
+    58
+   ],
+   "name": "Frostbite",
+   "world": 2
+  },
+  {
+   "effect": "Health +300%",
+   "floors": [
+    57,
+    60
+   ],
+   "name": "Icebloom",
+   "world": 2
+  },
+  {
+   "effect": "Health +400%",
+   "floors": [
+    59,
+    60
+   ],
+   "name": "Pinguinus",
+   "world": 2
+  },
+  {
+   "effect": "Bomb Damage -85%",
+   "floors": [
+    61,
+    62
+   ],
+   "name": "Macawrock",
+   "world": 2
+  },
+  {
+   "effect": "Ultra crit+ only",
+   "floors": [
+    61,
+    64
+   ],
+   "name": "Cocore",
+   "world": 2
+  },
+  {
+   "effect": "Health +500%",
+   "floors": [
+    63,
+    66
+   ],
+   "name": "Rafflenium",
+   "world": 2
+  },
+  {
+   "effect": "Rainbow multi 0.5x",
+   "floors": [
+    65,
+    66
+   ],
+   "name": "Carnivorian",
+   "world": 2
+  },
+  {
+   "effect": "Bomb recharge 0.4x",
+   "floors": [
+    67,
+    68
+   ],
+   "name": "Infernite",
+   "world": 2
+  },
+  {
+   "effect": "Damage -70%",
+   "floors": [
+    67,
+    70
+   ],
+   "name": "Blood-Onyx",
+   "world": 2
+  },
+  {
+   "effect": "Golden floor =50%",
+   "floors": [
+    69,
+    72
+   ],
+   "name": "Cyrogem",
+   "world": 2
+  },
+  {
+   "effect": "Game speed -25%",
+   "floors": [
+    71,
+    72
+   ],
+   "name": "Pinnaclite",
+   "world": 2
+  },
+  {
+   "effect": "Health +600%",
+   "floors": [
+    73,
+    74
+   ],
+   "name": "Omeletite",
+   "world": 3
+  },
+  {
+   "effect": "Ultra crit+ only",
+   "floors": [
+    73,
+    76
+   ],
+   "name": "Resinite",
+   "world": 3
+  },
+  {
+   "effect": "Golden floor =50%",
+   "floors": [
+    75,
+    78
+   ],
+   "name": "Impactium",
+   "world": 3
+  },
+  {
+   "effect": "Health +800%",
+   "floors": [
+    77,
+    78
+   ],
+   "name": "Tricerastone",
+   "world": 3
+  },
+  {
+   "effect": "Ultra crit+ only",
+   "floors": [
+    79,
+    80
+   ],
+   "name": "Duelysium",
+   "world": 3
+  },
+  {
+   "effect": "Bomb recharge 0.3x",
+   "floors": [
+    79,
+    82
+   ],
+   "name": "Arcusite",
+   "world": 3
+  },
+  {
+   "effect": "Golden floor =45%",
+   "floors": [
+    81,
+    84
+   ],
+   "name": "Phalanxite",
+   "world": 3
+  },
+  {
+   "effect": "Damage -85%",
+   "floors": [
+    83,
+    84
+   ],
+   "name": "Guardium",
+   "world": 3
+  },
+  {
+   "effect": "Rainbow multi 0.5x",
+   "floors": [
+    85,
+    87
+   ],
+   "name": "Cognite",
+   "world": 3
+  },
+  {
+   "effect": "Omega crit+ only",
+   "floors": [
+    85,
+    89
+   ],
+   "name": "Telophite",
+   "world": 3
+  },
+  {
+   "effect": "Golden Floor =40%",
+   "floors": [
+    87,
+    90
+   ],
+   "name": "Steamstone",
+   "world": 3
+  },
+  {
+   "effect": "Game speed -25%",
+   "floors": [
+    89,
+    90
+   ],
+   "name": "Equinine",
+   "world": 3
+  },
+  {
+   "effect": "Game speed -25%",
+   "floors": [
+    91,
+    92
+   ],
+   "name": "Dynamite",
+   "world": 3
+  },
+  {
+   "effect": "Golden floor =45%",
+   "floors": [
+    91,
+    94
+   ],
+   "name": "Genevium",
+   "world": 3
+  },
+  {
+   "effect": "Omega Crit+ only",
+   "floors": [
+    93,
+    96
+   ],
+   "name": "Manhattite",
+   "world": 3
+  },
+  {
+   "effect": "Health +800%",
+   "floors": [
+    95,
+    96
+   ],
+   "name": "Rationium",
+   "world": 3
+  },
+  {
+   "effect": "Game speed -25%",
+   "floors": [
+    97,
+    98
+   ],
+   "name": "Vaporium",
+   "world": 3
+  },
+  {
+   "effect": "Health +800%",
+   "floors": [
+    97,
+    100
+   ],
+   "name": "Palmite",
+   "world": 3
+  },
+  {
+   "effect": "Golden floor =40%",
+   "floors": [
+    99,
+    102
+   ],
+   "name": "Ransomite",
+   "world": 3
+  },
+  {
+   "effect": "Rainbow multi 0.4x",
+   "floors": [
+    101,
+    102
+   ],
+   "name": "MVPD-1988",
+   "world": 3
+  },
+  {
+   "effect": "Bomb recharge 0.35x",
+   "floors": [
+    103,
+    104
+   ],
+   "name": "Chronite",
+   "world": 4
+  },
+  {
+   "effect": "Portal chance 0.4x",
+   "floors": [
+    103,
+    106
+   ],
+   "name": "Hattium",
+   "world": 4
+  },
+  {
+   "effect": "Golden floor =40%",
+   "floors": [
+    105,
+    108
+   ],
+   "name": "Pishalvite",
+   "world": 4
+  },
+  {
+   "effect": "Item buff drain 2x",
+   "floors": [
+    107,
+    108
+   ],
+   "name": "Teatimium",
+   "world": 4
+  },
+  {
+   "effect": "Rainbow multi 0.4x",
+   "floors": [
+    109,
+    110
+   ],
+   "name": "Rumium",
+   "world": 4
+  },
+  {
+   "effect": "Freebie rate 0.4x",
+   "floors": [
+    109,
+    112
+   ],
+   "name": "Anchorium",
+   "world": 4
+  },
+  {
+   "effect": "Golden floor =35%",
+   "floors": [
+    111,
+    114
+   ],
+   "name": "Mateyum",
+   "world": 4
+  },
+  {
+   "effect": "Lootbug spawn 0.35x",
+   "floors": [
+    113,
+    114
+   ],
+   "name": "Hookite",
+   "world": 4
+  },
+  {
+   "effect": "G.Ore Multi 0.5x",
+   "floors": [
+    115,
+    116
+   ],
+   "name": "Carpetite",
+   "world": 4
+  },
+  {
+   "effect": "Fuel depletion 2x",
+   "floors": [
+    115,
+    118
+   ],
+   "name": "Djinnium",
+   "world": 4
+  },
+  {
+   "effect": "Golden floor =30%",
+   "floors": [
+    117,
+    120
+   ],
+   "name": "Sinbadium",
+   "world": 4
+  },
+  {
+   "effect": "Game speed -30%",
+   "floors": [
+    119,
+    120
+   ],
+   "name": "Turbanite",
+   "world": 4
+  },
+  {
+   "effect": "Health +800%",
+   "floors": [
+    121,
+    122
+   ],
+   "name": "Carriagum",
+   "world": 4
+  },
+  {
+   "effect": "Game Speed -40%",
+   "floors": [
+    121,
+    124
+   ],
+   "name": "Crystal-Rose",
+   "world": 4
+  },
+  {
+   "effect": "Prismatic Chance -15%",
+   "floors": [
+    123,
+    126
+   ],
+   "name": "Frogstone",
+   "world": 4
+  },
+  {
+   "effect": "Bomb recharge 0.35x",
+   "floors": [
+    125,
+    126
+   ],
+   "name": "Slipperite",
+   "world": 4
+  },
+  {
+   "effect": "Health +800%",
+   "floors": [
+    127,
+    128
+   ],
+   "name": "Jellystone",
+   "world": 4
+  },
+  {
+   "effect": "Golden floor =30%",
+   "floors": [
+    127,
+    130
+   ],
+   "name": "Lollipopite",
+   "world": 4
+  },
+  {
+   "effect": "Portal chance 0.4x",
+   "floors": [
+    129,
+    132
+   ],
+   "name": "Mintium",
+   "world": 4
+  },
+  {
+   "effect": "Freebie rate 0.4x",
+   "floors": [
+    131,
+    132
+   ],
+   "name": "Neopolium",
+   "world": 4
+  }
+ ],
+ "skills": [
+  {
+   "base_cap": "1",
+   "column": "5",
+   "cost": "1",
+   "effect": "Pickaxe Crit Chance +5%\nPickaxe Crit Damage +15%",
+   "image": "",
+   "json_index": "0",
+   "note": "",
+   "obeliskreq": "4",
+   "parent": "Lucky Strikes",
+   "recommended": "false",
+   "row": "1",
+   "source_id": "Lucky Strikes",
+   "wikirecommended": "false"
+  },
+  {
+   "base_cap": "1",
+   "column": "3",
+   "cost": "1",
+   "effect": "Bomb Damage +25%",
+   "image": "",
+   "json_index": "1",
+   "note": "",
+   "obeliskreq": "",
+   "parent": "Lucky Strikes",
+   "recommended": "false",
+   "row": "2",
+   "source_id": "Bigger Blasts",
+   "wikirecommended": "false"
+  },
+  {
+   "base_cap": "1",
+   "column": "7",
+   "cost": "1",
+   "effect": "Double Craft Chance +5%",
+   "image": "",
+   "json_index": "2",
+   "note": "",
+   "obeliskreq": "",
+   "parent": "Lucky Strikes",
+   "recommended": "false",
+   "row": "2",
+   "source_id": "Ore Efficiency",
+   "wikirecommended": "false"
+  },
+  {
+   "base_cap": "1",
+   "column": "3",
+   "cost": "1",
+   "effect": "Pickaxe Damage +20%",
+   "image": "",
+   "json_index": "3",
+   "note": "",
+   "obeliskreq": "",
+   "parent": "Bigger Blasts",
+   "recommended": "false",
+   "row": "4",
+   "source_id": "Swing Harder",
+   "wikirecommended": "false"
+  },
+  {
+   "base_cap": "1",
+   "column": "7",
+   "cost": "1",
+   "effect": "Pickaxe Bar Cost -10",
+   "image": "",
+   "json_index": "4",
+   "note": "",
+   "obeliskreq": "",
+   "parent": "Ore Efficiency",
+   "recommended": "false",
+   "row": "4",
+   "source_id": "Ingot Intuition",
+   "wikirecommended": "false"
+  },
+  {
+   "base_cap": "1",
+   "column": "2",
+   "cost": "3",
+   "effect": "Bomb Damage +40%\nBomb Recharge Rate +10%\nBomb Crit Chance +5%",
+   "image": "",
+   "json_index": "5",
+   "note": "",
+   "obeliskreq": "",
+   "parent": "Swing Harder",
+   "recommended": "false",
+   "row": "6",
+   "source_id": "All-Round Bomber",
+   "wikirecommended": "false"
+  },
+  {
+   "base_cap": "1",
+   "column": "4",
+   "cost": "2",
+   "effect": "Increase Bomb Capacity +10\nBomb Damage +10%\nFree Bomb Chance +1%",
+   "image": "",
+   "json_index": "6",
+   "note": "",
+   "obeliskreq": "",
+   "parent": "Swing Harder",
+   "recommended": "true",
+   "row": "6",
+   "source_id": "Arsenal Adancement",
+   "wikirecommended": "false"
+  },
+  {
+   "base_cap": "1",
+   "column": "6",
+   "cost": "2",
+   "effect": "Floor Clear Requirement -10%\nPrestige Point Gain 1.2x\nOre Sell Price 1.2x",
+   "image": "",
+   "json_index": "7",
+   "note": "",
+   "obeliskreq": "",
+   "parent": "Ingot Intuition",
+   "recommended": "true",
+   "row": "6",
+   "source_id": "Easy Progressor",
+   "wikirecommended": "false"
+  },
+  {
+   "base_cap": "1",
+   "column": "8",
+   "cost": "3",
+   "effect": "Pickaxe Super Crit Chance +10%",
+   "image": "",
+   "json_index": "8",
+   "note": "",
+   "obeliskreq": "",
+   "parent": "Ingot Intuition",
+   "recommended": "true",
+   "row": "6",
+   "source_id": "Wait my Crits can Crit?",
+   "wikirecommended": "false"
+  },
+  {
+   "base_cap": "1",
+   "column": "2",
+   "cost": "2",
+   "effect": "Prestige Point Gain +25%\nExp Gain +25%",
+   "image": "",
+   "json_index": "9",
+   "note": "",
+   "obeliskreq": "",
+   "parent": "All-Round Bomber",
+   "recommended": "false",
+   "row": "8",
+   "source_id": "PP Go Up",
+   "wikirecommended": "false"
+  },
+  {
+   "base_cap": "1",
+   "column": "8",
+   "cost": "2",
+   "effect": "Gems from Freebie +1\nFreebie Relic Chance +1%",
+   "image": "",
+   "json_index": "10",
+   "note": "",
+   "obeliskreq": "",
+   "parent": "Wait my Crits can Crit?",
+   "recommended": "true",
+   "row": "8",
+   "source_id": "Gems & Chests",
+   "wikirecommended": "false"
+  },
+  {
+   "base_cap": "1",
+   "column": "2",
+   "cost": "4",
+   "effect": "Pickaxe Damage +40%\nPickaxe Crit Damage +20%\nPickaxe Radius +15%",
+   "image": "",
+   "json_index": "11",
+   "note": "",
+   "obeliskreq": "",
+   "parent": "PP Go Up",
+   "recommended": "false",
+   "row": "10",
+   "source_id": "Super Damage",
+   "wikirecommended": "false"
+  },
+  {
+   "base_cap": "1",
+   "column": "8",
+   "cost": "3",
+   "effect": "Freebie Timer -60s",
+   "image": "",
+   "json_index": "12",
+   "note": "",
+   "obeliskreq": "",
+   "parent": "Gems & Chests",
+   "recommended": "false",
+   "row": "10",
+   "source_id": "Just Wait Faster",
+   "wikirecommended": "false"
+  },
+  {
+   "base_cap": "1",
+   "column": "3",
+   "cost": "3",
+   "effect": "Triple Craft Chance +5%\n10x Craft Chance +1%",
+   "image": "",
+   "json_index": "13",
+   "note": "",
+   "obeliskreq": "",
+   "parent": "PP Go Up",
+   "recommended": "false",
+   "row": "12",
+   "source_id": "Hefty Hammers",
+   "wikirecommended": "false"
+  },
+  {
+   "base_cap": "1",
+   "column": "7",
+   "cost": "4",
+   "effect": "Pickaxe Damage +0.1% per Relic Chest Opened",
+   "image": "",
+   "json_index": "14",
+   "note": "",
+   "obeliskreq": "",
+   "parent": "Gems & Chests",
+   "recommended": "false",
+   "row": "12",
+   "source_id": "Relic Rampage",
+   "wikirecommended": "false"
+  },
+  {
+   "base_cap": "1",
+   "column": "3",
+   "cost": "5",
+   "effect": "Offline Items And Relics 2x\nBanked Freebie Cap +1\nBomb Capacity +10",
+   "image": "",
+   "json_index": "15",
+   "note": "",
+   "obeliskreq": "",
+   "parent": "Hefty Hammers",
+   "recommended": "true",
+   "row": "15",
+   "source_id": "Chronokeeper",
+   "wikirecommended": "false"
+  },
+  {
+   "base_cap": "1",
+   "column": "7",
+   "cost": "5",
+   "effect": "Unlock Gem Bomb",
+   "image": "",
+   "json_index": "16",
+   "note": "",
+   "obeliskreq": "",
+   "parent": "Relic Rampage",
+   "recommended": "true",
+   "row": "15",
+   "source_id": "Gem Bomb",
+   "wikirecommended": "true"
+  },
+  {
+   "base_cap": "1",
+   "column": "2",
+   "cost": "7",
+   "effect": "Drone Upgrade Level Cap +3",
+   "image": "",
+   "json_index": "17",
+   "note": "",
+   "obeliskreq": "",
+   "parent": "Hefty Hammers",
+   "recommended": "true",
+   "row": "17",
+   "source_id": "Mechanical Evolution",
+   "wikirecommended": "false"
+  },
+  {
+   "base_cap": "1",
+   "column": "8",
+   "cost": "7",
+   "effect": "Freebie Relic Chance +1%\nFreebie Relic Chance +1% per 250 Relics Opened",
+   "image": "",
+   "json_index": "18",
+   "note": "",
+   "obeliskreq": "",
+   "parent": "Relic Rampage",
+   "recommended": "true",
+   "row": "17",
+   "source_id": "Treasue Hunter",
+   "wikirecommended": "false"
+  },
+  {
+   "base_cap": "1",
+   "column": "3",
+   "cost": "5",
+   "effect": "Bomb Crit Damage +0.5% per Bomb Crit Chance\nBomb Super Crit Chance +20%\nFree Bomb Chance +3%",
+   "image": "",
+   "json_index": "19",
+   "note": "",
+   "obeliskreq": "",
+   "parent": "Chronokeeper",
+   "recommended": "false",
+   "row": "19",
+   "source_id": "Demolition Expert",
+   "wikirecommended": "false"
+  },
+  {
+   "base_cap": "1",
+   "column": "7",
+   "cost": "5",
+   "effect": "Pickaxe Ultra Crit Chance +20%",
+   "image": "",
+   "json_index": "20",
+   "note": "",
+   "obeliskreq": "",
+   "parent": "Gem Bomb",
+   "recommended": "false",
+   "row": "19",
+   "source_id": "Wait My Super Crits Can Crit?",
+   "wikirecommended": "false"
+  },
+  {
+   "base_cap": "1",
+   "column": "3",
+   "cost": "10",
+   "effect": "Unlock Auto-Bomber",
+   "image": "",
+   "json_index": "21",
+   "note": "",
+   "obeliskreq": "",
+   "parent": "Demolition Expert",
+   "recommended": "true",
+   "row": "22",
+   "source_id": "Auto-Bomber",
+   "wikirecommended": "true"
+  },
+  {
+   "base_cap": "1",
+   "column": "7",
+   "cost": "10",
+   "effect": "Golden Floor Ore Multiplier +2x",
+   "image": "",
+   "json_index": "22",
+   "note": "",
+   "obeliskreq": "",
+   "parent": "Wait My Super Crits Can Crit?",
+   "recommended": "false",
+   "row": "22",
+   "source_id": "Perfect Gold",
+   "wikirecommended": "false"
+  },
+  {
+   "base_cap": "1",
+   "column": "2",
+   "cost": "12",
+   "effect": "Bomb Damage +150%\nBomb Ultra Crit Chance +10%\nBomb Capacity +5",
+   "image": "",
+   "json_index": "23",
+   "note": "",
+   "obeliskreq": "",
+   "parent": "Auto-Bomber",
+   "recommended": "false",
+   "row": "25",
+   "source_id": "Flamboyant Bombs",
+   "wikirecommended": "false"
+  },
+  {
+   "base_cap": "1",
+   "column": "8",
+   "cost": "12",
+   "effect": "Ores Per Floor +2\nBar Craft Cost -10%",
+   "image": "",
+   "json_index": "24",
+   "note": "",
+   "obeliskreq": "",
+   "parent": "Perfect Gold",
+   "recommended": "false",
+   "row": "25",
+   "source_id": "More Ore More Problems",
+   "wikirecommended": "false"
+  },
+  {
+   "base_cap": "1",
+   "column": "1",
+   "cost": "12",
+   "effect": "Freebie Timer -60s\nFreebie Relic Chance +2%\nFreebie Refresh Chance +5%",
+   "image": "",
+   "json_index": "25",
+   "note": "",
+   "obeliskreq": "",
+   "parent": "Flamboyant Bombs",
+   "recommended": "true",
+   "row": "28",
+   "source_id": "Free? That's A Great Price!",
+   "wikirecommended": "true"
+  },
+  {
+   "base_cap": "1",
+   "column": "9",
+   "cost": "12",
+   "effect": "Pickaxe Damage +200%\nPickaxe Omega Crit Chance +10%",
+   "image": "",
+   "json_index": "26",
+   "note": "",
+   "obeliskreq": "",
+   "parent": "More Ore More Problems",
+   "recommended": "false",
+   "row": "28",
+   "source_id": "Wait My Ultra Crits Can Crit?",
+   "wikirecommended": "false"
+  },
+  {
+   "base_cap": "1",
+   "column": "3",
+   "cost": "18",
+   "effect": "All Artifact Caps +1\nAll Workshop Upgrade Caps +1",
+   "image": "",
+   "json_index": "27",
+   "note": "",
+   "obeliskreq": "",
+   "parent": "Free? That's A Great Price!",
+   "recommended": "false",
+   "row": "31",
+   "source_id": "Do These Upgrades Ever End",
+   "wikirecommended": "false"
+  },
+  {
+   "base_cap": "1",
+   "column": "7",
+   "cost": "18",
+   "effect": "Rainbow Floor Chance +1%",
+   "image": "",
+   "json_index": "28",
+   "note": "",
+   "obeliskreq": "",
+   "parent": "Wait My Ultra Crits Can Crit?",
+   "recommended": "false",
+   "row": "31",
+   "source_id": "Optical Phenomenon",
+   "wikirecommended": "false"
+  },
+  {
+   "base_cap": "1",
+   "column": "3",
+   "cost": "22",
+   "effect": "All Pets level up chance +15%\nChest Meter Fill Rate 15x",
+   "image": "",
+   "json_index": "29",
+   "note": "",
+   "obeliskreq": "17",
+   "parent": "Do These Upgrades Ever End",
+   "recommended": "false",
+   "row": "34",
+   "source_id": "Have You Tried Getting Luckier?",
+   "wikirecommended": "false"
+  },
+  {
+   "base_cap": "1",
+   "column": "7",
+   "cost": "22",
+   "effect": "Stonks Chance: 200 Gems +1%\nStonks Chance: 20 Item Chests +1%\nStonks Chance: 10 Relic Chests +1%",
+   "image": "",
+   "json_index": "30",
+   "note": "",
+   "obeliskreq": "17",
+   "parent": "Optical Phenomenon",
+   "recommended": "true",
+   "row": "34",
+   "source_id": "Stonks",
+   "wikirecommended": "true"
+  },
+  {
+   "base_cap": "1",
+   "column": "1",
+   "cost": "25",
+   "effect": "Fuel Duration +20%\nCoal Production -10s\nCoal Capacity +25%",
+   "image": "",
+   "json_index": "31",
+   "note": "",
+   "obeliskreq": "18",
+   "parent": "Have You Tried Getting Luckier?",
+   "recommended": "false",
+   "row": "36",
+   "source_id": "Gasoline Guzzler",
+   "wikirecommended": "false"
+  },
+  {
+   "base_cap": "1",
+   "column": "9",
+   "cost": "25",
+   "effect": "Ore Sell Price 2x\nGolden Floor Multiplier 1.2x",
+   "image": "",
+   "json_index": "32",
+   "note": "",
+   "obeliskreq": "18",
+   "parent": "Stonks",
+   "recommended": "false",
+   "row": "36",
+   "source_id": "I Have Wares, If You Have Coin",
+   "wikirecommended": "false"
+  },
+  {
+   "base_cap": "1",
+   "column": "3",
+   "cost": "32",
+   "effect": "Contract Points Earned +2\nTriple Contract Chance +8%\nContract Upgrade Refunds Per Prestige +1",
+   "image": "",
+   "json_index": "35",
+   "note": "",
+   "obeliskreq": "20",
+   "parent": "Y'all Got Any More Of Them Veins?",
+   "recommended": "false",
+   "row": "37",
+   "source_id": "Who's Asking For All These Bars?",
+   "wikirecommended": "false"
+  },
+  {
+   "base_cap": "1",
+   "column": "7",
+   "cost": "32",
+   "effect": "Rainbow Floor Chance +1%\n10x Craft Chance +2%\nBar Craft Cost -10%",
+   "image": "",
+   "json_index": "36",
+   "note": "",
+   "obeliskreq": "20",
+   "parent": "Saving for a Rainy Day",
+   "recommended": "false",
+   "row": "37",
+   "source_id": "I'm Running Out Of Creative Names",
+   "wikirecommended": "false"
+  },
+  {
+   "base_cap": "1",
+   "column": "2",
+   "cost": "28",
+   "effect": "Veinmorpher Bomb Unlock",
+   "image": "",
+   "json_index": "33",
+   "note": "",
+   "obeliskreq": "19",
+   "parent": "Gasoline Guzzler",
+   "recommended": "true",
+   "row": "40",
+   "source_id": "Y'all Got Any More Of Them Veins?",
+   "wikirecommended": "false"
+  },
+  {
+   "base_cap": "1",
+   "column": "8",
+   "cost": "28",
+   "effect": "Banked Freebie Cap +2\nBanked Lootbug Cap +2\nLootbug Gem Cost -1",
+   "image": "",
+   "json_index": "34",
+   "note": "",
+   "obeliskreq": "19",
+   "parent": "I Have Wares, If You Have Coin",
+   "recommended": "true",
+   "row": "40",
+   "source_id": "Saving for a Rainy Day",
+   "wikirecommended": "false"
+  },
+  {
+   "base_cap": "1",
+   "column": "4",
+   "cost": "36",
+   "effect": "Pickaxe Damage 2x\nPickaxe Ultra Crit Chance +15%\nExperience Gain +100%",
+   "image": "",
+   "json_index": "37",
+   "note": "",
+   "obeliskreq": "23",
+   "parent": "Who's Asking For All These Bars?",
+   "recommended": "false",
+   "row": "42",
+   "source_id": "Tons Of Damage",
+   "wikirecommended": "false"
+  },
+  {
+   "base_cap": "1",
+   "column": "6",
+   "cost": "36",
+   "effect": "Unlocks ability to follow Stars\nStar Supernova Multi +20%\nSuper Star Supernova Multi +20%",
+   "image": "",
+   "json_index": "38",
+   "note": "",
+   "obeliskreq": "23",
+   "parent": "I'm Running Out Of Creative Names",
+   "recommended": "false",
+   "row": "42",
+   "source_id": "Ctrl+F 'Stars'",
+   "wikirecommended": "false"
+  },
+  {
+   "base_cap": "1",
+   "column": "4",
+   "cost": "50",
+   "effect": "Damage +1% per Highest Stage\nMax Stamina +1% per Highest Stage\nSpeed Mod Gain +15",
+   "image": "",
+   "json_index": "46",
+   "note": "",
+   "obeliskreq": "30",
+   "parent": "Tons Of Damage",
+   "recommended": "false",
+   "row": "44",
+   "source_id": "Block Bonker",
+   "wikirecommended": "false"
+  },
+  {
+   "base_cap": "1",
+   "column": "6",
+   "cost": "50",
+   "effect": "Ability Duration +5\nAbility Cooldown -10s\nAbility Instacharge Chance +3%",
+   "image": "",
+   "json_index": "47",
+   "note": "",
+   "obeliskreq": "30",
+   "parent": "Ctrl+F 'Stars'",
+   "recommended": "false",
+   "row": "44",
+   "source_id": "Avada Keda-'",
+   "wikirecommended": "false"
+  },
+  {
+   "base_cap": "1",
+   "column": "3",
+   "cost": "40",
+   "effect": "Unlock Polychrome Cards",
+   "image": "",
+   "json_index": "41",
+   "note": "",
+   "obeliskreq": "26",
+   "parent": "Tons Of Damage",
+   "recommended": "true",
+   "row": "46",
+   "source_id": "This Is Gonna Take A While..",
+   "wikirecommended": "false"
+  },
+  {
+   "base_cap": "1",
+   "column": "7",
+   "cost": "40",
+   "effect": "Unlock +1 Drone",
+   "image": "",
+   "json_index": "40",
+   "note": "",
+   "obeliskreq": "26",
+   "parent": "Ctrl+F 'Stars'",
+   "recommended": "true",
+   "row": "46",
+   "source_id": "Three's A Crowd",
+   "wikirecommended": "false"
+  },
+  {
+   "base_cap": "3",
+   "column": "1",
+   "cost": "40",
+   "effect": "Fishing Drones +5\nFishing Drone Power +10%\nFish Multiplier +3%",
+   "image": "",
+   "json_index": "42",
+   "note": "",
+   "obeliskreq": "37",
+   "parent": "Gasoline Guzzler",
+   "recommended": "false",
+   "row": "48",
+   "source_id": "Fishing with Friends",
+   "wikirecommended": "false"
+  },
+  {
+   "base_cap": "3",
+   "column": "9",
+   "cost": "40",
+   "effect": "Tick Speed -2s\nDouble Tick Chance +2%\nTriple Tick Chance +1%",
+   "image": "",
+   "json_index": "44",
+   "note": "",
+   "obeliskreq": "37",
+   "parent": "I Have Wares, If You Have Coin",
+   "recommended": "false",
+   "row": "48",
+   "source_id": "Let's Pick Up The Pace",
+   "wikirecommended": "false"
+  },
+  {
+   "base_cap": "1",
+   "column": "3",
+   "cost": "65",
+   "effect": "Unlock Auto Prestige",
+   "image": "",
+   "json_index": "63",
+   "note": "",
+   "obeliskreq": "30",
+   "parent": "This Is Gonna Take A While..",
+   "recommended": "true",
+   "row": "49",
+   "source_id": "Take it back now y'all",
+   "wikirecommended": "false"
+  },
+  {
+   "base_cap": "3",
+   "column": "1",
+   "cost": "50",
+   "effect": "Tier 2 Items From Expert Notices +2\nItem Duration +15%\nNotice Fish Req -10%",
+   "image": "",
+   "json_index": "43",
+   "note": "",
+   "obeliskreq": "37",
+   "parent": "Fishing with Friends",
+   "recommended": "false",
+   "row": "50",
+   "source_id": "Friendship Ended With Tier 1 Items",
+   "wikirecommended": "false"
+  },
+  {
+   "base_cap": "3",
+   "column": "9",
+   "cost": "50",
+   "effect": "Fish Multiplier +1% per Fish Card\nShiny Fish Chance +0.1% per Fish Card",
+   "image": "",
+   "json_index": "45",
+   "note": "",
+   "obeliskreq": "37",
+   "parent": "Let's Pick Up The Pace",
+   "recommended": "false",
+   "row": "50",
+   "source_id": "With This Fish I Summon Two More Fish",
+   "wikirecommended": "false"
+  },
+  {
+   "base_cap": "1",
+   "column": "7",
+   "cost": "45",
+   "effect": "All Star Multi 1.1x\nVein Income Multi 1.1x\nGolden Floor Multi 1.1x\nBomb Recharge Rate 1.1x",
+   "image": "",
+   "json_index": "55",
+   "note": "",
+   "obeliskreq": "26",
+   "parent": "Polychrome Power",
+   "recommended": "false",
+   "row": "51",
+   "source_id": "Leprechaun's Legacy",
+   "wikirecommended": "false"
+  },
+  {
+   "base_cap": "1",
+   "column": "5",
+   "cost": "50",
+   "effect": "Pickaxe Damage +0.03x per Poly Card\nOre Sell Price +0.03x per Poly Card\nExp Gain +0.03x per Poly Card",
+   "image": "",
+   "json_index": "39",
+   "note": "",
+   "obeliskreq": "26",
+   "parent": "This Is Gonna Take A While..",
+   "recommended": "true",
+   "row": "52",
+   "source_id": "Polychrome Power",
+   "wikirecommended": "false"
+  },
+  {
+   "base_cap": "3",
+   "column": "9",
+   "cost": "100",
+   "effect": "Tier 2 Dock Power +3% per Legendary Fish Caught\nFishing Drone Power +2% per Legendary Fish Caught\nSuper Shiny Fish Chance +1% per Legendary Fish Caught",
+   "image": "",
+   "json_index": "52",
+   "note": "",
+   "obeliskreq": "50",
+   "parent": "With This Fish I Summon Two More Fish",
+   "recommended": "false",
+   "row": "53",
+   "source_id": "Completionist Gatekeeper",
+   "wikirecommended": "false"
+  },
+  {
+   "base_cap": "3",
+   "column": "1",
+   "cost": "100",
+   "effect": "Fishing Rod Power Multi +10%\nAbyss Dock Tick Req -2\nTier 2 Dock Tick Req -1\nFishing Drones +5",
+   "image": "",
+   "json_index": "51",
+   "note": "",
+   "obeliskreq": "50",
+   "parent": "Friendship Ended With Tier 1 Items",
+   "recommended": "false",
+   "row": "53",
+   "source_id": "Motley School",
+   "wikirecommended": "false"
+  },
+  {
+   "base_cap": "3",
+   "column": "3",
+   "cost": "65",
+   "effect": "Contract Upgrade Refunds Per Prestige +1\n10x Contract Point Chance +0.25%",
+   "image": "",
+   "json_index": "48",
+   "note": "",
+   "obeliskreq": "43",
+   "parent": "Polychrome Power",
+   "recommended": "false",
+   "row": "55",
+   "source_id": "Please Sir Don't Make Me Prestige Again",
+   "wikirecommended": "false"
+  },
+  {
+   "base_cap": "3",
+   "column": "5",
+   "cost": "70",
+   "effect": "Vein Polychrome Card Bonus +1x\nRainbow Vein Multi +6%",
+   "image": "",
+   "json_index": "49",
+   "note": "",
+   "obeliskreq": "44",
+   "parent": "Please Sir Don't Make Me Prestige Again",
+   "recommended": "false",
+   "row": "55",
+   "source_id": "Insane In The Vein Gain",
+   "wikirecommended": "false"
+  },
+  {
+   "base_cap": "3",
+   "column": "7",
+   "cost": "75",
+   "effect": "Orion Star Cap +2\nStar Supernova Multi +6%\nSuper Star 10x Chance +1%",
+   "image": "",
+   "json_index": "50",
+   "note": "",
+   "obeliskreq": "45",
+   "parent": "Insane In The Vein Gain",
+   "recommended": "false",
+   "row": "55",
+   "source_id": "Ctrl+C Ctrl+V Stars",
+   "wikirecommended": "false"
+  },
+  {
+   "base_cap": "1",
+   "column": "5",
+   "cost": "500",
+   "effect": "Unlocks Infernal Vein Cards",
+   "image": "",
+   "json_index": "53",
+   "note": "",
+   "obeliskreq": "60",
+   "parent": "Insane In The Vein Gain",
+   "recommended": "true",
+   "row": "57",
+   "source_id": "Flaming Veins",
+   "wikirecommended": "false"
+  },
+  {
+   "base_cap": "1",
+   "column": "7",
+   "cost": "500",
+   "effect": "Unlocks Infernal Star Cards",
+   "image": "",
+   "json_index": "54",
+   "note": "",
+   "obeliskreq": "60",
+   "parent": "Ctrl+C Ctrl+V Stars",
+   "recommended": "true",
+   "row": "57",
+   "source_id": "Astral Forge",
+   "wikirecommended": "false"
+  },
+  {
+   "base_cap": "3",
+   "column": "3",
+   "cost": "225",
+   "effect": "Banked Lootbug Cap +3\nLootbug Loot Multi +4%",
+   "image": "",
+   "json_index": "56",
+   "note": "",
+   "obeliskreq": "60",
+   "parent": "Please Sir Don't Make Me Prestige Again",
+   "recommended": "false",
+   "row": "59",
+   "source_id": "Anyone Up Lootin' They Bugs",
+   "wikirecommended": "false"
+  },
+  {
+   "base_cap": "3",
+   "column": "5",
+   "cost": "250",
+   "effect": "Void Portal Multi +5%\nVoid Drone Grade Cap +4",
+   "image": "",
+   "json_index": "57",
+   "note": "",
+   "obeliskreq": "60",
+   "parent": "Anyone Up Lootin' They Bugs",
+   "recommended": "false",
+   "row": "59",
+   "source_id": "Call Of The Void",
+   "wikirecommended": "false"
+  },
+  {
+   "base_cap": "1",
+   "column": "7",
+   "cost": "750",
+   "effect": "Golden Frog Multiplier +0.001x per Golden Frog Caught",
+   "image": "",
+   "json_index": "58",
+   "note": "",
+   "obeliskreq": "60",
+   "parent": "Call Of The Void",
+   "recommended": "false",
+   "row": "59",
+   "source_id": "Pond Yield",
+   "wikirecommended": "false"
+  },
+  {
+   "base_cap": "3",
+   "column": "3",
+   "cost": "750",
+   "effect": "Novagiant Combo Multi +5%\nStar Supergiant Chance +1%\nCapricorn Cap +3\nGemini Cap +2",
+   "image": "",
+   "json_index": "61",
+   "note": "",
+   "obeliskreq": "62",
+   "parent": "Frog Frenzy",
+   "recommended": "false",
+   "row": "61",
+   "source_id": "Why Are There Stars In My Mining Game",
+   "wikirecommended": "false"
+  },
+  {
+   "base_cap": "3",
+   "column": "5",
+   "cost": "950",
+   "effect": "Frogger Drone Grade Cap +2\nTriple Lootfrog Chance +1%\nFrog Capacity +1",
+   "image": "",
+   "json_index": "59",
+   "note": "",
+   "obeliskreq": "64",
+   "parent": "Call Of The Void",
+   "recommended": "false",
+   "row": "61",
+   "source_id": "Frog Frenzy",
+   "wikirecommended": "false"
+  },
+  {
+   "base_cap": "3",
+   "column": "7",
+   "cost": "950",
+   "effect": "Golden Void Portal Chance +2%\nGalactic Floor Chance +2%\nGolden Ore Chance +1%\nChain Drone Grade Cap +5",
+   "image": "",
+   "json_index": "62",
+   "note": "",
+   "obeliskreq": "64",
+   "parent": "Frog Frenzy",
+   "recommended": "false",
+   "row": "61",
+   "source_id": "I Buried It Here (55.251920, -6.483423)",
+   "wikirecommended": "false"
+  },
+  {
+   "base_cap": "1",
+   "column": "5",
+   "cost": "2000",
+   "effect": "Pickaxe Damage 2.5x\nScorpio Cap +5\nContract Upgrade Cap +2\nWorkshop Upgrade Cap +1",
+   "image": "",
+   "json_index": "60",
+   "note": "",
+   "obeliskreq": "64",
+   "parent": "Frog Frenzy",
+   "recommended": "true",
+   "row": "63",
+   "source_id": "Idle Obelisk Mincer",
+   "wikirecommended": "false"
+  },
+  {
+   "base_cap": "1",
+   "column": "3",
+   "cost": "12345",
+   "effect": "Galactic Portal Chance +1%\nVoid Portal Chance +5%\nVoid Drone Grade Cap +20",
+   "image": "",
+   "json_index": "64",
+   "note": "",
+   "obeliskreq": "70",
+   "parent": "Why Are There Stars In My Mining Game",
+   "recommended": "true",
+   "row": "64",
+   "source_id": "Portal Schmortal",
+   "wikirecommended": "false"
+  },
+  {
+   "base_cap": "1",
+   "column": "7",
+   "cost": "23456",
+   "effect": "Minotaur Drone Grade Cap +3\nGalactic Portal Multi +10%\nPrismatic Floor Chance +3%",
+   "image": "",
+   "json_index": "65",
+   "note": "",
+   "obeliskreq": "70",
+   "parent": "I Buried It Here (55.251920, -6.483423)",
+   "recommended": "true",
+   "row": "64",
+   "source_id": "Mess With The Bull",
+   "wikirecommended": "false"
+  },
+  {
+   "base_cap": "1",
+   "column": "5",
+   "cost": "34567",
+   "effect": "Arcanist Mana Regen +10%\nEssence Shiny Chance +1%\nEssence Brittle Chance +1%",
+   "image": "",
+   "json_index": "66",
+   "note": "",
+   "obeliskreq": "71",
+   "parent": "Idle Obelisk Mincer",
+   "recommended": "false",
+   "row": "65",
+   "source_id": "Straight Outta Yanille",
+   "wikirecommended": "false"
+  },
+  {
+   "base_cap": "1",
+   "column": "5",
+   "cost": "99999",
+   "effect": "Massive Lootfrog Chance +2%",
+   "image": "",
+   "json_index": "67",
+   "note": "Requires Successful Big Frog Roll!",
+   "obeliskreq": "72",
+   "parent": "Straight Outta Yanille",
+   "recommended": "false",
+   "row": "67",
+   "source_id": "Fronks",
+   "wikirecommended": "false"
+  },
+  {
+   "base_cap": "1",
+   "column": "1",
+   "cost": "100",
+   "effect": "Unlocks the ability to Wish for a Star, allowing to choose and lock a Star floor location in place",
+   "image": "",
+   "json_index": "68",
+   "note": "",
+   "obeliskreq": "55",
+   "parent": "Please Sir Don't Make Me Prestige Again",
+   "recommended": "false",
+   "row": "57",
+   "source_id": "Ctrl+S Stars",
+   "wikirecommended": "false"
+  }
+ ],
+ "source": {
+  "license": "CC BY-NC-SA 4.0",
+  "site": "https://shminer.miraheze.org"
+ },
+ "worlds": [
+  {
+   "floors": [
+    1,
+    42
+   ],
+   "world": 1
+  },
+  {
+   "floors": [
+    43,
+    72
+   ],
+   "world": 2
+  },
+  {
+   "floors": [
+    73,
+    102
+   ],
+   "world": 3
+  },
+  {
+   "floors": [
+    103,
+    132
+   ],
+   "world": 4
+  }
+ ],
+ "zones": [
+  {
+   "floors": [
+    1,
+    8
+   ],
+   "name": "Stone",
+   "world": 1
+  },
+  {
+   "floors": [
+    9,
+    18
+   ],
+   "name": "Magma",
+   "world": 1
+  },
+  {
+   "floors": [
+    19,
+    24
+   ],
+   "name": "Virtual",
+   "world": 1
+  },
+  {
+   "floors": [
+    25,
+    30
+   ],
+   "name": "Space",
+   "world": 1
+  },
+  {
+   "floors": [
+    31,
+    36
+   ],
+   "name": "Cloud",
+   "world": 1
+  },
+  {
+   "floors": [
+    37,
+    42
+   ],
+   "name": "Atomic",
+   "world": 1
+  },
+  {
+   "floors": [
+    43,
+    48
+   ],
+   "name": "Deepsea",
+   "world": 2
+  },
+  {
+   "floors": [
+    49,
+    54
+   ],
+   "name": "Beach",
+   "world": 2
+  },
+  {
+   "floors": [
+    55,
+    60
+   ],
+   "name": "Valley",
+   "world": 2
+  },
+  {
+   "floors": [
+    61,
+    66
+   ],
+   "name": "Jungle",
+   "world": 2
+  },
+  {
+   "floors": [
+    67,
+    72
+   ],
+   "name": "Volcano",
+   "world": 2
+  },
+  {
+   "floors": [
+    73,
+    78
+   ],
+   "name": "Jurassic",
+   "world": 3
+  },
+  {
+   "floors": [
+    79,
+    84
+   ],
+   "name": "Roman",
+   "world": 3
+  },
+  {
+   "floors": [
+    85,
+    90
+   ],
+   "name": "Industrial",
+   "world": 3
+  },
+  {
+   "floors": [
+    91,
+    96
+   ],
+   "name": "Warfront",
+   "world": 3
+  },
+  {
+   "floors": [
+    97,
+    102
+   ],
+   "name": "Neon",
+   "world": 3
+  },
+  {
+   "floors": [
+    103,
+    108
+   ],
+   "name": "Wonderland",
+   "world": 4
+  },
+  {
+   "floors": [
+    109,
+    114
+   ],
+   "name": "Pirate",
+   "world": 4
+  },
+  {
+   "floors": [
+    115,
+    120
+   ],
+   "name": "Arabian",
+   "world": 4
+  },
+  {
+   "floors": [
+    121,
+    126
+   ],
+   "name": "Enchanted",
+   "world": 4
+  },
+  {
+   "floors": [
+    127,
+    132
+   ],
+   "name": "Candyland",
+   "world": 4
+  }
+ ]
+}

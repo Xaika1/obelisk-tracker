@@ -1,0 +1,880 @@
+{
+ "fields": {
+  "all_floor_multipliers": {
+   "kind": "multiplier"
+  },
+  "all_star_multi": {
+   "kind": "multiplier"
+  },
+  "all_void_portal_multi": {
+   "kind": "multiplier"
+  },
+  "angler_fuel_grade": {
+   "kind": "count"
+  },
+  "artifact_cap_increase": {
+   "kind": "count"
+  },
+  "artifact_tier4_cap_increase": {
+   "kind": "count"
+  },
+  "bar_craft_cost_multi": {
+   "kind": "fraction"
+  },
+  "bar_output_multi": {
+   "kind": "multiplier"
+  },
+  "bar_upgrade_cost_reduction": {
+   "kind": "amount"
+  },
+  "bear_fuel_grade": {
+   "kind": "count"
+  },
+  "black_hole_level": {
+   "kind": "count"
+  },
+  "bomb_additional_multiplier": {
+   "kind": "multiplier"
+  },
+  "bomb_battery_cap_increases": {
+   "kind": "count"
+  },
+  "bomb_cap_multiplier": {
+   "kind": "multiplier"
+  },
+  "bomb_capacity": {
+   "kind": "count"
+  },
+  "bomb_cherry3x_chance": {
+   "kind": "chance"
+  },
+  "bomb_crit_chance": {
+   "kind": "chance"
+  },
+  "bomb_crit_damage": {
+   "kind": "amount"
+  },
+  "bomb_damage": {
+   "kind": "amount"
+  },
+  "bomb_free_chance": {
+   "kind": "chance"
+  },
+  "bomb_of_plenty_make_gold_chance": {
+   "kind": "chance"
+  },
+  "bomb_of_plenty_multi": {
+   "kind": "multiplier"
+  },
+  "bomb_omega_crit_chance": {
+   "kind": "chance"
+  },
+  "bomb_omega_crit_damage": {
+   "kind": "amount"
+  },
+  "bomb_recharge_speed": {
+   "kind": "amount"
+  },
+  "bomb_super_crit_chance": {
+   "kind": "chance"
+  },
+  "bomb_super_crit_damage": {
+   "kind": "amount"
+  },
+  "bomb_trans_apply_bop_chance": {
+   "kind": "chance"
+  },
+  "bomb_transmuter_multi": {
+   "kind": "multiplier"
+  },
+  "bomb_ultra_crit_chance": {
+   "kind": "chance"
+  },
+  "bomb_ultra_crit_damage": {
+   "kind": "amount"
+  },
+  "bomb_workshop_cap_increase": {
+   "kind": "count"
+  },
+  "candy_eaten": {
+   "kind": "count"
+  },
+  "chain_fuel_grade": {
+   "kind": "count"
+  },
+  "challenge_upgrades_array": {
+   "kind": "levels",
+   "length": 52
+  },
+  "chest_double_chance": {
+   "kind": "chance"
+  },
+  "chest_items_bonus": {
+   "kind": "amount"
+  },
+  "chest_meter_multi": {
+   "kind": "multiplier"
+  },
+  "coal_capacity_multi": {
+   "kind": "multiplier"
+  },
+  "coal_drone_exp_multi": {
+   "kind": "multiplier"
+  },
+  "coal_fuel_duration_multi": {
+   "kind": "multiplier"
+  },
+  "coal_fuel_save_chance": {
+   "kind": "chance"
+  },
+  "coal_generation_seconds": {
+   "kind": "amount"
+  },
+  "contract_10x_points_chance": {
+   "kind": "chance"
+  },
+  "contract_5x_points_chance": {
+   "kind": "chance"
+  },
+  "contract_cap_increase": {
+   "kind": "count"
+  },
+  "contract_cost_reduction": {
+   "kind": "amount"
+  },
+  "contract_double_points_chance": {
+   "kind": "chance"
+  },
+  "contract_points_rewarded": {
+   "kind": "amount"
+  },
+  "contract_triple_points_chance": {
+   "kind": "chance"
+  },
+  "contract_upgrade_cost_reduction": {
+   "kind": "amount"
+  },
+  "contracts_array": {
+   "kind": "levels",
+   "length": 34
+  },
+  "craft_100x_chance": {
+   "kind": "chance"
+  },
+  "craft_10x_chance": {
+   "kind": "chance"
+  },
+  "craft_20x_chance": {
+   "kind": "chance"
+  },
+  "craft_5x_chance": {
+   "kind": "chance"
+  },
+  "current_floor": {
+   "kind": "count"
+  },
+  "double_craft_chance": {
+   "kind": "chance"
+  },
+  "drone_attack_speed_percent": {
+   "kind": "amount"
+  },
+  "drone_count": {
+   "kind": "count"
+  },
+  "drone_damage_percent": {
+   "kind": "amount"
+  },
+  "drone_movespeed_percent": {
+   "kind": "amount"
+  },
+  "drone_radius_percent": {
+   "kind": "amount"
+  },
+  "drone_rapid_fire_chance": {
+   "kind": "chance"
+  },
+  "drone_suit_cap": {
+   "kind": "count"
+  },
+  "drone_triple_damage_chance": {
+   "kind": "chance"
+  },
+  "drones_suit_level_array": {
+   "kind": "levels",
+   "length": 11
+  },
+  "drones_suit_owned_array": {
+   "kind": "levels",
+   "length": 11
+  },
+  "elixir_crit_chance": {
+   "kind": "chance"
+  },
+  "elixir_crit_multi": {
+   "kind": "multiplier"
+  },
+  "elixir_fuel_grade": {
+   "kind": "count"
+  },
+  "experience_multi": {
+   "kind": "multiplier"
+  },
+  "fishing_5x_tick_chance": {
+   "kind": "chance"
+  },
+  "fishing_double_tick_chance": {
+   "kind": "chance"
+  },
+  "fishing_drone_capacity": {
+   "kind": "count"
+  },
+  "fishing_drone_multiplier": {
+   "kind": "multiplier"
+  },
+  "fishing_drone_power": {
+   "kind": "amount"
+  },
+  "fishing_enhance_array": {
+   "kind": "levels",
+   "length": 15
+  },
+  "fishing_income_multi": {
+   "kind": "multiplier"
+  },
+  "fishing_legendary_card_levels_array": {
+   "kind": "levels",
+   "length": 11
+  },
+  "fishing_legendary_tribute_levels_array": {
+   "kind": "levels",
+   "length": 11
+  },
+  "fishing_notice_requirement": {
+   "kind": "amount"
+  },
+  "fishing_notices_array": {
+   "kind": "levels",
+   "length": 23
+  },
+  "fishing_regular_card_array": {
+   "kind": "levels",
+   "length": 44
+  },
+  "fishing_rod_power": {
+   "kind": "amount"
+  },
+  "fishing_shiny_chance": {
+   "kind": "chance"
+  },
+  "fishing_shiny_multi": {
+   "kind": "multiplier"
+  },
+  "fishing_super_shiny_chance": {
+   "kind": "chance"
+  },
+  "fishing_super_shiny_multi": {
+   "kind": "multiplier"
+  },
+  "fishing_tick_reduction_seconds": {
+   "kind": "amount"
+  },
+  "fishing_tick_speed": {
+   "kind": "amount"
+  },
+  "fishing_tier2_dock_multi": {
+   "kind": "multiplier"
+  },
+  "fishing_tiny_notice_chance": {
+   "kind": "chance"
+  },
+  "fishing_token_multi": {
+   "kind": "multiplier"
+  },
+  "fishing_triple_tick_chance": {
+   "kind": "chance"
+  },
+  "fishing_upgrades_array": {
+   "kind": "levels",
+   "length": 18
+  },
+  "floor_clear_requirement_multi": {
+   "kind": "fraction"
+  },
+  "free_craft_chance": {
+   "kind": "chance"
+  },
+  "freebie_5x_chance": {
+   "kind": "chance"
+  },
+  "freebie_bank_cap": {
+   "kind": "count"
+  },
+  "freebie_cooldown_seconds": {
+   "kind": "amount"
+  },
+  "freebie_gems_bonus": {
+   "kind": "amount"
+  },
+  "freebie_refresh_chance": {
+   "kind": "chance"
+  },
+  "frogger_fuel_grade": {
+   "kind": "count"
+  },
+  "galactic_floor_chance": {
+   "kind": "chance"
+  },
+  "galactic_floor_multi": {
+   "kind": "multiplier"
+  },
+  "galactic_void_portal_chance": {
+   "kind": "chance"
+  },
+  "galactic_void_portal_multi": {
+   "kind": "multiplier"
+  },
+  "game_speed_multi": {
+   "kind": "multiplier"
+  },
+  "gem_upgrade_cap_increase": {
+   "kind": "count"
+  },
+  "gem_upgrades_array": {
+   "kind": "levels",
+   "length": 6
+  },
+  "gleaming_vein_chance": {
+   "kind": "chance"
+  },
+  "gleaming_vein_multi": {
+   "kind": "multiplier"
+  },
+  "golden_floor_chance": {
+   "kind": "chance"
+  },
+  "golden_floor_multi": {
+   "kind": "multiplier"
+  },
+  "golden_lootfrogs_caught": {
+   "kind": "count"
+  },
+  "golden_ore_chance": {
+   "kind": "chance"
+  },
+  "golden_ore_multi": {
+   "kind": "multiplier"
+  },
+  "golden_vein_chance": {
+   "kind": "chance"
+  },
+  "golden_vein_multi": {
+   "kind": "multiplier"
+  },
+  "golden_void_portal_chance": {
+   "kind": "chance"
+  },
+  "golden_void_portal_multi": {
+   "kind": "multiplier"
+  },
+  "idols_array": {
+   "kind": "levels",
+   "length": 37
+  },
+  "infernal_card_multi": {
+   "kind": "multiplier"
+  },
+  "is_drone_angler_equipped": {
+   "kind": "flag"
+  },
+  "is_drone_angler_equipped_and_fueled": {
+   "kind": "flag"
+  },
+  "is_drone_basic_equipped": {
+   "kind": "flag"
+  },
+  "is_drone_bear_equipped": {
+   "kind": "flag"
+  },
+  "is_drone_bear_equipped_and_fueled": {
+   "kind": "flag"
+  },
+  "is_drone_chain_equipped": {
+   "kind": "flag"
+  },
+  "is_drone_chain_equipped_and_fueled": {
+   "kind": "flag"
+  },
+  "is_drone_elixir_equipped": {
+   "kind": "flag"
+  },
+  "is_drone_elixir_equipped_and_fueled": {
+   "kind": "flag"
+  },
+  "is_drone_frogger_equipped": {
+   "kind": "flag"
+  },
+  "is_drone_frogger_equipped_and_fueled": {
+   "kind": "flag"
+  },
+  "is_drone_midas_equipped": {
+   "kind": "flag"
+  },
+  "is_drone_midas_equipped_and_fueled": {
+   "kind": "flag"
+  },
+  "is_drone_minotaur_equipped": {
+   "kind": "flag"
+  },
+  "is_drone_minotaur_equipped_and_fueled": {
+   "kind": "flag"
+  },
+  "is_drone_prism_equipped": {
+   "kind": "flag"
+  },
+  "is_drone_prism_equipped_and_fueled": {
+   "kind": "flag"
+  },
+  "is_drone_starburst_equipped": {
+   "kind": "flag"
+  },
+  "is_drone_starburst_equipped_and_fueled": {
+   "kind": "flag"
+  },
+  "is_drone_veinseeker_equipped": {
+   "kind": "flag"
+  },
+  "is_drone_veinseeker_equipped_and_fueled": {
+   "kind": "flag"
+  },
+  "is_drone_void_equipped": {
+   "kind": "flag"
+  },
+  "is_drone_void_equipped_and_fueled": {
+   "kind": "flag"
+  },
+  "item_duration_multi": {
+   "kind": "multiplier"
+  },
+  "item_uptime_array": {
+   "kind": "levels",
+   "length": 29
+  },
+  "lootbug_and_elixir_uptime_array": {
+   "kind": "levels",
+   "length": 13
+  },
+  "lootbug_bank_cap": {
+   "kind": "count"
+  },
+  "lootbug_gem_cost_reduction": {
+   "kind": "amount"
+  },
+  "lootbug_golden_chance": {
+   "kind": "chance"
+  },
+  "lootbug_loot_multi": {
+   "kind": "multiplier"
+  },
+  "lootbug_spawn_rate": {
+   "kind": "amount"
+  },
+  "lootbug_triple_chance": {
+   "kind": "chance"
+  },
+  "lootfrog_10x_spawn_chance": {
+   "kind": "chance"
+  },
+  "lootfrog_big_chance": {
+   "kind": "chance"
+  },
+  "lootfrog_big_multi": {
+   "kind": "multiplier"
+  },
+  "lootfrog_capacity": {
+   "kind": "count"
+  },
+  "lootfrog_golden_chance": {
+   "kind": "chance"
+  },
+  "lootfrog_golden_multi": {
+   "kind": "multiplier"
+  },
+  "lootfrog_lanterns_used": {
+   "kind": "count"
+  },
+  "lootfrog_loot_multi": {
+   "kind": "multiplier"
+  },
+  "lootfrog_massive_chance": {
+   "kind": "chance"
+  },
+  "lootfrog_massive_multi": {
+   "kind": "multiplier"
+  },
+  "lootfrog_triple_spawn_chance": {
+   "kind": "chance"
+  },
+  "lootfrogs_caught": {
+   "kind": "count"
+  },
+  "midas_fuel_grade": {
+   "kind": "count"
+  },
+  "minotaur_fuel_grade": {
+   "kind": "count"
+  },
+  "multi_rock_chance": {
+   "kind": "chance"
+  },
+  "novagiant_combo_multi": {
+   "kind": "multiplier"
+  },
+  "obelisk_armor_reduction": {
+   "kind": "amount"
+  },
+  "obelisk_cooldown_multi": {
+   "kind": "fraction"
+  },
+  "obelisk_level": {
+   "kind": "count"
+  },
+  "obelisk_timer_add": {
+   "kind": "amount"
+  },
+  "ore_income_multi": {
+   "kind": "multiplier"
+  },
+  "ore_sell_price_multi": {
+   "kind": "multiplier"
+  },
+  "ores_per_screen": {
+   "kind": "amount"
+  },
+  "pet_array": {
+   "kind": "levels",
+   "length": 16
+  },
+  "pet_levelup_chance_multi": {
+   "kind": "multiplier"
+  },
+  "pet_quest_array": {
+   "kind": "levels",
+   "length": 16
+  },
+  "pet_skin_set_a_array": {
+   "kind": "levels",
+   "length": 16
+  },
+  "pet_skin_set_b_array": {
+   "kind": "levels",
+   "length": 16
+  },
+  "pickaxe_attack_speed_per_second": {
+   "kind": "amount"
+  },
+  "pickaxe_crit_chance": {
+   "kind": "chance"
+  },
+  "pickaxe_crit_damage": {
+   "kind": "amount"
+  },
+  "pickaxe_damage": {
+   "kind": "amount"
+  },
+  "pickaxe_omega_crit_chance": {
+   "kind": "chance"
+  },
+  "pickaxe_omega_crit_damage": {
+   "kind": "amount"
+  },
+  "pickaxe_radius_percent": {
+   "kind": "amount"
+  },
+  "pickaxe_super_crit_chance": {
+   "kind": "chance"
+  },
+  "pickaxe_super_crit_damage": {
+   "kind": "amount"
+  },
+  "pickaxe_ultra_crit_chance": {
+   "kind": "chance"
+  },
+  "pickaxe_ultra_crit_damage": {
+   "kind": "amount"
+  },
+  "pizzas_eaten": {
+   "kind": "count"
+  },
+  "prestige_point_multi": {
+   "kind": "multiplier"
+  },
+  "prism_fuel_grade": {
+   "kind": "count"
+  },
+  "prismatic_floor_chance": {
+   "kind": "chance"
+  },
+  "prismatic_floor_multi": {
+   "kind": "multiplier"
+  },
+  "rainbow_floor_chance": {
+   "kind": "chance"
+  },
+  "rainbow_floor_multi": {
+   "kind": "multiplier"
+  },
+  "rainbow_ore_chance": {
+   "kind": "chance"
+  },
+  "rainbow_ore_multi": {
+   "kind": "multiplier"
+  },
+  "rainbow_vein_chance": {
+   "kind": "chance"
+  },
+  "rainbow_vein_multi": {
+   "kind": "multiplier"
+  },
+  "rainbow_void_portal_chance": {
+   "kind": "chance"
+  },
+  "rainbow_void_portal_multi": {
+   "kind": "multiplier"
+  },
+  "regular_upgrades_array": {
+   "kind": "levels",
+   "length": 93
+  },
+  "relics_array": {
+   "kind": "levels",
+   "length": 31
+  },
+  "skill_tree_nodes_array": {
+   "kind": "levels",
+   "length": 70
+  },
+  "star_auto_catch_chance": {
+   "kind": "chance"
+  },
+  "star_double_spawn_chance": {
+   "kind": "chance"
+  },
+  "star_radiant_chance": {
+   "kind": "chance"
+  },
+  "star_radiant_multi": {
+   "kind": "multiplier"
+  },
+  "star_spawn_rate": {
+   "kind": "amount"
+  },
+  "star_supergiant_chance": {
+   "kind": "chance"
+  },
+  "star_supergiant_multi": {
+   "kind": "multiplier"
+  },
+  "star_supernova_chance": {
+   "kind": "chance"
+  },
+  "star_supernova_multi": {
+   "kind": "multiplier"
+  },
+  "star_triple_spawn_chance": {
+   "kind": "chance"
+  },
+  "starburst_fuel_grade": {
+   "kind": "count"
+  },
+  "stars_regular_upgrades_array": {
+   "kind": "levels",
+   "length": 16
+  },
+  "stars_star_level_array": {
+   "kind": "levels",
+   "length": 23
+  },
+  "stars_super_star_upgrades_array": {
+   "kind": "levels",
+   "length": 22
+  },
+  "statue_0_set1": {
+   "kind": "count"
+  },
+  "statue_0_set2": {
+   "kind": "count"
+  },
+  "statue_0_set3": {
+   "kind": "count"
+  },
+  "statue_1_set1": {
+   "kind": "count"
+  },
+  "statue_1_set2": {
+   "kind": "count"
+  },
+  "statue_1_set3": {
+   "kind": "count"
+  },
+  "statue_2_set1": {
+   "kind": "count"
+  },
+  "statue_2_set2": {
+   "kind": "count"
+  },
+  "statue_2_set3": {
+   "kind": "count"
+  },
+  "statue_3_set1": {
+   "kind": "count"
+  },
+  "statue_3_set2": {
+   "kind": "count"
+  },
+  "statue_3_set3": {
+   "kind": "count"
+  },
+  "statue_4_set1": {
+   "kind": "count"
+  },
+  "statue_4_set2": {
+   "kind": "count"
+  },
+  "statue_4_set3": {
+   "kind": "count"
+  },
+  "statue_5_set1": {
+   "kind": "count"
+  },
+  "statue_5_set2": {
+   "kind": "count"
+  },
+  "statue_5_set3": {
+   "kind": "count"
+  },
+  "statue_6_set1": {
+   "kind": "count"
+  },
+  "statue_6_set2": {
+   "kind": "count"
+  },
+  "statue_6_set3": {
+   "kind": "count"
+  },
+  "statue_7_set1": {
+   "kind": "count"
+  },
+  "statue_7_set2": {
+   "kind": "count"
+  },
+  "statue_7_set3": {
+   "kind": "count"
+  },
+  "statue_8_set1": {
+   "kind": "count"
+  },
+  "statue_8_set2": {
+   "kind": "count"
+  },
+  "statue_8_set3": {
+   "kind": "count"
+  },
+  "steak_eaten": {
+   "kind": "count"
+  },
+  "stickers_array": {
+   "kind": "levels",
+   "length": 12
+  },
+  "stonks_chance": {
+   "kind": "chance"
+  },
+  "stonks_multi": {
+   "kind": "multiplier"
+  },
+  "super_star_10x_chance": {
+   "kind": "chance"
+  },
+  "super_star_radiant_chance": {
+   "kind": "chance"
+  },
+  "super_star_radiant_multi": {
+   "kind": "multiplier"
+  },
+  "super_star_spawn_multi": {
+   "kind": "multiplier"
+  },
+  "super_star_supergiant_chance": {
+   "kind": "chance"
+  },
+  "super_star_supergiant_multi": {
+   "kind": "multiplier"
+  },
+  "super_star_supernova_chance": {
+   "kind": "chance"
+  },
+  "super_star_supernova_multi": {
+   "kind": "multiplier"
+  },
+  "super_star_triple_chance": {
+   "kind": "chance"
+  },
+  "super_stonks_chance": {
+   "kind": "chance"
+  },
+  "super_stonks_multi": {
+   "kind": "multiplier"
+  },
+  "triple_craft_chance": {
+   "kind": "chance"
+  },
+  "ultra_stonks_chance": {
+   "kind": "chance"
+  },
+  "ultra_stonks_multi": {
+   "kind": "multiplier"
+  },
+  "vein_2x_spawn_array": {
+   "kind": "count"
+  },
+  "vein_income_multi": {
+   "kind": "multiplier"
+  },
+  "vein_researched_array": {
+   "kind": "count"
+  },
+  "vein_spawn_rate_multi": {
+   "kind": "multiplier"
+  },
+  "veinseeker_fuel_grade": {
+   "kind": "count"
+  },
+  "void_fuel_grade": {
+   "kind": "count"
+  },
+  "void_portal_base_multi": {
+   "kind": "multiplier"
+  },
+  "void_portal_chance": {
+   "kind": "chance"
+  },
+  "void_portal_multi": {
+   "kind": "multiplier"
+  },
+  "workshop_array": {
+   "kind": "levels",
+   "length": 37
+  },
+  "world_4_quest_progress": {
+   "kind": "count"
+  },
+  "worlds_unlocked": {
+   "kind": "count"
+  },
+  "xp_level_cap": {
+   "kind": "count"
+  }
+ },
+ "version": "v2.2.62"
+}
