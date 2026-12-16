@@ -160,6 +160,44 @@ class TrackersTest(unittest.TestCase):
             trackers.link_skills([{'where': 'Skill', 'what': 'X'}], [])
 
 
+class WorldsTest(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.schema = load(os.path.join(ROOT, 'web', 'data', 'exportstats.schema.json'))
+        cls.fixture = collect.collect(os.path.join(HERE, 'wiki'), cls.schema)
+
+    def test_monuments(self):
+        import worlds
+        m = worlds.monuments(os.path.join(HERE, 'wiki'))
+        self.assertEqual(sorted(m), [2, 3, 4])
+        self.assertEqual(m[2]['gems'], 2000)
+        self.assertEqual([v['name'] for v in m[3]['veins']], ['Valley Vein', 'Jungle Vein', 'Volcano Vein'])
+        self.assertEqual(m[4]['veins'][0]['count'], '1q')
+
+    def test_plan_references_resolve(self):
+        plan = self.fixture['worldPlan']
+        self.assertEqual([w['world'] for w in plan], [1, 2, 3, 4])
+        for w in plan:
+            for c in w['before']:
+                self.assertIn(c['kind'], ('statues', 'obelisk', 'field', 'level', 'manual'))
+                if c['kind'] == 'level':
+                    self.assertIn('index', c)
+                    self.assertIsInstance(c['min'], int)
+                if c['kind'] == 'statues':
+                    self.assertIn(c['min'], (1, 2, 3))
+        by = {c['id']: c for c in plan[1]['before']}
+        self.assertEqual(by['w2-pisces']['index'], 11)
+        self.assertEqual(by['w2-dionysus']['min'], 5)
+
+    def test_unknown_names_become_manual(self):
+        import worlds
+        c = worlds._resolve({'kind': 'level', 'section': 'pets', 'name': 'Nobody', 'min': 1}, [])
+        self.assertEqual(c['kind'], 'manual')
+        import tempfile
+        with tempfile.TemporaryDirectory() as root:
+            self.assertEqual(worlds.monuments(root), {})
+
+
 class SynthTest(unittest.TestCase):
     @classmethod
     def setUpClass(cls):

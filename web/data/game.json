@@ -13960,6 +13960,378 @@
    }
   ]
  },
+ "worldPlan": [
+  {
+   "before": [
+    {
+     "en": "All 9 World 1 statues built",
+     "id": "w1-statues",
+     "kind": "statues",
+     "min": 1,
+     "ru": "Все 9 статуй мира 1 построены",
+     "set": "set1",
+     "src": "guide"
+    },
+    {
+     "en": "39 challenges done",
+     "id": "w1-challenges",
+     "kind": "manual",
+     "ru": "39 испытаний пройдено",
+     "src": "guide"
+    },
+    {
+     "en": "Obelisk 19",
+     "id": "w1-obelisk",
+     "kind": "obelisk",
+     "min": 19,
+     "ru": "Обелиск 19",
+     "src": "guide"
+    },
+    {
+     "array": "pet_array",
+     "en": "Penguin pet (more bars)",
+     "id": "w1-penguin",
+     "index": 4,
+     "kind": "level",
+     "min": 1,
+     "name": "Penguin",
+     "ru": "Питомец Penguin (больше слитков)",
+     "section": "pets",
+     "src": "guide"
+    },
+    {
+     "array": "skill_tree_nodes_array",
+     "en": "Gasoline Guzzler skill",
+     "id": "w1-guzzler",
+     "index": 31,
+     "kind": "level",
+     "min": 1,
+     "name": "Gasoline Guzzler",
+     "ru": "Навык Gasoline Guzzler",
+     "section": "skills",
+     "src": "guide"
+    },
+    {
+     "en": "Generator 16 and all coal upgrades",
+     "id": "w1-coal",
+     "kind": "manual",
+     "ru": "Генератор 16 и все улучшения угля",
+     "src": "guide"
+    }
+   ],
+   "focus": [
+    {
+     "en": "Bombs in the Workshop and the Battery Bomb from the Store",
+     "ru": "Бомбы в мастерской и Battery Bomb из магазина"
+    },
+    {
+     "en": "Challenges: always buy the bottom reward in the list",
+     "ru": "Испытания: всегда берите нижнюю награду в списке"
+    },
+    {
+     "en": "Pets: buy them as soon as they unlock",
+     "ru": "Питомцы — покупать сразу, как откроются"
+    },
+    {
+     "en": "Veins and statues in Construct (from obelisk 19)",
+     "ru": "Жилы и статуи в Construct (с обелиска 19)"
+    },
+    {
+     "en": "Gild ore cards first, then bar cards",
+     "ru": "Сначала золотить карты руд, потом слитков"
+    }
+   ],
+   "later": [
+    {
+     "en": "Gilding statues is easier in World 2: its contracts and upgrades give more veins",
+     "ru": "Позолотить статуи проще уже в мире 2: там контракты и прокачки дают больше жил"
+    }
+   ],
+   "opens": null,
+   "world": 1
+  },
+  {
+   "before": [
+    {
+     "en": "All 9 World 1 statues platinized",
+     "id": "w2-plat",
+     "kind": "statues",
+     "min": 3,
+     "ru": "Все 9 статуй мира 1 — платина",
+     "set": "set1",
+     "src": "game"
+    },
+    {
+     "en": "68 challenges (Extreme 19)",
+     "id": "w2-challenges",
+     "kind": "manual",
+     "ru": "68 испытаний (Extreme 19)",
+     "src": "game"
+    },
+    {
+     "array": "stars_star_level_array",
+     "en": "Pisces star 4",
+     "id": "w2-pisces",
+     "index": 11,
+     "kind": "level",
+     "min": 4,
+     "name": "Pisces",
+     "ru": "Звезда Pisces 4",
+     "section": "stars",
+     "src": "game"
+    },
+    {
+     "en": "Elixir drone grade 25",
+     "id": "w2-elixir",
+     "key": "elixir_fuel_grade",
+     "kind": "field",
+     "min": 25,
+     "ru": "Дрон Elixir, грейд 25",
+     "src": "game"
+    },
+    {
+     "en": "Fuel generator 20",
+     "id": "w2-generator",
+     "kind": "manual",
+     "ru": "Генератор топлива 20",
+     "src": "game"
+    },
+    {
+     "array": "pet_array",
+     "en": "Totem pet (8th)",
+     "id": "w2-totem",
+     "index": 7,
+     "kind": "level",
+     "min": 1,
+     "name": "Totem",
+     "ru": "Питомец Totem (8-й)",
+     "section": "pets",
+     "src": "guide"
+    },
+    {
+     "array": "idols_array",
+     "en": "Dionysus idol maxed",
+     "id": "w2-dionysus",
+     "index": 12,
+     "kind": "level",
+     "min": 5,
+     "name": "Dionysus",
+     "ru": "Идол Dionysus на максимуме",
+     "section": "idols",
+     "src": "guide"
+    }
+   ],
+   "focus": [
+    {
+     "en": "Gild all 9 World 1 statues",
+     "ru": "Позолотить все 9 статуй мира 1"
+    },
+    {
+     "en": "Pets up to the 8th (Totem)",
+     "ru": "Питомцы до 8-го (Totem)"
+    },
+    {
+     "en": "Stargazing: Taurus, Gemini, Virgo, Scorpio, then the 12th star",
+     "ru": "Звездочёт: Taurus, Gemini, Virgo, Scorpio, затем 12-я звезда"
+    },
+    {
+     "en": "Archaeology: all upgrades first, then Dionysus",
+     "ru": "Археология: сначала все улучшения, потом Dionysus"
+    },
+    {
+     "en": "Platinize World 1 statues, then fishing",
+     "ru": "Платина статуй мира 1, затем рыбалка"
+    }
+   ],
+   "later": [
+    {
+     "en": "Fishing can go on in World 3",
+     "ru": "Рыбалку можно продолжить и в мире 3"
+    },
+    {
+     "en": "World 3 runs 30% slower until the debuff is removed (fishing notices)",
+     "ru": "В мире 3 игра идёт на 30% медленнее, пока не снят штраф (объявления рыбалки)"
+    }
+   ],
+   "opens": {
+    "gems": 2000,
+    "veins": [
+     {
+      "count": "2k",
+      "name": "Stone Vein"
+     },
+     {
+      "count": "2k",
+      "name": "Magma Vein"
+     },
+     {
+      "count": "2k",
+      "name": "Virtual Vein"
+     }
+    ]
+   },
+   "world": 2
+  },
+  {
+   "before": [
+    {
+     "en": "Black hole 14",
+     "id": "w3-blackhole",
+     "key": "black_hole_level",
+     "kind": "field",
+     "min": 14,
+     "ru": "Чёрная дыра 14",
+     "src": "game"
+    },
+    {
+     "array": "pet_array",
+     "en": "Butterfly pet 5",
+     "id": "w3-butterfly",
+     "index": 14,
+     "kind": "level",
+     "min": 5,
+     "name": "Butterfly",
+     "ru": "Питомец Butterfly 5",
+     "section": "pets",
+     "src": "game"
+    },
+    {
+     "en": "Fuel generator 30",
+     "id": "w3-generator",
+     "kind": "manual",
+     "ru": "Генератор топлива 30",
+     "src": "game"
+    },
+    {
+     "en": "First 4 infernal legendary fish cards",
+     "id": "w3-inflegend",
+     "kind": "manual",
+     "ru": "Первые 4 Infernal-карты легендарных рыб",
+     "src": "game"
+    },
+    {
+     "en": "9 tier 2 fishing tributes",
+     "id": "w3-tributes",
+     "kind": "manual",
+     "ru": "9 подношений второго уровня рыбалки",
+     "src": "game"
+    },
+    {
+     "en": "Fourth drone",
+     "id": "w3-drones",
+     "key": "drone_count",
+     "kind": "field",
+     "min": 4,
+     "ru": "Четвёртый дрон",
+     "src": "guide"
+    },
+    {
+     "en": "All 9 World 3 statues platinized",
+     "id": "w3-plat",
+     "kind": "statues",
+     "min": 3,
+     "ru": "Все 9 статуй мира 3 — платина",
+     "set": "set2",
+     "src": "guide"
+    }
+   ],
+   "focus": [
+    {
+     "en": "Fishing, archaeology and stargazing in parallel",
+     "ru": "Рыбалка, археология и звездочёт — параллельно"
+    },
+    {
+     "en": "Remove the World 3 speed debuff in fishing notices",
+     "ru": "Снять штраф скорости мира 3 в объявлениях рыбалки"
+    },
+    {
+     "en": "World 3 statues: build, gild, platinize",
+     "ru": "Статуи мира 3: построить, позолотить, платина"
+    },
+    {
+     "en": "Cthulhu tribute 2 — the 4th drone",
+     "ru": "Подношение Cthulhu 2 — четвёртый дрон"
+    },
+    {
+     "en": "Black hole and stars",
+     "ru": "Чёрная дыра и звёзды"
+    }
+   ],
+   "later": [
+    {
+     "en": "World 4 has −80% game speed: do not open it early",
+     "ru": "В мире 4 скорость игры −80%: открывать рано не стоит"
+    },
+    {
+     "en": "Short on gems — go back to World 3",
+     "ru": "Не хватает гемов — возвращайтесь в мир 3"
+    }
+   ],
+   "opens": {
+    "gems": 7500,
+    "veins": [
+     {
+      "count": "750k",
+      "name": "Valley Vein"
+     },
+     {
+      "count": "750k",
+      "name": "Jungle Vein"
+     },
+     {
+      "count": "750k",
+      "name": "Volcano Vein"
+     }
+    ]
+   },
+   "world": 3
+  },
+  {
+   "before": [],
+   "focus": [
+    {
+     "en": "World quests reduce the speed debuff",
+     "ru": "Задания мира снимают штраф скорости"
+    },
+    {
+     "en": "Floors 115 and 121 first",
+     "ru": "Сначала этажи 115 и 121"
+    },
+    {
+     "en": "Chain, Veinseeker, Void and Prism drones for ore and veins",
+     "ru": "Дроны Chain, Veinseeker, Void и Prism для руды и жил"
+    },
+    {
+     "en": "Farm gems in World 3, not in World 4",
+     "ru": "Гемы фармить в мире 3, не в мире 4"
+    }
+   ],
+   "later": [
+    {
+     "en": "Floors past 120 — around obelisk 70",
+     "ru": "Этажи после 120 — примерно с обелиска 70"
+    }
+   ],
+   "opens": {
+    "gems": 1000000,
+    "veins": [
+     {
+      "count": "1q",
+      "name": "Industrial Vein"
+     },
+     {
+      "count": "1q",
+      "name": "Warfront Vein"
+     },
+     {
+      "count": "1q",
+      "name": "Neon Vein"
+     }
+    ]
+   },
+   "world": 4
+  }
+ ],
  "worlds": [
   {
    "floors": [

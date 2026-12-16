@@ -4,6 +4,7 @@ import { parse, summary } from './exportstats.js';
 import { bridge } from './bridge.js';
 import { progress, diff, series, linePath, reference } from './progress.js';
 import { directions, tracker, formatValue } from './trackers.js';
+import { plan, manualKey } from './worlds.js';
 
 const TABS = [
   { id: 'summary', icon: 'menu-stats' },
@@ -234,6 +235,7 @@ function screenSummary() {
       tile('up-pickaxe-damage', tr('summary.floor'), formatNumber(lang(), s.floor), s.zone || ''),
       tile('obelisk', tr('summary.obelisk'), formatNumber(lang(), s.obelisk), tr('summary.level')),
     ),
+    worldSummaryCard(),
     progressCard(p),
     changesCard(),
     h('div', { class: 'row gap' },
@@ -374,11 +376,66 @@ function screenNext() {
   return [soon('soon.next')];
 }
 
+function txt(o) {
+  return (lang() === 'en' ? o.en : o.ru) || o.ru || '';
+}
+
+function monumentText(opens) {
+  if (!opens) return '';
+  const parts = [];
+  if (opens.gems) parts.push(tr('tk.gems.cost', { n: formatShort(lang(), opens.gems) }));
+  for (const v of opens.veins || []) parts.push(`${v.count} ${v.name}`);
+  return parts.join(' · ');
+}
+
+function checkRow(c) {
+  const mark = c.done ? '✓' : '○';
+  const value = c.value !== null && c.need !== null ? `${formatNumber(lang(), c.value)}/${formatNumber(lang(), c.need)}` : '';
+  return h('div', { class: 'item-row small' + (c.done ? ' done-row' : '') },
+    h('span', { class: c.done ? 'green' : 'muted' }, mark),
+    h('span', { class: 'grow' }, txt(c), ' ', h('span', { class: 'muted' }, '· ' + tr('worlds.src.' + c.src))),
+    c.manual
+      ? h('button', { class: 'chip' + (c.done ? ' active' : ''), 'aria-pressed': c.done ? 'true' : 'false', onclick: () => { state.store.setManual(manualKey(c.id), c.done ? null : true); render(); } }, c.done ? tr('worlds.manual.undo') : tr('worlds.manual.mark'))
+      : h('span', { class: c.done ? 'green' : '' }, value));
+}
+
+function worldPlanCards(p) {
+  const out = [];
+  const verdict = !p.next ? tr('worlds.last')
+    : p.ready ? tr('worlds.ready', { w: p.world, next: p.next })
+      : tr('worlds.left', { n: p.total - p.done, next: p.next });
+  out.push(card(
+    h('div', { class: 'row' }, icon(`world-${p.world}`, 'icon big'), h('div', { class: 'grow' }, h('div', { class: 'card-title' }, `${tr('summary.world')} ${p.world}`), h('div', { class: 'muted small' }, tr('worlds.frontier')))),
+    p.next ? h('div', { class: 'row small' }, h('span', { class: 'grow' }, tr('worlds.readiness', { next: p.next })), h('span', { class: 'accent' }, `${p.done} / ${p.total}`)) : null,
+    p.next ? bar(p.total ? p.done / p.total : 0) : null,
+    h('p', { class: p.ready ? 'green' : 'small' }, verdict)));
+  out.push(card(h('div', { class: 'card-title' }, tr('worlds.focus')), ...p.focus.map(f => h('div', { class: 'item-row small' }, h('span', { class: 'grow' }, txt(f))))));
+  if (p.next) {
+    const key = 'worlds:done';
+    const todo = p.checks.filter(c => !c.done);
+    const done = p.checks.filter(c => c.done);
+    out.push(card(
+      h('div', { class: 'card-title' }, tr('worlds.before', { next: p.next })),
+      h('p', { class: 'muted small' }, tr('worlds.before.note')),
+      ...todo.map(checkRow),
+      done.length ? h('button', { class: 'link', onclick: toggle(key) }, tr(state.open.has(key) ? 'worlds.done.hide' : 'worlds.done.show', { n: done.length })) : null,
+      ...(state.open.has(key) ? done.map(checkRow) : []),
+      p.opens ? h('p', { class: 'small' }, tr('worlds.monument', { next: p.next, cost: monumentText(p.opens) })) : null));
+  }
+  out.push(card(h('div', { class: 'card-title' }, tr('worlds.keep')),
+    h('p', { class: 'small' }, tr('worlds.keep.text')),
+    ...p.later.map(l => h('div', { class: 'item-row small' }, h('span', { class: 'grow muted' }, txt(l))))));
+  return out;
+}
+
 function screenWorlds() {
   const snap = state.store.latest();
   const s = snap ? summary(snap.export, state.game) : null;
   const out = [];
   if (!s) out.push(card(h('p', { class: 'muted' }, tr('worlds.nodata'))));
+  const p = snap ? plan(state.game, snap.export.stats, state.store.manual()) : null;
+  if (p) out.push(...worldPlanCards(p));
+  const opens = new Map((state.game.worldPlan || []).map(w => [w.world, w.opens]));
   for (const w of state.game.worlds) {
     const open = s ? w.world <= s.worldsUnlocked : w.world === 1;
     const here = s && s.floorWorld === w.world;
@@ -392,10 +449,21 @@ function screenWorlds() {
         ),
         h('span', { class: 'badge' + (here ? ' gold' : open ? ' green' : '') }, here ? tr('worlds.current') : open ? tr('worlds.open') : tr('worlds.closed')),
       ),
-      open ? h('p', { class: 'small' }, tr('worlds.zones', { list: zones.join(', ') })) : h('p', { class: 'muted small' }, tr('worlds.closed.text')),
+      open ? h('p', { class: 'small' }, tr('worlds.zones', { list: zones.join(', ') }))
+        : h('p', { class: 'muted small' }, opens.get(w.world) ? tr('worlds.closed.cost', { cost: monumentText(opens.get(w.world)) }) : tr('worlds.closed.text')),
     ));
   }
   return out;
+}
+
+function worldSummaryCard() {
+  const snap = state.store.latest();
+  const p = snap ? plan(state.game, snap.export.stats, state.store.manual()) : null;
+  if (!p || !p.next) return null;
+  return card(
+    h('div', { class: 'row small' }, h('span', { class: 'grow' }, tr('worlds.readiness', { next: p.next })), h('span', { class: 'accent' }, `${p.done} / ${p.total}`)),
+    bar(p.total ? p.done / p.total : 0),
+    h('button', { class: 'link', onclick: go('worlds') }, p.ready ? tr('worlds.ready', { w: p.world, next: p.next }) : tr('worlds.left', { n: p.total - p.done, next: p.next })));
 }
 
 const fmt = {

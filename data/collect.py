@@ -7,6 +7,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import wikitable
 import progress
 import trackers
+import worlds as world_plan
 
 SCHEMA = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'web', 'data', 'exportstats.schema.json')
 
@@ -283,6 +284,7 @@ def collect(root, schema=None):
         'gaps': gaps(card_map),
         'progress': prog,
         'trackers': trackers.build(root, prog['sections']),
+        'worldPlan': world_plan.build(root, prog['sections']),
     }
 
 
