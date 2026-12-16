@@ -166,7 +166,7 @@ function sectionBlock(sec) {
 
 function progressCard(p) {
   return card(
-    h('div', { class: 'row' }, h('span', { class: 'card-title grow' }, tr('progress.title')), h('span', { class: 'big-pct' }, '≈ ' + formatPercent(lang(), p.ratio))),
+    h('div', { class: 'row' }, h('span', { class: 'card-title grow' }, tr('progress.title')), h('span', { class: 'big-pct' }, h('span', { class: 'approx' }, '≈'), ' ' + formatPercent(lang(), p.ratio))),
     h('p', { class: 'muted small' }, tr('progress.note')),
     ...p.groups.map(g => {
       const key = 'grp:' + g.id;
@@ -241,14 +241,17 @@ function screenSummary() {
   ];
 }
 
-function chart(title, values, fmt) {
+function chart(title, values, fmt, dates) {
   const w = 300;
   const hgt = 80;
   const last = values[values.length - 1];
+  const min = Math.min(...values);
+  const max = Math.max(...values);
   return h('div', { class: 'chart' },
     h('div', { class: 'row small' }, h('span', { class: 'grow' }, title), h('span', { class: 'accent' }, fmt(last))),
+    h('div', { class: 'muted tiny-text' }, min === max ? tr('history.flat', { v: fmt(min) }) : tr('history.range', { min: fmt(min), max: fmt(max) })),
     svg(w, hgt, linePath(values, w, hgt)),
-    h('div', { class: 'row muted tiny-text' }, h('span', { class: 'grow' }, fmt(Math.min(...values))), h('span', {}, fmt(Math.max(...values)))));
+    h('div', { class: 'row muted tiny-text' }, h('span', { class: 'grow' }, formatDate(lang(), dates[0])), h('span', {}, formatDate(lang(), dates[dates.length - 1]))));
 }
 
 function svg(w, hgt, d) {
@@ -269,11 +272,12 @@ function screenHistory() {
   const out = [];
   if (snaps.length >= 2) {
     const ser = series(state.game, snaps);
+    const dates = snaps.map(sn => summary(sn.export, state.game).date);
     out.push(card(
       h('div', { class: 'card-title' }, tr('history.charts')),
-      chart(tr('field.current_floor'), ser.map(x => x.floor), v => formatNumber(lang(), v)),
-      chart(tr('field.obelisk_level'), ser.map(x => x.obelisk), v => formatNumber(lang(), v)),
-      chart(tr('progress.title'), ser.map(x => x.ratio), v => formatPercent(lang(), v)),
+      chart(tr('field.current_floor'), ser.map(x => x.floor), v => formatNumber(lang(), v), dates),
+      chart(tr('field.obelisk_level'), ser.map(x => x.obelisk), v => formatNumber(lang(), v), dates),
+      chart(tr('progress.title'), ser.map(x => x.ratio), v => formatPercent(lang(), v), dates),
     ));
   } else {
     out.push(card(h('p', { class: 'muted small' }, tr('history.one'))));
@@ -289,7 +293,7 @@ function screenHistory() {
       h('button', { class: 'group-row', 'aria-expanded': open ? 'true' : 'false', onclick: toggle(key), disabled: d ? null : true },
         h('div', { class: 'grow' },
           h('div', {}, formatDate(lang(), s.date)),
-          h('div', { class: 'muted small' }, `${tr('summary.world')} ${s.worldsUnlocked} · ${tr('summary.floor')} ${s.floor} · ${tr('summary.obelisk')} ${s.obelisk}`)),
+          h('div', { class: 'muted small' }, `${tr('summary.world')} ${s.floorWorld || s.worldsUnlocked} · ${tr('summary.floor')} ${s.floor} · ${tr('summary.obelisk')} ${s.obelisk}`)),
         h('span', { class: 'badge' }, d ? tr('history.changes', { n: d.fields.length + d.items.length }) : tr('history.firstone'))),
       open && d ? h('div', { class: 'stack' }, ...changeList(d, 0)) : null));
   }
