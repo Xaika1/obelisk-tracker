@@ -235,7 +235,10 @@ class CardReaderTest {
         assertEquals(0, reader.add(g.frame(0, 1), CardReader.WIDTH, Screens.H));
         assertEquals(-1, reader.add(Screens.background(2), CardReader.WIDTH, Screens.H));
         assertTrue(reader.lost());
-        assertEquals(-1, reader.add(g.frame(0, 1), CardReader.WIDTH, Screens.H));
+        assertEquals(-1, reader.add(g.frame(1500, 3), CardReader.WIDTH, Screens.H));
+        assertEquals(600, reader.add(g.frame(600, 4), CardReader.WIDTH, Screens.H), 4);
+        assertFalse(reader.lost());
+        assertEquals(2, reader.frames());
     }
 
     @Test

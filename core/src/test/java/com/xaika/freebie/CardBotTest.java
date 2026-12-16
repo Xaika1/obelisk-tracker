@@ -38,6 +38,8 @@ class CardBotTest {
         boolean hideMaxed = true;
         boolean stuckBoxes;
         boolean jumpy;
+        int flingAt = -1;
+        int dumps;
         int breakAfterDrags = -1;
         int offset;
         int drags;
@@ -94,11 +96,17 @@ class CardBotTest {
         }
 
         @Override
+        public void dump(String name, int[] argb, int width, int height) {
+            dumps++;
+        }
+
+        @Override
         public void drag(int x1, int y1, int x2, int y2, long moveMs, long holdMs) {
             if (view != View.CARDS || optionsOpen) return;
             drags++;
             int dy = (int) Math.round((y2 - y1) * 4.3);
-            if (jumpy && drags > 1) dy *= 2;
+            if (jumpy && drags > 1 && y2 < y1) dy *= 3;
+            if (flingAt == drags) dy *= 2;
             if (breakAfterDrags >= 0 && drags > breakAfterDrags) {
                 view = View.OTHER;
                 return;
@@ -206,6 +214,17 @@ class CardBotTest {
         assertTrue(r.ok, r.toString());
         CardReaderTest.expect(g.cards, r.cards);
         assertEquals(g.maxOffset(), g.offset);
+    }
+
+    @Test
+    void recoversFromOneFling() throws Exception {
+        Game g = new Game(new FakeCards().add(FakeCards.section("Ores", false, 400, 5, true)).build());
+        g.offset = 0;
+        g.flingAt = 5;
+        CardBot.Result r = new CardBot(g, templates(), g.cards.readAtlas()).run();
+        assertTrue(r.ok, r.toString());
+        assertEquals(1, g.dumps);
+        CardReaderTest.expect(g.cards, r.cards);
     }
 
     @Test

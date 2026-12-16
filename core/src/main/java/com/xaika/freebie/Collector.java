@@ -53,6 +53,9 @@ public final class Collector {
         default void drag(int x1, int y1, int x2, int y2, long moveMs, long holdMs) throws InterruptedException {
             gesture(x1, y1, x2, y2, moveMs + holdMs);
         }
+
+        default void dump(String name, int[] argb, int width, int height) {
+        }
     }
 
     public interface Memory {

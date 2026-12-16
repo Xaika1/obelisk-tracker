@@ -32,6 +32,9 @@ public final class CardBot {
     static final long DRAG_MS = 600;
     static final long HOLD_MS = 800;
     static final int MAX_UP = 30;
+    static final int BACK_FROM = 1700;
+    static final int BACK_TO = 1800;
+    static final int RETRIES = 2;
     static final int MAX_FRAMES = 80;
     static final int STILL_FRAMES = 2;
 
@@ -196,6 +199,7 @@ public final class CardBot {
         }
         reader.add(img.argb, img.width(), img.height());
         int still = 0;
+        StringBuilder moves = new StringBuilder();
         while (still < STILL_FRAMES) {
             if (reader.frames() >= MAX_FRAMES) {
                 return fail("список не кончился за " + MAX_FRAMES + " кадров");
@@ -206,11 +210,25 @@ public final class CardBot {
                 return fail("нет снимка экрана");
             }
             int moved = reader.add(img.argb, img.width(), img.height());
+            for (int retry = 0; moved < 0 && retry < RETRIES; retry++) {
+                d.log("карты: склейка не сошлась после кадра " + reader.frames() + ", заголовки " + CardReader.headerRows(img.argb, img.width()) + " — отматываю");
+                if (retry == 0) {
+                    d.dump("cards-lost", img.argb, img.width(), img.height());
+                }
+                drag(BACK_FROM, BACK_TO);
+                img = shot();
+                if (img == null) {
+                    return fail("нет снимка экрана");
+                }
+                moved = reader.add(img.argb, img.width(), img.height());
+            }
             if (moved < 0) {
                 return fail("сбилась склейка кадров на кадре " + reader.frames());
             }
+            moves.append(moved).append(' ');
             still = moved == 0 ? still + 1 : 0;
         }
+        d.log("карты: сдвиги " + moves.toString().trim());
         List<CardReader.Card> cards = reader.result();
         if (cards.isEmpty()) {
             return fail("карты не распознаны");
@@ -400,13 +418,13 @@ public final class CardBot {
     }
 
     private boolean toTop() throws InterruptedException {
-        for (int i = 0; i <= MAX_UP; i++) {
+        int top = 0;
+        for (int i = 0; i < MAX_UP; i++) {
+            drag(UP_FROM, UP_TO);
             Matcher.Image img = shot();
-            if (img != null && atTop(img)) {
+            top = img != null && atTop(img) ? top + 1 : 0;
+            if (top == 2) {
                 return true;
-            }
-            if (i < MAX_UP) {
-                drag(UP_FROM, UP_TO);
             }
         }
         return false;

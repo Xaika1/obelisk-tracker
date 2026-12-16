@@ -28,7 +28,9 @@ import android.widget.LinearLayout;
 import android.widget.TextView;
 import android.widget.Toast;
 import java.io.File;
+import java.io.FileOutputStream;
 import java.io.FileWriter;
+import java.io.IOException;
 import java.io.InputStream;
 import java.io.PrintWriter;
 import java.io.StringWriter;
@@ -660,6 +662,22 @@ public class FreebieService extends AccessibilityService implements Collector.De
         dispatch(new GestureDescription.Builder().addStroke(first.continueStroke(hold, 0, holdMs, false)).build(), holdMs);
     }
 
+    @Override
+    public void dump(String name, int[] argb, int width, int height) {
+        File dir = getExternalFilesDir("debug");
+        if (dir == null) {
+            return;
+        }
+        Bitmap bmp = Bitmap.createBitmap(argb, width, height, Bitmap.Config.ARGB_8888);
+        try (FileOutputStream out = new FileOutputStream(new File(dir, name + ".png"))) {
+            bmp.compress(Bitmap.CompressFormat.PNG, 100, out);
+        } catch (IOException e) {
+            log("снимок " + name + " не сохранён: " + e);
+        } finally {
+            bmp.recycle();
+        }
+    }
+
     private boolean dispatch(GestureDescription gesture, long durationMs) throws InterruptedException {
         CountDownLatch done = new CountDownLatch(1);
         boolean[] ok = {false};
@@ -676,9 +694,13 @@ public class FreebieService extends AccessibilityService implements Collector.De
             }
         }, ui);
         if (!sent) {
+            log("жест не отправлен");
             return false;
         }
         done.await(durationMs + 2000, TimeUnit.MILLISECONDS);
+        if (!ok[0]) {
+            log("жест отменён");
+        }
         return ok[0];
     }
 }

@@ -169,9 +169,6 @@ public final class CardReader {
         if (width != WIDTH || height < BOTTOM) {
             throw new IllegalArgumentException("unsupported screen " + width + "x" + height);
         }
-        if (lost) {
-            return -1;
-        }
         int[] small = reduce(argb, width);
         int moved = 0;
         if (prev != null) {
@@ -181,6 +178,7 @@ public final class CardReader {
                 return -1;
             }
         }
+        lost = false;
         prev = small;
         offset += moved;
         frames++;
