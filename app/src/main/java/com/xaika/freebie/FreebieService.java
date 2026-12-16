@@ -150,6 +150,10 @@ public class FreebieService extends AccessibilityService implements Collector.De
     }
 
     boolean scanCards() {
+        return scanCards(null);
+    }
+
+    boolean scanCards(String pcId) {
         if (busy()) {
             return false;
         }
@@ -196,6 +200,9 @@ public class FreebieService extends AccessibilityService implements Collector.De
             }
             String text = json != null ? "Карты прочитаны — откройте Obelisk Tracker, чтобы сохранить" : "Карты не прочитаны: " + message;
             cardsResult = "{\"cards\":" + (json == null ? "null" : json) + ",\"message\":" + CardBot.quote(message) + "}";
+            if (pcId != null) {
+                Pc.reply(this, pcId, PcReply.CARDS, json != null ? PcReply.OK : PcReply.FAIL, message, cardsResult);
+            }
             status(text);
             ui.post(() -> Toast.makeText(this, text, Toast.LENGTH_LONG).show());
         }, "cards").start();
@@ -203,6 +210,10 @@ public class FreebieService extends AccessibilityService implements Collector.De
     }
 
     boolean exportStats(boolean openGame) {
+        return exportStats(openGame, null);
+    }
+
+    boolean exportStats(boolean openGame, String pcId) {
         if (busy() || exporter == null) {
             return false;
         }
@@ -217,6 +228,9 @@ public class FreebieService extends AccessibilityService implements Collector.De
                     Intent game = getPackageManager().getLaunchIntentForPackage(Collector.GAME);
                     if (game == null) {
                         status("выгрузка: игра не установлена");
+                        if (pcId != null) {
+                            Pc.reply(this, pcId, PcReply.EXPORT, PcReply.FAIL, "игра не установлена", null);
+                        }
                         return;
                     }
                     game.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
@@ -227,14 +241,23 @@ public class FreebieService extends AccessibilityService implements Collector.De
                 Exporter.Result r = exporter.run();
                 status(r.ok ? "выгрузка: читаю буфер" : "выгрузка не удалась: " + r.message);
                 if (r.ok) {
-                    startActivity(new Intent(this, MainActivity.class).setAction(MainActivity.IMPORT)
-                            .putExtra(MainActivity.BACK, !openGame).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK));
+                    Intent open = new Intent(this, MainActivity.class).setAction(MainActivity.IMPORT)
+                            .putExtra(MainActivity.BACK, !openGame || pcId != null).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+                    if (pcId != null) {
+                        open.putExtra(MainActivity.PC, pcId);
+                    }
+                    startActivity(open);
+                } else if (pcId != null) {
+                    Pc.reply(this, pcId, PcReply.EXPORT, PcReply.FAIL, r.message, null);
                 }
             } catch (InterruptedException e) {
                 Thread.currentThread().interrupt();
             } catch (Throwable t) {
                 log("выгрузка: ошибка " + t);
                 status("выгрузка не удалась");
+                if (pcId != null) {
+                    Pc.reply(this, pcId, PcReply.EXPORT, PcReply.FAIL, "ошибка " + t.getClass().getSimpleName(), null);
+                }
             } finally {
                 exporting = false;
                 if (wasRunning) {

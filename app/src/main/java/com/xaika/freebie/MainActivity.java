@@ -35,6 +35,7 @@ public class MainActivity extends Activity {
     static final String HOST = "appassets.androidplatform.net";
     static final String IMPORT = "com.xaika.freebie.IMPORT";
     static final String BACK = "back";
+    static final String PC = "pc";
     static final String START = "https://" + HOST + "/web/index.html";
     private static final int PICK_FILE = 1;
     private static final int SAVE_FILE = 2;
@@ -47,6 +48,7 @@ public class MainActivity extends Activity {
     private String safe = "0px,0px,0px,0px";
     private boolean importWanted;
     private boolean returnToGame;
+    private String pcId;
     private volatile String pendingImport;
 
     @Override
@@ -109,6 +111,7 @@ public class MainActivity extends Activity {
         }
         importWanted = saved == null && IMPORT.equals(getIntent().getAction());
         returnToGame = importWanted && getIntent().getBooleanExtra(BACK, false);
+        pcId = importWanted ? getIntent().getStringExtra(PC) : null;
     }
 
     @Override
@@ -118,6 +121,7 @@ public class MainActivity extends Activity {
         if (IMPORT.equals(intent.getAction())) {
             importWanted = true;
             returnToGame = intent.getBooleanExtra(BACK, false);
+            pcId = intent.getStringExtra(PC);
             if (hasWindowFocus()) {
                 takeClipboard();
             }
@@ -142,6 +146,11 @@ public class MainActivity extends Activity {
             text = c == null ? "" : c.toString();
         }
         pendingImport = text;
+        if (pcId != null) {
+            boolean got = !text.trim().isEmpty();
+            Pc.reply(this, pcId, PcReply.EXPORT, got ? PcReply.OK : PcReply.FAIL, got ? "" : "буфер обмена пуст", got ? text : null);
+            pcId = null;
+        }
         web.evaluateJavascript("window.OT && window.OT.checkPending()", null);
     }
 

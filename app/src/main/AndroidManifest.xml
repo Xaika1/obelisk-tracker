@@ -39,6 +39,16 @@
         </service>
 
         <receiver
+            android:name=".PcReceiver"
+            android:exported="true"
+            android:permission="android.permission.DUMP">
+            <intent-filter>
+                <action android:name="com.xaika.freebie.PC_EXPORT" />
+                <action android:name="com.xaika.freebie.PC_CARDS" />
+            </intent-filter>
+        </receiver>
+
+        <receiver
             android:name=".InstallReceiver"
             android:exported="false" />
     </application>
