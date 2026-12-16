@@ -1,0 +1,161 @@
+__NOINDEX__
+{{VEOnly}}
+
+== Drones ==
+{| class="wikitable ve-only" id="drones"
+! source_id !! json_index !! image !! icon !! description !! base_grade_xp !! base_fuel_duration !! equipped_effect !! equipped_op !! fuelled_effect !! fuelled_op !! grade_effect !! unlock_source !! unlock_level !! base_cap !! cost_level !! cost_object !! cost_image !! cost_base !! cost_scaling !! cost_scaling_type !! cost_override !! cost_scaling_override
+|-
+| Bear Drone || 0 || [[File:Drone Bear.png|32px]] || [[File:Drone Bear Icon.png|32px]] || Automatically fires a basic bomb if at max capacity || 2000 || 240 || Auto Fire Basic Bomb =1 ||  || Lootbug Spawn Rate +30% ||  || Lootbug Spawn Rate +3% || Obelisk Level || 2 || 1 || 1 || Drone Points || [[File:Drone Point.png|32px]] || 100 || 0 || linear ||  || 
+|-
+| Chain Drone || 1 || [[File:Drone Chain.png|32px]] || [[File:Drone Chain Icon.png|32px]] || Automatically fires a chain bomb if at max capacity || 2500 || 220 || Auto Fire Chain Bomb =1 ||  || Golden Floor Multiplier +50% ||  || Golden Floor Multiplier +10% || Obelisk Level || 4 || 1 || 1 || Drone Points || [[File:Drone Point.png|32px]] || 250 || 0 || linear ||  || 
+|-
+| Midas Drone || 2 || [[File:Drone Midas.png|32px]] || [[File:Drone Midas Icon.png|32px]] || Gain 10% of an ores value in gold when destroyed || 3000 || 200 || Ore Value Gained +10% || base || Ore Value Gained +120% ||  || Ore Value Gained +18% || Obelisk Level || 6 || 1 || 1 || Drone Points || [[File:Drone Point.png|32px]] || 500 || 0 || linear ||  || 
+|-
+| Frogger Drone || 3 || [[File:Drone Frogger.png|32px]] || [[File:Drone Frogger Icon.png|32px]] || Fires a random<ref>Rolls a random bomb, even from bombs you don't have unlocked. Rerolls if you don't have that bomb unlocked or it has 0 charges. If no valid bomb is rolled after 30 rolls, it fires no bombs.</ref> bomb every 30 seconds || 3500 || 180 || Frogger Autofire Interval +30s || base || Frogger Bomb Amount +5 || base || Frogger Bomb Amount +1 || Obelisk Level || 8 || 1 || 1 || Drone Points || [[File:Drone Point.png|32px]] || 1e3 || 0 || linear ||  || 
+|-
+| Veinseeker Drone || 4 || [[File:Drone Veinseeker.png|32px]] || [[File:Drone Veinseeker Icon.png|32px]] || Increases Vein Spawn Rate by 10% || 4000 || 160 || Vein Spawn Rate +10% ||  || Golden Vein Multiplier +50% ||  || Golden Vein Multiplier +10% || Obelisk Level || 19 || 1 || 1 || Drone Points || [[File:Drone Point.png|32px]] || 1e6 || 0 || linear ||  || 
+|-
+| Starburst Drone || 5 || [[File:Drone Starburst.png|32px]] || [[File:Drone Starburst Icon.png|32px]] || Increases Triple Star Chance by 6% || 4500 || 140 || Star Triple Spawn Chance +6% ||  || Star Auto Catch Chance +100%<br>Star Spawn Rate +15% ||  || Star Spawn Rate +3% || Obelisk Level || 23 || 1 || 1 || Drone Points || [[File:Drone Point.png|32px]] || 2.5e6 || 0 || linear ||  || 
+|-
+| Elixir Drone || 6 || [[File:Drone Elixir.png|32px]] || [[File:Drone Elixir Icon.png|32px]] || Activates a random [[Drones#Elixir_Drone_Buffs|buff]] every 360 seconds || 5000 || 210 || Elixir Buff Interval +360s || base || Buff Duration +60% ||  || Buff Duration +6% || Obelisk Level || 23 || 1 || 1 || Drone Points || [[File:Drone Point.png|32px]] || 5e6 || 0 || linear ||  || 
+|-
+| Void Drone || 7 || [[File:Drone Void.png|32px]] || [[File:Drone Void Icon.png|32px]] || [[Drones#Void_Drone_Mechanics|Ore Portal]] Chance 10% || 5500 || 180 || Void Portal Chance +10% ||  || Void Portal Base Multi +3x || base || Void Portal Base Multi +1x || Obelisk Level || 23 || 1 || 1 || Drone Points || [[File:Drone Point.png|32px]] || 10e6 || 0 || linear ||  || 
+|-
+| Angler Drone || 8 || [[File:Drone Angler.png|32px]] || [[File:Drone Angler Icon.png|32px]] || Gives 2 Fishing Ticks every 1140 seconds || 22500 || 120 || Angler Fishing Ticks +2<br>Angler Fishing Tick Interval +1140s || base || Angler Extra Tick Chance +1%<br>Angler Extra Ticks +6<br>Legendary Fish Chance +2% ||  || Angler Extra Ticks +6<br>Legendary Fish Chance +2% || Obelisk Level || 37 || 1 || 1 || Drone Points || [[File:Drone Point.png|32px]] || 5e9 || 0 || linear ||  || 
+|-
+| Prism Drone || 9 || [[File:Drone Prism.png|32px]] || [[File:Drone Prism Icon.png|32px]] || Galactic Floor Chance +0.25% || 255000 || 70 || Galactic Floor Chance +0.25% ||  || Prismatic Floor Chance +0.35%<br>Prismatic Floor Multiplier +5% ||  || Prismatic Floor Chance +0.35%<br>Prismatic Floor Multiplier +5% || Obelisk Level || 64 || 1 || 1 || Drone Points || [[File:Drone Point.png|32px]] || 15e18 || 0 || linear ||  || 
+|-
+| Minotaur Drone || 10 || [[File:Drone Minotaur.png|32px]] || [[File:Drone Minotaur Icon.png|32px]] || Pickaxe and Bomb Damage +30% || 765000 || 65 || Pickaxe Damage +30%<br>Bomb Damage +30% ||  || Void Portal Multiplier +0.25%<br>Bomb Recharge Speed +0.25% ||  || Void Portal Multiplier +0.25%<br>Bomb Recharge Speed +0.25% || Obelisk Level || 70 || 1 || 1 || Drone Points || [[File:Drone Point.png|32px]] || 5e24 || 0 || linear ||  || 
+|}
+
+== Drone upgrades ==
+{| class="wikitable ve-only" id="drone_upgrades"
+! source_id !! drone !! name !! image !! base_cap !! effect !! op !! unlock_source !! unlock_level !! cost_level !! cost_object !! cost_image !! cost_base !! cost_scaling !! cost_scaling_type !! cost_override !! cost_scaling_override
+|-
+| Unlock Drone ||  || Unlock Drone || [[File:Number Of Drones.png|32px]] || 1 || Drone Count +1 ||  ||  ||  ||  ||  ||  ||  ||  ||  ||  || 
+|-
+| Drone Damage (Pickaxe %) ||  || Drone Damage (Pickaxe %) || [[File:Drone Damage.png|32px]] || 10 || Drone Damage +20% ||  ||  ||  ||  ||  ||  ||  ||  ||  ||  || 
+|-
+| Drone Radius ||  || Drone Radius || [[File:Drone Radius.png|32px]] || 10 || Drone Radius +12% ||  ||  ||  ||  ||  ||  ||  ||  ||  ||  || 
+|-
+| Drone Movespeed ||  || Drone Movespeed || [[File:Drone Movespeed.png|32px]] || 10 || Drone Move Speed +10% ||  ||  ||  ||  ||  ||  ||  ||  ||  ||  || 
+|-
+| Drone Attack Speed ||  || Drone Attack Speed || [[File:Drone Attack Speed.png|32px]] || 10 || Drone Attack Speed +10% ||  ||  ||  ||  ||  ||  ||  ||  ||  ||  || 
+|-
+| Drone Triple Damage Chance ||  || Drone Triple Damage Chance || [[File:Drone Triple Damage.png|32px]] || 15 || Drone Triple Damage Chance +2% ||  || Obelisk Level || 1 ||  ||  ||  ||  ||  ||  ||  || 
+|-
+| Drone Rapid Fire Chance ||  || Drone Rapid Fire Chance || [[File:Drone Rapid Fire Chance.png|32px]] || 15 || Drone Rapid Fire Chance +2% ||  || Obelisk Level || 2 ||  ||  ||  ||  ||  ||  ||  || 
+|-
+| Bear DroneUpgradeLevel || Bear Drone || Bomb Bear Upgrade || [[File:Drone Bear.png|32px]] || 5 || Bomb Damage +15% ||  || Bear Drone Equipped || 1 || 1 || Drone Points || [[File:Drone Point.png|32px]] || 60 || 60 || linear || 11=3300, 5760, 8580, 11760, 15300 || 
+|-
+| Chain DroneUpgradeLevel || Chain Drone || Chain Bomber Upgrade || [[File:Drone Chain.png|32px]] || 5 || Double Chain Size Chance +4% ||  || Chain Drone Equipped || 1 || 1 || Drone Points || [[File:Drone Point.png|32px]] || 150 || 150 || linear || 11=8250, 14400, 21450, 29400, 38250 || 
+|-
+| Midas DroneUpgradeLevel || Midas Drone || Midas Upgrade || [[File:Drone Midas.png|32px]] || 5 || Ore Value Gained +1% ||  || Midas Drone Equipped || 1 || 1 || Drone Points || [[File:Drone Point.png|32px]] || 300 || 300 || linear || 11=16500, 28800, 42900, 58800, 76500 || 
+|-
+| Frogger DroneUpgradeLevel || Frogger Drone || Frogger Upgrade || [[File:Drone Frogger.png|32px]] || 5 || Frogger Autofire Interval -1.5s ||  || Frogger Drone Equipped || 1 || 1 || Drone Points || [[File:Drone Point.png|32px]] || 480 || 480 || linear || 11=26400, 46080, 68640, 94080, 122400 || 
+|-
+| Veinseeker DroneUpgradeLevel || Veinseeker Drone || Veinseeker Upgrade || [[File:Drone Veinseeker.png|32px]] || 5 || Vein Spawn Rate +2% ||  || Veinseeker Drone Equipped || 1 || 1 || Drone Points || [[File:Drone Point.png|32px]] || 100e3 || 100e3 || linear || 11=5.5e6, 9.6e6, 14.3e6, 19.6e6, 25.5e6 || 
+|-
+| Starburst DroneUpgradeLevel || Starburst Drone || Starburst Upgrade || [[File:Drone Starburst.png|32px]] || 5 || Star Triple Spawn Chance +1% ||  || Starburst Drone Equipped || 1 || 1 || Drone Points || [[File:Drone Point.png|32px]] || 200e3 || 200e3 || linear || 11=11e6, 19.2e6, 28.6e6, 39.2e6, 51e6 || 
+|-
+| Elixir DroneUpgradeLevel || Elixir Drone || Elixir Upgrade || [[File:Drone Elixir.png|32px]] || 5 || Elixir Buff Interval -15s ||  || Elixir Drone Equipped || 1 || 1 || Drone Points || [[File:Drone Point.png|32px]] || 500e3 || 500e3 || linear || 11=27.5e6, 48e6, 71.5e6, 98e6, 127.5e6 || 
+|-
+| Void DroneUpgradeLevel || Void Drone || Void Upgrade || [[File:Drone Void.png|32px]] || 5 || Void Portal Chance +2% ||  || Void Drone Equipped || 1 || 1 || Drone Points || [[File:Drone Point.png|32px]] || 1e6 || 1e6 || linear || 11=55e6, 96e6, 143e6, 196e6, 255e6 || 
+|-
+| Angler DroneUpgradeLevel || Angler Drone || Angler Upgrade || [[File:Drone Angler.png|32px]] || 5 || Angler Fishing Tick Interval -40s ||  || Angler Drone Equipped || 1 || 1 || Drone Points || [[File:Drone Point.png|32px]] || 1e9 || 1e9 || linear || 11=55e9, 96e9, 143e9, 196e9, 255e9 || 
+|-
+| Prism DroneUpgradeLevel || Prism Drone || Prism Upgrade || [[File:Drone Prism.png|32px]] || 5 || Galactic Floor Chance +0.25% ||  || Prism Drone Equipped || 1 || 1 || Drone Points || [[File:Drone Point.png|32px]] || 3e18 || 3e18 || linear ||  || 
+|-
+| Minotaur DroneUpgradeLevel || Minotaur Drone || Minotaur Upgrade || [[File:Drone Minotaur.png|32px]] || 5 || Pickaxe Damage +30%<br>Bomb Damage +30% ||  || Minotaur Drone Equipped || 1 || 1 || Drone Points || [[File:Drone Point.png|32px]] || 1e24 || 1e24 || linear ||  || 
+|}
+
+== Coal upgrades ==
+{| class="wikitable ve-only" id="coal_upgrades"
+! source_id !! name !! image !! base_cap !! effect !! op !! unlock_source !! unlock_level !! cost_level !! cost_object !! cost_image !! cost_base !! cost_scaling !! cost_scaling_type !! cost_override !! cost_scaling_override
+|-
+| Coal Production || Coal Production || [[File:Coal Production.png|32px]] || 25 || Coal Generation Seconds -1s ||  ||  ||  || 1 || Coal || [[File:Coal.png|32px]] || 500 || 500 || linear ||  || 
+|-
+| Fuel Duration || Fuel Duration || [[File:Drone Fuel Duration Multiplier.png|32px]] || 25 || Coal Fuel Duration Multiplier +1% ||  || Generator || 3 || 1 || Coal || [[File:Coal.png|32px]] || 750 || 750 || linear ||  || 
+|-
+| Coal Capacity || Coal Capacity || [[File:Coal Capacity Multiplier.png|32px]] || 25 || Coal Capacity Multiplier +10% ||  || Generator || 5 || 1 || Coal || [[File:Coal.png|32px]] || 1000 || 1000 || linear ||  || 
+|-
+| Fuel Save Chance || Fuel Save Chance || [[File:Fuel Save Chance.png|32px]] || 25 || Coal Fuel Save Chance +1% ||  || Generator || 8 || 1 || Coal || [[File:Coal.png|32px]] || 1500 || 1500 || linear ||  || 
+|-
+| Drone Experience Gain || Drone Experience Gain || [[File:Drone Exp Gain Multiplier.png|32px]] || 25 || Coal Drone Exp Multiplier +5% ||  || Generator || 12 || 1 || Coal || [[File:Coal.png|32px]] || 3000 || 3000 || linear ||  || 
+|-
+| Drone Suit Upgrade Cap || Drone Suit Upgrade Cap || [[File:Drone Suit Upgrade Cap.png|32px]] || 2 || Drone Suit Cap +1 ||  || Generator || 15 || 1 || Coal || [[File:Coal.png|32px]] || 20000 || 12500 || linear || 2=40e3, 37.5e3 || 
+|-
+| Starburst Drone Grade Cap || Starburst Drone Grade Cap || [[File:Starburst Drone Grade Cap.png|32px]] || 10 || Starburst Drone Grade Cap +1 ||  || Generator || 22 || 1 || Coal || [[File:Coal.png|32px]] || 80000 || 6000 || linear ||  || 
+|-
+| Void Portal Base Multi || Void Portal Base Multi || [[File:Void Portal Base Multiplier.png|32px]] || 20 || Void Portal Base Multi +1% ||  || Generator || 24 || 1 || Coal || [[File:Coal.png|32px]] || 90000 || 6500 || linear ||  || 
+|-
+| Gleaming Veins Multiplier || Gleaming Veins Multiplier || [[File:Gleaming Vein Multiplier.png|32px]] || 20 || Gleaming Vein Multiplier +6% ||  || Generator || 28 || 1 || Coal || [[File:Coal.png|32px]] || 103000 || 7000 || linear ||  || 
+|-
+| Lootfrog 10x Spawn Chance || Lootfrog 10x Spawn Chance || [[File:Lootfrog 10x Spawn Chance.png|32px]] || 20 || Lootfrog 10x Spawn Chance +0.05% ||  || Generator || 29 || 1 || Coal || [[File:Coal.png|32px]] || 105000 || 7000 || linear ||  || 
+|-
+| Unlock Drone Infernal Cards || Unlock Drone Infernal Cards || [[File:Unlock Drone Infernal Cards.png|32px]] || 1 || Unlock Infernal Drone Cards =1 ||  || Generator || 30 || 1 || Coal || [[File:Coal.png|32px]] || 175000 || 17500 || linear ||  || 
+|-
+| Void Drone Grade Cap +1 || Void Drone Grade Cap +1 || [[File:Void Drone Grade Cap.png|32px]] || 20 || Void Drone Grade Cap +1 ||  || Generator || 32 || 1 || Coal || [[File:Coal.png|32px]] || 120000 || 7500 || linear ||  || 
+|-
+| All Void Portal Multis +0.50% || All Void Portal Multis +0.50% || [[File:All Void Portal Multis.png|32px]] || 20 || Void Portal Multiplier +0.50% ||  || Generator || 33 || 1 || Coal || [[File:Coal.png|32px]] || 130000 || 8000 || linear ||  || 
+|-
+| Gems from Lootfrogs +10% || Gems from Lootfrogs +10% || [[File:Gems from Lootfrogs.png|32px]] || 20 || Gems from Lootfrogs +10% ||  || Generator || 33 || 1 || Coal || [[File:Coal.png|32px]] || 140000 || 8500 || linear ||  || 
+|-
+| Lootbug Loot Multi +0.75% || Lootbug Loot Multi +0.75% || [[File:Lootbug Loot Multi.png|32px]] || 20 || Lootbug Loot Multiplier +0.75% ||  || Generator || 34 || 1 || Coal || [[File:Coal.png|32px]] || 150000 || 9000 || linear ||  || 
+|}
+
+== Drone enhancements ==
+{| class="wikitable ve-only" id="drone_enhancements"
+! source_id !! drone !! name !! image !! effect !! op !! per_effect !! unlock_source !! unlock_level
+|-
+| Midas Drone Enhancement || Midas Drone || Midas Drone Enhancement || [[File:All Star Multiplier.png|32px]] || All Star Multiplier +0.5% ||  || All Star Multiplier +0.5% || Midas DroneFuelled || 1
+|-
+| Frogger Drone Enhancement || Frogger Drone || Frogger Drone Enhancement || [[File:Lootfrog.png|32px]] || Lootfrog Spawn Chance +0% ||  || Lootfrog Spawn Chance +0.003% || Frogger DroneFuelled || 1
+|}
+
+== Elixir drone buffs ==
+{| class="wikitable ve-only" id="buffs"
+! source_id !! name !! image !! description !! source !! base_duration !! use_real_time !! effect !! op !! unlock_source !! unlock_level
+|-
+| 2x Game Speed || 2x Game Speed || [[File:Game Speed Multiplier.png|32px]] || Duration decreases by half your game speed. This buff does not affect its own duration. || Elixir Drone || 120 || no || Game Speed Multiplier 2x ||  ||  || 
+|-
+| 10x Bomb Recharge || 10x Bomb Recharge || [[File:Bomb Recharge Speed 10x Buff.png|32px]] ||  || Elixir Drone || 60 || no || Bomb Recharge Speed 10x ||  ||  || 
+|-
+| 3x Coal Production Speed || 3x Coal Production Speed || [[File:3x Coal Production Speed Buff.png|32px]] ||  || Elixir Drone || 240 || no || Coal Production Speed 3x ||  ||  || 
+|-
+| 2x Ore || 2x Ore || [[File:2x Ore Income Buff.png|32px]] ||  || Elixir Drone || 180 || no || Ore Income Multiplier 2x ||  ||  || 
+|-
+| 3x Vein Spawn Rate || 3x Vein Spawn Rate || [[File:3x Vein Spawn Rate Buff.png|32px]] ||  || Elixir Drone || 180 || no || Vein Spawn Rate 3x ||  ||  || 
+|-
+| 100% Star Auto-Catch || 100% Star Auto-Catch || [[File:Auto-Catch Chance.png|32px]] || Replaced with another chance to get 3x Experience when unbuffed Star Auto Catch Chance is at least 75%. || Elixir Drone || 300 || no || Star Auto Catch Chance +100% ||  ||  || 
+|-
+| 2x Star Spawn Rate || 2x Star Spawn Rate || [[File:2x Spawn Rate Buff.png|32px]] ||  || Elixir Drone || 180 || no || Star Spawn Rate 2x ||  ||  || 
+|-
+| 3x Experience || 3x Experience || [[File:3x Experience Buff.png|32px]] ||  || Elixir Drone || 240 || no || Experience Gain 3x ||  ||  || 
+|-
+| 3x Super Star Spawn Rate || 3x Super Star Spawn Rate || [[File:Triple Super Star Chance Buff.png|32px]] ||  || Elixir Drone || 180 || no || Super Star Spawn Multiplier 3x ||  ||  || 
+|-
+| 3x Fishing Tick Speed || 3x Fishing Tick Speed || [[File:Triple Fish Tick Chance.png|32px]] || Duration decreases according to real time only, unaffected by Game Speed. || Elixir Drone || 120 || yes || Tick Speed 3x ||  || Obelisk Level || 37
+|}
+
+== Fuel and generator ==
+{| class="wikitable ve-only" id="drone_resources"
+! source_id !! base_cap !! unlock_source !! unlock_level !! cost_level !! cost_object !! cost_image !! cost_base !! cost_scaling !! cost_scaling_type !! cost_override !! cost_scaling_override !! cost_object_2 !! cost_image_2 !! cost_base_2
+|-
+| Fuel || 1 || Obelisk Level || 18 || 1 || Coal || [[File:Coal.png|32px]] || 50 || 0 || linear ||  ||  || Gems || [[File:Gem.png|32px]] || 5
+|-
+| Generator ||  ||  ||  || 2 || Fuel || [[File:Fuel.png|32px]] || 1 || 1 || exponential || 3=2, 4, 6, 9, 12, 17, 24, 33, 13=97, 141, 16=305, 452, 672, 1002, 1495, 2235, 3345, 5008, 7503, 11200, 16.9e3 || 10=1.43, 12=1.47, 16=1.486, 1.495, 1.4995, 25=1.5, 27=1.498, 30=1.50 ||  ||  || 
+|}
+
+== Equipment requirements ==
+{| class="wikitable ve-only" id="drone_requirements"
+! source_id !! criteria_id !! operator !! criterion
+|-
+| Void Portal Chance || Void Drone Equipped || >= || 1
+|-
+| Elixir Buff Interval || Elixir Drone Equipped || >= || 1
+|-
+| Angler Fishing Tick Interval || Angler Drone Equipped || >= || 1
+|}
+
+{{#invoke:Drones|parse}}

@@ -1,0 +1,563 @@
+__NOINDEX__
+{{VEOnly}}
+
+== Stars ==
+{| class="wikitable ve-only" id="stars"
+! source_id !! json_index !! image !! image_full !! constellation_image !! floors !! base_cap !! effect !! cost_level !! cost_object !! cost_image !! cost_base !! cost_scaling !! cost_scaling_type !! cost_override !! cost_scaling_override !! cost_object_override
+|-
+| Aries || 0 || File:Aries.png || File:Aries Full.png ||  || 19, 8, 12, 26, 22 || 20 || Vein Spawn Rate +3%
+Golden Vein Chance +1%
+| 2 || Aries || File:Aries.png || 150 || 1.25 || exponential ||  ||  || 
+|-
+| Taurus || 1 || File:Taurus.png || File:Taurus Full.png ||  || 9, 6, 27, 36, 3 || 20 || Pickaxe Damage +12%
+Star Auto Catch Chance +2%
+| 2 || Taurus || File:Taurus.png || 150 || 1.25 || exponential ||  ||  || 
+|-
+| Gemini || 2 || File:Gemini.png || File:Gemini Full.png ||  || 29, 40, 18, 60, 9 || 20 || Golden Floor Multiplier 1.02x
+Star Spawn Rate +2%
+| 2 || Gemini || File:Gemini.png || 150 || 1.25 || exponential || 29=352000000000
+35=30000000000000
+| 35=1.3 || 
+|-
+| Cancer || 3 || File:Cancer.png || File:Cancer Full.png ||  || 39, 28, 4, 47, 41 || 20 || Contract Double Points Chance +1%
+Contract Upgrade Cost Reduction -1%
+| 2 || Cancer || File:Cancer.png || 300 || 1.25 || exponential ||  ||  || 
+|-
+| Leo || 4 || File:Leo.png || File:Leo Full.png ||  || 43, 58, 5, 13, 26 || 3 || Workshop Upgrade Cap +1
+Super Star Triple Chance +4%
+| 2 || Leo || File:Leo.png || 10000 || 3 || exponential ||  ||  || 
+|-
+| Virgo || 5 || File:Virgo.png || File:Virgo Full.png ||  || 17, 23, 58, 41, 12 || 25 || Bomb Recharge Speed +1%
+Super Star Spawn Multiplier +1%
+| 2 || Virgo || File:Virgo.png || 300 || 1.25 || exponential || 31=500000000000000 || 31=1.3 || 
+|-
+| Libra || 6 || File:Libra.png || File:Libra Full.png ||  || 42, 13, 39, 4, 17 || 20 || Prestige Point Gain +5%
+Lootbug Triple Chance +1%
+| 2 || Libra || File:Libra.png || 300 || 1.25 || exponential ||  ||  || 
+|-
+| Scorpio || 7 || File:Scorpio.png || File:Scorpio Full.png ||  || 27, 59, 44, 21, 36 || 50 || Pickaxe Damage +15%
+All Star Multiplier +0.5%
+| 2 || Scorpio || File:Scorpio.png || 150 || 1.15 || exponential || 53=3480000000
+109=36800000000000
+114=84300000000000
+| 53=1.18 || 
+|-
+| Sagittarius || 8 || File:Sagittarius.png || File:Sagittarius Full.png ||  || 59, 17, 21, 7, 46 || 15 || Lootbug Spawn Rate +2%
+Star Triple Spawn Chance +1%
+| 2 || Sagittarius || File:Sagittarius.png || 500 || 1.25 || exponential ||  ||  || 
+|-
+| Capricorn || 9 || File:Capricorn.png || File:Capricorn Full.png ||  || 2, 30, 57, 54, 5 || 20 || Experience Gain +15%
+Item Duration Multiplier +1%
+| 2 || Capricorn || File:Capricorn.png || 300 || 1.25 || exponential || 24=136000000
+34=59900000000
+44=313000000000
+46=436000000000
+47=515000000000
+| 34=1.18 || 
+|-
+| Aquarius || 10 || File:Aquarius.png || File:Aquarius Full.png ||  || 12, 51, 34, 17, 29 || 10 || Bar Craft Cost Multiplier -1%
+Lootbug Golden Chance +1%
+| 2 || Aquarius || File:Aquarius.png || 3000 || 1.4 || exponential ||  ||  || 
+|-
+| Pisces || 11 || File:Pisces.png || File:Pisces Full.png ||  || 60, 50, 46, 53, 55 || 2 || Pet Level Cap +1
+Rainbow Floor Multiplier +10x
+| 2 || Pisces || File:Pisces.png || 100000 || 1.69 || exponential ||  ||  || 
+|-
+| Ophiuchus || 12 || File:Ophiuchus.png || File:Ophiuchus Full.png ||  || 48, 45, 52, 56, 64 || 2 || Freebie Bank Cap +1
+Lootbug Bank Cap +1
+| 2 || Ophiuchus || File:Ophiuchus.png || 125000 || 1.8 || exponential || 9=715000000 || 9=1.25 || 
+|-
+| Orion || 13 || File:Orion.png || File:Orion Full.png ||  || 65, 67, 69, 73, 75 || 20 || Craft 100x Chance +0.10%
+Golden Ore Chance +0.25%
+| 2 || Orion || File:Orion.png || 125000 || 1.27 || exponential || 39=82600000000 || 39=1.3 || 
+|-
+| Hercules || 14 || File:Hercules.png || File:Hercules Full.png ||  || 68, 73, 76, 78, 83 || 20 || Star Supernova Chance +0.15%
+Golden Ore Multiplier +8%
+| 2 || Hercules || File:Hercules.png || 175000 || 1.29 || exponential || 36=374357984197 || 36=1.3 || 
+|-
+| Draco || 15 || File:Draco.png || File:Draco Full.png ||  || 86, 84, 82, 88, 90 || 20 || Galactic Floor Chance +0.25%
+Galactic Floor Multi +10%
+| 2 || Draco || File:Draco.png || 250000 || 1.3 || exponential || 26=66200000000
+31=25000000000000
+|  || 
+|-
+| Cetus || 16 || File:Cetus.png || File:Cetus Full.png ||  || 95, 94, 91, 98, 99 || 20 || Polychrome Ore Card Multiplier +0.15x
+Fish Income Multiplier +2%
+| 2 || Cetus || File:Cetus.png || 1025000 || 1.3 || exponential || 23=2480000000 ||  || 
+|-
+| Phoenix || 17 || File:Phoenix.png || File:Phoenix Full.png ||  || 92, 97, 100, 93, 102 || 18 || Chain Drone Grade Cap +1
+Midas Drone Grade Cap +1
+Veinseeker Drone Grade Cap +1
+Starburst Drone Grade Cap +1
+| 2 || Phoenix || File:Phoenix.png || 2025000 || 1.3 || exponential ||  ||  || 
+|-
+| Eridanus || 18 || File:Eridanus.png || File:Eridanus Full.png ||  || 105, 106, 110, 113, 115 || 20 || All Floor Multipliers +2%
+Stonks Multiplier +2%
+Super Stonks Chance +0.10%
+| 2 || Eridanus || File:Eridanus.png || 500000000000 || 1.3 || exponential || 23=247000000000000 ||  || 
+|-
+| Lynx || 19 || File:Lynx.png || File:Lynx Full.png ||  || 121, 125, 127, 129, 131 || 48 || Star Radiant Multiplier +1%
+Infernal Card Multiplier +0.25%
+| 2 || Lynx || File:Lynx.png || 10000000000000 || 1.25 || exponential ||  ||  || 
+|-
+| Vulpecula || 20 || File:Vulpecula.png || File:Vulpecula Full.png ||  || 122, 124, 128, 130, 132 || 38 || Galactic Void Portal Chance +0.25%
+Galactic Void Portal Multiplier +1%
+| 2 || Vulpecula || File:Vulpecula.png || 16000000000000 || 1.25 || exponential ||  ||  || 
+|-
+| Corvus || 21 || File:Corvus.png || File:Corvus Full.png ||  || 126, 129, 116, 122, 105 || 48 || Golden Portal Chance +0.75%
+Mana Capacity +2
+| 2 || Corvus || File:Corvus.png || 65000000000000 || 1.25 || exponential ||  ||  || 
+|-
+| Hydra || 22 || File:Hydra.png || File:Hydra Full.png ||  || 129, 114, 107, 109, 128 || 48 || All Portal Multi +0.75%
+Arcanist Spell Power +0.25%
+| 2 || Hydra || File:Hydra.png || 125000000000000 || 1.25 || exponential ||  ||  || 
+|}
+
+== Stargazing Upgrades ==
+{| class="wikitable ve-only" id="stargazing_upgrades"
+! source_id !! name !! image !! base_cap !! description !! telescope !! effect !! cost_level !! cost_object !! cost_image !! cost_base !! cost_scaling !! cost_scaling_type !! cost_override !! cost_scaling_override !! cost_object_override
+|-
+| StargazingUpgrade0 || Upgrade Telescope || File:Telescope.png || 23 || Unlocks ability to discover more Stars || N/A || Telescope Level +1 || 1 || Stone Vein || File:Stone Vein.png || 1 || 1.25 || exponential || 3=5469
+5=10
+6=10680
+9=100
+10=26080
+12=500
+13=50930
+15=1110000
+19=25000000000000
+20=250000000000000000
+21=500000000000000000
+22=1000000000000000000000
+23=250000000000000000000000
+| 15=3.75 || 2=Magma Vein
+3=Virtual Vein
+4=Space Vein
+5=Super Star
+6=Atomic Vein
+7=Cloud Vein
+8=Beach Vein
+9=Super Star
+10=Valley Vein
+11=Cloud Vein
+12=Super Star
+13=Valley Vein
+14=Jurassic Vein
+15=Roman Vein
+16=Industrial Vein
+17=Warfront Vein
+18=Neon Vein
+19=Wonderland Vein
+20=Enchanted Vein
+21=Candyland Vein
+23=Enchanted Vein
+|-
+| StargazingUpgrade1 || Auto-catch Stars || File:Auto-Catch Chance.png || 15 || Chance to automatically catch a star || N/A || Star Auto Catch Chance +4% || 1 || Virtual Vein || File:Virtual Vein.png || 5500 || 1.25 || exponential || 5=10
+6=16790
+10=25
+11=51220
+15=50
+|  || 2=Cloud Vein
+3=Deepsea Vein
+4=Magma Vein
+5=Super Star
+6=Atomic Vein
+7=Beach Vein
+8=Magma Vein
+9=Valley Vein
+10=Super Star
+11=Cloud Vein
+12=Space Vein
+13=Magma Vein
+14=Atomic Vein
+15=Super Star
+|-
+| StargazingUpgrade2 || Star Spawn Rate || File:Star Spawn Rate Multiplier.png || 20 || Increases rate that Stars appear || N/A || Star Spawn Rate +5% || 1 || Magma Vein || File:Magma Vein.png || 6500 || 1.25 || exponential || 5=10
+6=19840
+10=25
+11=60540
+15=50
+16=184740
+|  || 2=Space Vein
+3=Cloud Vein
+4=Virtual Vein
+5=Super Star
+6=Deepsea Vein
+7=Cloud Vein
+8=Valley Vein
+9=Space Vein
+10=Super Star
+11=Deepsea Vein
+12=Beach Vein
+13=Cloud Vein
+14=Valley Vein
+15=Super Star
+16=Space Vein
+17=Atomic Vein
+18=Virtual Vein
+19=Magma Vein
+20=Deepsea Vein
+|-
+| StargazingUpgrade3 || Double Star Chance || File:Star Double Spawn Chance.png || 20 || Chance for 2 Stars to appear at once || N/A || Star Double Spawn Chance +5% || 1 || Space Vein || File:Space Vein.png || 7500 || 1.25 || exponential || 5=10
+6=22890
+10=25
+11=69850
+15=50
+16=213160
+|  || 2=Magma Vein
+3=Cloud Vein
+4=Virtual Vein
+5=Super Star
+6=Atomic Vein
+7=Deepsea Vein
+8=Space Vein
+9=Atomic Vein
+10=Super Star
+11=Beach Vein
+12=Deepsea Vein
+13=Cloud Vein
+14=Virtual Vein
+15=Super Star
+16=Space Vein
+17=Magma Vein
+18=Deepsea Vein
+19=Beach Vein
+20=Valley Vein
+|-
+| StargazingUpgrade4 || Super Star Spawn Rate || File:Super Star Spawn Rate Multiplier.png || 20 || Increases rate that Super Stars appear || N/A || Super Star Spawn Multiplier +2% || 1 || Cloud Vein || File:Cloud Vein.png || 9500 || 1.25 || exponential || 5=10
+6=28992
+10=25
+11=88480
+15=50
+16=270010
+21=206000000
+|  || 2=Virtual Vein
+3=Atomic Vein
+4=Magma Vein
+5=Super Star
+6=Cloud Vein
+7=Beach Vein
+8=Cloud Vein
+9=Space Vein
+10=Super Star
+11=Virtual Vein
+12=Cloud Vein
+13=Beach Vein
+14=Atomic Vein
+15=Super Star
+16=Cloud Vein
+17=Valley Vein
+18=Space Vein
+19=Magma Vein
+20=Beach Vein
+21=Valley Vein
+22=Volcano Vein
+23=Roman Vein
+24=Industrial Vein
+25=Jungle Vein
+|-
+| StargazingUpgrade5 || Star Supernova Chance || File:Star Supernova Chance.png || 20 || Stars can Supernova, giving 10x stars || 10 || Star Supernova Chance +0.5% || 1 || Atomic Vein || File:Atomic Vein.png || 50000 || 1.3 || exponential || 5=50
+6=185650
+10=125
+11=689290
+15=250
+16=2560000
+21=237560000
+|  || 2=Beach Vein
+3=Space Vein
+4=Valley Vein
+5=Super Star
+6=Magma Vein
+7=Cloud Vein
+8=Virtual Vein
+9=Deepsea Vein
+10=Super Star
+11=Beach Vein
+12=Valley Vein
+13=Atomic Vein
+14=Virtual Vein
+15=Super Star
+16=Cloud Vein
+17=Beach Vein
+18=Deepsea Vein
+19=Valley Vein
+20=Cloud Vein
+21=Jurassic Vein
+22=Roman Vein
+23=Industrial Vein
+24=Warfront Vein
+25=Neon Vein
+|-
+| StargazingUpgrade6 || Super Star 10x Chance || File:Super Star 10x Spawn Chance.png || 20 || Chance for 10x Super Stars to spawn at once || 12 || Super Star 10x Chance +0.2% || 1 || Deepsea Vein || File:Deepsea Vein.png || 95000 || 1.3 || exponential || 21=451370000 ||  || 2=Beach Vein
+3=Valley Vein
+4=Jungle Vein
+5=Volcano Vein
+6=Valley Vein
+7=Jungle Vein
+8=Volcano Vein
+9=Jungle Vein
+10=Volcano Vein
+11=Jungle Vein
+12=Volcano Vein
+13=Jungle Vein
+14=Volcano Vein
+15=Jungle Vein
+16=Volcano Vein
+17=Jungle Vein
+18=Volcano Vein
+19=Jungle Vein
+20=Volcano Vein
+21=Jungle Vein
+22=Volcano Vein
+23=Jungle Vein
+24=Volcano Vein
+25=Neon Vein
+|-
+| StargazingUpgrade7 || Star Supergiant Chance || File:Star Supergiant Chance.png || 20 || Stars can Supergiant, giving bonus multipliers || 14 || Star Supergiant Chance +0.2% || 1 || Jurassic Vein || File:Jurassic Vein.png || 1000000 || 1.3 || exponential || 21=950250000 ||  || 2=Jungle Vein
+3=Deepsea Vein
+4=Roman Vein
+5=Volcano Vein
+6=Jurassic Vein
+7=Industrial Vein
+8=Valley Vein
+9=Jungle Vein
+10=Roman Vein
+11=Volcano Vein
+12=Industrial Vein
+13=Jurassic Vein
+14=Deepsea Vein
+15=Valley Vein
+16=Roman Vein
+17=Industrial Vein
+18=Jurassic Vein
+19=Volcano Vein
+20=Industrial Vein
+21=Jurassic Vein
+22=Roman Vein
+23=Industrial Vein
+24=Warfront Vein
+25=Neon Vein
+|-
+| StargazingUpgrade8 || Capper Upper || File:Star Specific Cap.png || 5 || Increases the cap of the previous four upgrades || 17 ||  || 1 || Jurassic Vein || File:Jurassic Vein.png || 500000000 || 1.30 || exponential ||  ||  || 2=Roman Vein
+3=Industrial Vein
+4=Warfront Vein
+5=Neon Vein
+|-
+| StargazingUpgrade9 || Super Star Supergiant Chance || File:Super Star Supergiant Chance.png || 20 || Chance for Super Stars to Supergiant || 18 || Super Star Supergiant Chance +0.15% || 1 || Volcano Vein || File:Volcano Vein.png || 35000000000 || 1.30 || exponential ||  ||  || 2=Jurassic Vein
+3=Roman Vein
+4=Industrial Vein
+5=Jungle Vein
+6=Volcano Vein
+7=Jurassic Vein
+8=Roman Vein
+9=Industrial Vein
+10=Jungle Vein
+11=Volcano Vein
+12=Jurassic Vein
+13=Roman Vein
+14=Industrial Vein
+15=Jungle Vein
+16=Volcano Vein
+17=Jurassic Vein
+18=Roman Vein
+19=Industrial Vein
+20=Warfront Vein
+|-
+| StargazingUpgrade10 || All Star Multiplier || File:All Star Multiplier.png || 30 || Increase the value of all Stars || 18 || All Star Multiplier +0.01x || 1 || Industrial Vein || File:Industrial Vein.png || 60000000000 || 1.45 || exponential ||  ||  || 2=Warfront Vein
+3=Jurassic Vein
+4=Roman Vein
+5=Industrial Vein
+6=Warfront Vein
+7=Neon Vein
+8=Roman Vein
+9=Industrial Vein
+10=Warfront Vein
+11=Neon Vein
+12=Jurassic Vein
+13=Roman Vein
+14=Warfront Vein
+15=Jurassic Vein
+16=Roman Vein
+17=Industrial Vein
+18=Neon Vein
+19=Jurassic Vein
+20=Roman Vein
+21=Warfront Vein
+22=Beach Vein
+23=Neon Vein
+24=Warfront Vein
+25=Industrial Vein
+26=Roman Vein
+27=Deepsea Vein
+28=Neon Vein
+29=Warfront Vein
+30=Neon Vein
+|-
+| StargazingUpgrade11 || Super Star Radiant Chance || File:Super Star Radiant Chance.png || 25 || Chance for Super Stars to become Radiant || 19 || Super Star Radiant Chance +0.15% || 1 || Wonderland Vein || File:Wonderland Vein.png || 10000000000000 || 1.45 || exponential ||  ||  || 6=Pirate Vein
+7=Wonderland Vein
+8=Pirate Vein
+9=Wonderland Vein
+10=Pirate Vein
+11=Arabian Vein
+12=Pirate Vein
+13=Wonderland Vein
+14=Pirate Vein
+15=Wonderland Vein
+16=Arabian Vein
+17=Pirate Vein
+18=Wonderland Vein
+19=Pirate Vein
+20=Wonderland Vein
+21=Arabian Vein
+22=Pirate Vein
+23=Wonderland Vein
+24=Pirate Vein
+25=Wonderland Vein
+|-
+| StargazingUpgrade12 || Star Radiant Multi || File:Star Radiant Multi.png || 25 || Increases Radiant Star Multiplier || 20 || Star Radiant Multiplier +1% || 1 || Enchanted Vein || File:Enchanted Vein.png || 5000000000000000000 || 1.35 || exponential ||  ||  || 
+|-
+| StargazingUpgrade13 || Novagiant Combo Multi || File:Novagiant Combo Multiplier.png || 30 || Increases Novagiant Combo Multiplier || 21 || Novagiant Combo Multiplier +1.5% || 1 || Candyland Vein || File:Candyland Vein.png || 10000000000000000000 || 1.30 || exponential ||  ||  || 
+|-
+| StargazingUpgrade14 || Super Star Radiant Multi || File:Super Star Radiant Multi.png || 30 || Increases Super Star Radiant Multiplier || 22 || Super Star Radiant Multiplier +1.5% || 1 || Enchanted Vein || File:Enchanted  Vein.png || 5000000000000000000000 || 1.30 || exponential ||  ||  || 
+|-
+| StargazingUpgrade15 || All Supergiant Multi || File:All Supergiant Multi.png || 30 || Increases All Supergiant Multipliers || 23 || All Supergiant Multi +1.25% || 1 || Candyland Vein || File:Candyland Vein.png || 30000000000000000000000 || 1.30 || exponential ||  ||  || 
+|}
+
+== Super Star Upgrades ==
+{| class="wikitable ve-only" id="super_star_upgrades"
+! source_id !! name !! image !! base_cap !! telescope !! unlock_level !! description !! effect !! cost_level !! cost_object !! cost_image !! cost_base !! cost_scaling !! cost_scaling_type !! cost_override !! cost_scaling_override !! cost_object_override
+|-
+| SuperStarUpgrade0 || Rainbow Vein Chance || File:Rainbow Vein Chance.png || 10 || N/A || N/A || {{CollapsedDescription|Rainbow Vein Chance - When you roll a golden vein, you roll a chance for it to be a rainbow vein. Rainbow veins multiply vein income by an additional 20x.}} || Rainbow Vein Chance +1% || 1 || Super Star || File:Super Star.png || 15 || 1.3 || exponential ||  ||  || 
+|-
+| SuperStarUpgrade1 || Double Contract Points || File:Double Contract Point Chance.png || 10 || N/A || 5 || {{CollapsedDescription|Double Contract Point Chance - Chance to gain double the contract points for completing a contract}} || Contract Double Points Chance +2% || 1 || Super Star || File:Super Star.png || 20 || 1.3 || exponential ||  ||  || 
+|-
+| SuperStarUpgrade2 || Experience || File:Experience Gain Multiplier.png || 10 || N/A || 5 ||  || Experience Gain +25% || 1 || Super Star || File:Super Star.png || 25 || 1.3 || exponential ||  ||  || 
+|-
+| SuperStarUpgrade3 || Item duration || File:Item Duration Multiplier.png || 10 || N/A || 5 ||  || Item Duration Multiplier +3% || 1 || Super Star || File:Super Star.png || 30 || 1.3 || exponential ||  ||  || 
+|-
+| SuperStarUpgrade4 || Game speed || File:Game Speed Multiplier.png || 10 || N/A || 5 ||  || Game Speed Multiplier +2% || 1 || Super Star || File:Super Star.png || 150 || 1.3 || exponential ||  ||  || 
+|-
+| SuperStarUpgrade5 || Star Level Caps || File:Star Cap.png || 2 || N/A || 5 ||  || Star Upgrade Cap +1 || 1 || Super Star || File:Super Star.png || 1500 || 4.6 || exponential ||  ||  || 
+|-
+| SuperStarUpgrade6 || Aries, Gemini, Cancer Cap || File:Star Specific Cap.png || 3 || N/A || 2 ||  || Aries Cap +2
+Gemini Cap +2
+Cancer Cap +2
+| 1 || Super Star || File:Super Star.png || 2000 || 1.75 || exponential ||  ||  || 
+|-
+| SuperStarUpgrade7 || Virgo, Aqua, Ophi Cap || File:Star Specific Cap Inverted.png || 3 || N/A || 3 ||  || Virgo Cap +1
+Aquarius Cap +1
+Ophiuchus Cap +1
+| 1 || Super Star || File:Super Star.png || 3500 || 1.75 || exponential || 3=9750 ||  || 
+|-
+| SuperStarUpgrade8 || Supergiant Star Multiplier || File:Star Supergiant Multiplier.png || 20 || 14 || 3 ||  || Star Supergiant Multiplier +10% || 1 || Super Star || File:Super Star.png || 3000 || 1.3 || exponential ||  ||  || 
+|-
+| SuperStarUpgrade9 || Golden Ore Multiplier || File:Golden Ore Multiplier.png || 15 || 17 || 15 ||  || Golden Ore Multiplier +0.06x || 1 || Super Star || File:Super Star.png || 50000 || 1.25 || exponential ||  ||  || 
+|-
+| SuperStarUpgrade10 || Banked Freebies & Lootbugs || File:Banked Freebies & Lootbugs.png || 5 || 17 || 5 ||  || Freebie Bank Cap +1
+Lootbug Bank Cap +1
+| 1 || Super Star || File:Super Star.png || 100000 || 1.3 || exponential ||  ||  || 
+|-
+| SuperStarUpgrade11 || Elixir & Void Grade Cap || File:Drone Suit Upgrade Cap.png || 5 || 17 || 5 ||  || Elixir Drone Grade Cap +2
+Void Drone Grade Cap +2
+| 1 || Super Star || File:Super Star.png || 175000 || 1.3 || exponential ||  ||  || 
+|-
+| SuperStarUpgrade12 || Unlock the Black Hole || File:BlackHole.png || 1 || 18 || 5 ||  || Unlock Black Hole =1 || 1 || Super Star || File:Super Star.png || 2500000 || 1 || exponential ||  ||  || 
+|-
+| SuperStarUpgrade13 || Lootbug Loot Multiplier || File:Lootbug Loot Multiplier.png || 20 || 18 || 1 ||  || Lootbug Loot Multiplier +1.5% || 1 || Super Star || File:Super Star.png || 875000 || 1.35 || exponential ||  ||  || 
+|-
+| SuperStarUpgrade14 || Novagiant Combo Multiplier || File:Novagiant Combo Multiplier.png || 15 || 18 || 5 ||  || Novagiant Combo Multiplier +2% || 1 || Super Star || File:Super Star.png || 1150000 || 1.35 || exponential ||  ||  || 
+|-
+| SuperStarUpgrade15 || Fish Income Multiplier || File:Fish Income Multiplier.png || 15 || 18 || 5 ||  || Fish Income Multiplier +1.25% || 1 || Super Star || File:Super Star.png || 1350000 || 1.35 || exponential ||  ||  || 
+|-
+| SuperStarUpgrade16 || Galactic Floor Chance || File:Galactic Floor Chance.png || 20 || 19 || 5 ||  || Galactic Floor Chance +0.25% || 1 || Super Star || File:Super Star.png || 2750000 || 1.30 || baseCost*(costScaling+n*0.01)^n ||  ||  || 
+|-
+| SuperStarUpgrade17 || Golden Ore Chance || File:Golden Ore Chance.png || 20 || 19 || 5 ||  || Golden Ore Chance +0.3% || 1 || Super Star || File:Super Star.png || 3500000 || 1.30 || baseCost*(costScaling+n*0.01)^n ||  ||  || 
+|-
+| SuperStarUpgrade18 || Star Radiant Chance || File:Star Radiant Chance.png || 20 || 19 || 5 ||  || Star Radiant Chance +0.1% || 1 || Super Star || File:Super Star.png || 4750000 || 1.30 || baseCost*(costScaling+n*0.01)^n ||  ||  || 
+|-
+| SuperStarUpgrade19 || Galactic Portal Multi || File:Galactic Void Portal Multi.png || 20 || 20 || ??? ||  || Galactic Void Portal Multiplier +2% || 1 || Super Star || File:Super Star.png || 425000000 || 1.30 || baseCost*(costScaling+n*0.01)^n ||  ||  || 
+|-
+| SuperStarUpgrade20 || Arcanist Mana Regen || File:Mana Regen.png || 20 || 21 || 5 ||  || Mana Regen Per Minute +1.25% || 1 || Super Star || File:Super Star.png || 875000000 || 1.30 || baseCost*(costScaling+n*0.01)^n ||  ||  || 
+|-
+| SuperStarUpgrade21 || Unlock Spell: Blue Giant || File:Spell Unlock.png || 1 || 21 || 5 ||  || Unlock Spell: Blue Giant =1 || 1 || Super Star || File:Super Star.png || 10000000000 || 1 || baseCost*(costScaling+n*0.01)^n ||  ||  || 
+|}
+
+== Black Hole Rewards ==
+{| class="wikitable ve-only" id="black_hole_rewards"
+! source_id !! image !! reward !! star_cost !! vein_cost !! effect
+|-
+| BlackHole1 || File:Drone Frogger Icon.png || Frogger Drone Enhancement<br>(Unlocks [[Lootfrogs]]) || 850000000 to 1150000000 || 212500000000 to 287500000000 || Unlock Lootfrogs =1
+|-
+| BlackHole2 || File:Leprechaun Default.png || Leprechaun Pet Cap +2 || 1615000000 to 2185000000 || 403750000000 to 546250000000 || Leprechaun Pet Cap +2
+|-
+| BlackHole3 || File:Super Stonks.png || Super Stonks Chance +2% || 3068500000 to 4151500000 || 767125000000 to 1037875000000 || Super Stonks Chance +2%
+|-
+| BlackHole4 || File:Strawberries Golden.png || Unlock Item: [[Items#GoldenStrawberries|Golden Strawberries]] || 5830150000 to 7887850000 || 1457537500000 to 1971962500000 || Unlock Item: Golden Strawberries =1
+|-
+| BlackHole5 || File:Galactic Floor Chance.png || Galactic Floor Chance +3% || 11077285000 to 14986915000 || 2769321250000 to 3746728750000 || Galactic Floor Chance +3%
+|-
+| BlackHole6 || File:Golden Lootfrog Chance.png || Golden Lootfrog Chance +2% || 21046841500 to 28475138500 || 5261710375000 to 7118784625000 || Lootfrog Golden Chance +2%
+|-
+| BlackHole7 || File:Star Specific Cap.png || Draco and Orion Star Cap +5 || 39988998850 to 54102763150 || 9997249713000 to 13525690790000 || Draco Cap +5
+Orion Cap +5
+|-
+| BlackHole8 || File:Banked Lootbug Cap.png || Lootbug Banked Cap 1.20x || 75979097815 to 102795249985 || 18994774450000 to 25698812500000 || Lootbug Bank Cap 1.20x
+|-
+| BlackHole9 || File:Drone Bear Icon.png || Bear Drone Cap +10 || 144360285848.5 to 195310974971.5 || 36090100000000 to 48827700000000 || Bear Drone Grade Cap +10
+|-
+| BlackHole10 || File:Tier 2 Dock Power.png || Tier 2 Dock Power +25% || 274284543112.15 to 371090852445.85 || 68571135778037.5 to 92772713111462.5 || Tier 2 Dock Multiplier +25%
+|-
+| BlackHole11 || File:Rainbow Void Portal Chance.png || Rainbow Void Portal Chance +5% || 521140631913 to 705072619647 || 130285157978271.25 to 176268154911778.75 || Rainbow Void Portal Chance +5%
+|-
+| BlackHole12 || File:Mr Nibbles Default.png || Mr Nibbles Pet Cap +2 || 990167200634.7 to 1339637977329.3 || 247541800158715.8 to 334909494332380.2 || Mr Nibbles Pet Cap +2
+|-
+| BlackHole13 || File:Primal Meat Golden.png || Unlock Item: [[Items#GoldenPrimalMeat|Golden Primal Meat]] || 1881317681206.1 to 2545312156925.9 || 470329420301559.85 to 636328039231522.15 || Unlock Item: Golden Primal Meat =1
+|-
+| BlackHole14 || File:Gleaming Vein Chance.png || Gleaming Vein Chance +5% || 3574503594291.25 to 4836093098158.75 || 893625898572963.8 to 1209023274539892.2 || Gleaming Vein Chance +5%
+|-
+| BlackHole15 || File:Star Specific Cap.png || Scorpio Star Cap +40 || 6791556829153.8 to 9188576886502.2 || 1697889207288631.05 to 2297144221625794.95 || Scorpio Cap +40
+|-
+| BlackHole16 || File:Veinmorpher Bomb Golden.png || Unlock Bomb: [[Bombs#Golden_Bombs|Golden Veinmorpher]] || 12903957975392.05 to 17458296084353.95 || 3225989493848399.25 to 4364574021089010.75 || Unlock Bomb: Golden Veinmorpher =1
+|-
+| BlackHole17 || File:Ultra Stonks Chance.png || Ultra Stonks Chance +2% || 24517520153245.2 to 33170762560272.8 || 6129380038311958 to 8292690640069119 || Ultra Stonks Chance +2%
+|-
+| BlackHole18 || File:Rainbow Lollipop Golden.png || Unlock Item: [[Items#GoldenLollipop|Golden Lollipop]] || 46583288291165.7 to 63024448864518.3 || 1.16458220727927E+016 to 1.57561122161313E+016 || Unlock Item: Golden Lollipop =1
+|-
+| BlackHole19 || File:Radiancy.png || Unlock Spell: [[Arcanist#Radiancy|Radiancy (Ob70)]] || 88508247753215 to 119746452842585 || 2.21270619383062E+016 to 2.99366132106495E+016 || Unlock Spell: Radiancy =1
+|-
+| BlackHole20 || File:Galactic Void Portal Chance.png || Galactic Portal Chance +3% || 168165670731109 to 227518260400911 || 4.20414176827817E+016 to 5.68795651002341E+016 || Galactic Void Portal Chance +3%
+|-
+| BlackHole21 || File:Party_Wizard_Chance.png || Party Wizard Chance +3% || 319514774389106 to 432284694761732 || 7.98786935972853E+016 to 1.08071173690445E+017 || Party Wizard Chance +3%
+|-
+| BlackHole22 || File:Prismism.png || Unlock Spell: [[Arcanist#Prismism|Prismism]] || 607078071339302 to 821340920047290 || 1.51769517834842E+017 to 2.05335230011845E+017 || Unlock Spell: Prismism =1
+|-
+| BlackHole23 || File:Golden Lasagna.png || Unlock Item: [[Items#GoldenLasagna|Golden Lasagna]] || 1.15344833554467E+015 to 1.56054774808985E+015 || 2.883620838862E+017 to 3.90136937022506E+017 || Unlock Item: Golden Lasagna =1
+|-
+| BlackHole24 || File:Drone Exp Gain Multiplier.png || Drone Exp Multi 1.30x || 2.19155183753488E+015 to 2.96504072137072E+015 || 5.4788795938378E+017 to 7.41260180342761E+017 || Drone Exp Multi 1.30x
+|-
+| BlackHole25 || File:Void Portal Chance.png || Void Portal Chance +7.50% || 4.16394849131627E+015 to 5633577370604363 || 1.04098712282918E+018 to 1.40839434265125E+018 || Void Portal Chance +7.50%
+|-
+| BlackHole26 || File:Wizard Loot Multi.png || Wizard Loot Multi +10% || 7911502133500910 to 1.07037970041483E+016 || 1.97787553337544E+018 to 2.67594925103737E+018 || Wizard Loot Multi +10%
+|-
+| BlackHole27 || File:Mana.png || Mana Cap +35%, Mana Regen +15% || 1.50318540536517E+016 to 2.03372143078817E+016 || 3.75796351341334E+018 to 5.084303576971E+018 || Mana Cap +35%
+Mana Regen +15%
+|-
+| BlackHole28 || File:Party Fever.png || Unlock Spell: [[Arcanist#PartyFever|Party Fever]] || 2.85605227019383E+016 to 3.86407071849753E+016 || 7.14013067548535E+018 to 9.66017679624489E+018 || Unlock Spell: Party Fever =1
+|-
+| BlackHole29 || File:Infernal Card Multi.png || Infernal Card Multi +5% || 5.42649931336827E+016 to 7.34173436514531E+016 || 1.35662482834222E+019 to 1.83543359128653E+019 || Infernal Card Multiplier +5%
+|-
+| BlackHole30 || File:Spell Unlock.png || Arcanist Spell Power +10% || 1.03103486953997E+017 to 1.39492952937761E+017 || 2.57758717385021E+019 to 3.4873238234444E+019 || Arcanist Spell Power +10%
+|}
+
+== Star Discovery Costs ==
+{| class="wikitable ve-only" id="star_discovery"
+! source_id !! base_cap !! cost_level !! cost_object !! cost_image !! cost_base !! cost_scaling !! cost_scaling_type !! cost_override !! cost_scaling_override !! cost_object_override
+|-
+| StarDiscovery || 23 || 1 || Gems || File:Gem.png || 1 || 0 || linear || 2=500
+20=1000000
+| 2=250
+20=1000000
+| 
+|}
+
+{{#invoke:Stargazing|parse}}

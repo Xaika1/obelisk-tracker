@@ -1,0 +1,147 @@
+__NOINDEX__
+{{VEOnly}}
+
+== Pets ==
+{| class="wikitable ve-only" id="pets"
+! source_id !! json_index !! image !! icon !! description !! level_up_trigger !! level_up_odds !! effect !! unlock_obelisk !! unlock_total_pet_level !! cost_gems
+|-
+| Crab || 0 || [[File:Crab Default.png|32px]] || [[File:Crab Icon.png|32px]] || Everytime you fire a basic bomb you roll a chance to level up the Crab. You will receive a persistent message ingame when the level up triggers. || Level up by firing a basic bomb || 5000 || Bomb Capacity +3%<br>Bomb Recharge Speed +1% || 17 || 0 || 1
+|-
+| Dwarf || 1 || [[File:Dwarf Default.png|32px]] || [[File:Dwarf Icon.png|32px]] || You roll for a Dwarf level up everytime you upgrade your pickaxe above level 25. This is the first upgrade in the 'Upgrades' menu. || Level up when upgrading pickaxe above lvl 25 || 50 || Pickaxe Damage +20%<br>Pickaxe Ultra Crit Chance +1% || 17 || 1 || 350
+|-
+| Duck || 2 || [[File:Duck Default.png|32px]] || [[File:Duck Icon.png|32px]] || Rolling for a Duck level up occurs when you deplete a vein. Golden Vein Chance doesn't affect the level up rate. Veins are unlocked at Obelisk Level 19. || Level up when depleting a vein || 500 || Experience Gain +12%<br>Lootbug Spawn Rate +2.5% || 17 || 5 || 750
+|-
+| Rabbit || 3 || [[File:Rabbit Default.png|32px]] || [[File:Rabbit Icon.png|32px]] || Complete a Contract to roll for a Rabbit level up, simple! || Level up when completing a contract || 200 || Contract Upgrade Cost Reduction -3.00% || 17 || 12 || 1000
+|-
+| Penguin || 4 || [[File:Penguin Default.png|32px]] || [[File:Penguin Icon.png|32px]] || Roll a Golden Floor to roll a chance to level up the Penguin. || Level up when spawning a golden floor || 4500 || Golden Floor Multiplier +0.05x || 17 || 18 || 1500
+|-
+| Axolotl || 5 || [[File:Axolotl Default.png|32px]] || [[File:Axolotl Icon.png|32px]] || Craft World 2 bars to level up this cutie. World 2 is unlocked via the Construct menu. || Level up when crafting a world 2 bar || 6660000 || Double Craft Chance +2%<br>Bar Craft Cost Multiplier -1% || 17 || 28 || 1750
+|-
+| Whale || 6 || [[File:Whale Default.png|32px]] || [[File:Whale Icon.png|32px]] || Spend Gems to roll for Whale level ups. Every place you spend gems counts! || Level up chance per gem spent || 500 || Pickaxe Damage +10%<br>Lootbug Triple Chance +3% || 17 || 40 || 2000
+|-
+| Totem || 7 || [[File:Totem Default.png|32px]] || [[File:Totem Icon.png|32px]] || Deplete Veins of the golden variety to level up the Totem. || Level up when depleting a golden vein || 450 || Vein Spawn Rate +3%<br>Golden Vein Chance +1%<br>Golden Vein Multiplier +1% || 17 || 56 || 2250
+|-
+| Happy-Bot || 8 || [[File:Happybot Default.png|32px]] || [[File:Happybot Icon.png|32px]] || Any level up at level 100 or greater has the chance to level up Happy-Bot! *boop^ || Level up when level up at level 100+ || 400 || Artifact Tier 4 Cap Increase +1 || 17 || 75 || 2500
+|-
+| Leprechaun || 9 || [[File:Leprechaun Default.png|32px]] || [[File:Leprechaun Icon.png|32px]] || Roll Rainbow Floors to level up the Leprechaun. Rainbow floors are gained via upgrades and a 1/25000 from Relic Chests || Level up when clearing a rainbow floor || 5000 || Game Speed Multiplier +1.5%<br>Golden Floor Multiplier +1.25%<br>Rainbow Floor Chance +0.25% || 17 || 90 || 2750
+|-
+| Starfish || 10 || [[File:Starfish Default.png|32px]] || [[File:Starfish Icon.png|32px]] || Capture Super Stars to level up the Starfish! Every Super Star caught is a wish granted : ] || Level up when catching a super star || 1000 || Super Star 10x Chance +0.2%<br>Super Star Supernova Chance +0.2% || 17 || 100 || 3000
+|-
+| Dino || 11 || [[File:Dino Default.png|32px]] || [[File:Dino Icon.png|32px]] || Dino like World 3 Veins. Dino not like to be kept waiting. || Level up when earning world 3 veins || 25000000 || Pickaxe Damage +0.20x<br>Rainbow Floor Multiplier +2.50% || 17 || 140 || 4000
+|-
+| Mr Nibbles || 12 || [[File:Mr Nibbles Default.png|32px]] || [[File:Mr Nibbles Icon.png|32px]] || Catch shiny fish to level up. He’s collecting them for his aquarium, definitely not eating them. || Level up upon catching a shiny fish || 2600 || Shiny Fish Multiplier +0.03x<br>Triple Tick Chance +1% || 17 || 180 || 7500
+|-
+| Nagini || 13 || [[File:Nagini Default.png|32px]] || [[File:Nagini Icon.png|32px]] || Destroy golden ores to level up. Keep away from planes! || Level up when depleting a golden ore || 162000 || Golden Ore Multi +0.05x<br>All Floor Multipliers +2% || 17 || 235 || 15000
+|-
+| Butterfly || 14 || [[File:Butterfly Default.png|32px]] || [[File:Butterfly Icon.png|32px]] || Frog, give frog now || Level up when catching a Frog || 115 || Galactic Floor Chance +0.5%<br>Lootfrog Triple Chance +0.35%<br>Rainbow Void Portal Chance +0.25% || 17 || 310 || 250000
+|-
+| Rhino || 15 || [[File:Rhino Default.png|32px]] || [[File:Rhino Icon.png|32px]] || When Brittle triggers on the Essence Blocks in the Arcanist Menu, Rhino rolls for a level up. (Fun Fact: Rhinos exist in real life) || Level up when a Brittle Essence Block spawns || 650 || Essence Brittle Chance +1%<br>Pickaxe Damage +35%<br>Chain Drone Grade Cap +3 || 17 || 340 || 2500000
+|}
+
+== Pet skins ==
+{| class="wikitable ve-only" id="pet_skins"
+! source_id !! pet !! name !! image !! icon !! description !! effect !! pet_level !! required_skin !! cost_gems
+|-
+| CrabSkin || Crab || Sizzle McSnaps || [[File:Crab Skin.png|32px]] || [[File:Crab Skin Icon.png|32px]] ||  || Workshop Upgrade Cap +1<br>Crab Level Up Chance +15% || 5 ||  || 1000
+|-
+| CrabQuestSkin || Crab || Steel Scuttler || [[File:Crab Quest.png|32px]] || [[File:Crab Quest Icon.png|32px]] ||  ||  || 10 || CrabSkin || 1500
+|-
+| DwarfSkin || Dwarf || Torvald the Tiny || [[File:Dwarf Skin.png|32px]] || [[File:Dwarf Skin Icon.png|32px]] ||  || Pickaxe Damage +50%<br>Dwarf Level Up Chance +15% || 5 ||  || 1100
+|-
+| DwarfQuestSkin || Dwarf || Sir Dappernoggin || [[File:Dwarf Quest.png|32px]] || [[File:Dwarf Quest Icon.png|32px]] ||  ||  || 10 || DwarfSkin || 2000
+|-
+| DuckSkin || Duck || Not A Duck || [[File:Duck Skin.png|32px]] || [[File:Duck Skin Icon.png|32px]] ||  || Obelisk Armor Reduction -10%<br>Duck Level Up Chance +15% || 5 ||  || 1200
+|-
+| DuckQuestSkin || Duck || Tony Two-Honks || [[File:Duck Quest.png|32px]] || [[File:Duck Quest Icon.png|32px]] ||  ||  || 10 || DuckSkin || 2500
+|-
+| RabbitSkin || Rabbit || Fluffy || [[File:Rabbit Skin.png|32px]] || [[File:Rabbit Skin Icon.png|32px]] ||  || Contract Points Rewarded +1<br>Rabbit Level Up Chance +15% || 5 ||  || 1300
+|-
+| RabbitQuestSkin || Rabbit || Bloodwhiskers || [[File:Rabbit Quest.png|32px]] || [[File:Rabbit Quest Icon.png|32px]] ||  ||  || 10 || RabbitSkin || 3000
+|-
+| PenguinSkin || Penguin || Monarch Waddle || [[File:Penguin Skin.png|32px]] || [[File:Penguin Skin Icon.png|32px]] ||  || Ore Sell Price Multiplier +50%<br>Penguin Level Up Chance +15% || 5 ||  || 1400
+|-
+| PenguinQuestSkin || Penguin || Count Waddle || [[File:Penguin Quest.png|32px]] || [[File:Penguin Quest Icon.png|32px]] ||  ||  || 10 || PenguinSkin || 3500
+|-
+| AxolotlSkin || Axolotl || Dorp || [[File:Axolotl Skin.png|32px]] || [[File:Axolotl Skin Icon.png|32px]] ||  || Coal Fuel Duration Multiplier +10%<br>Axolotl Level Up Chance +15% || 5 ||  || 1500
+|-
+| AxolotlQuestSkin || Axolotl || Snaildog || [[File:Axolotl Quest.png|32px]] || [[File:Axolotl Quest Icon.png|32px]] ||  ||  || 10 || AxolotlSkin || 4000
+|-
+| WhaleSkin || Whale || Meltdown Moby || [[File:Whale Skin.png|32px]] || [[File:Whale Skin Icon.png|32px]] ||  || Lootbug Gem Cost Reduction -2<br>Whale Level Up Chance +15% || 5 ||  || 1600
+|-
+| WhaleQuestSkin || Whale || Blubbercore || [[File:Whale Quest.png|32px]] || [[File:Whale Quest Icon.png|32px]] ||  ||  || 10 || WhaleSkin || 4500
+|-
+| TotemSkin || Totem || Marshall || [[File:Totem Skin.png|32px]] || [[File:Totem Skin Icon.png|32px]] ||  || Rainbow Vein Chance +2%<br>Totem Level Up Chance +15% || 5 ||  || 1700
+|-
+| TotemQuestSkin || Totem || Teekee || [[File:Totem Quest.png|32px]] || [[File:Totem Quest Icon.png|32px]] ||  ||  || 10 || TotemSkin || 5000
+|-
+| Happy-BotSkin || Happy-Bot || Unhappy-Bot || [[File:Happybot Skin.png|32px]] || [[File:HappyBot Skin Icon.png|32px]] ||  || Contract Cap Increase +1<br>Happy-Bot Level Up Chance +15% || 5 ||  || 1800
+|-
+| Happy-BotQuestSkin || Happy-Bot || Yappy-Bot || [[File:Happybot Quest.png|32px]] || [[File:HappyBot Quest Icon.png|32px]] ||  ||  || 10 || Happy-BotSkin || 5500
+|-
+| LeprechaunSkin || Leprechaun || Plutonium Paddy || [[File:Leprechaun Skin.png|32px]] || [[File:Leprechaun Skin Icon.png|32px]] ||  || Rainbow Floor Chance +1%<br>Leprechaun Level Up Chance +15% || 5 ||  || 1900
+|-
+| LeprechaunQuestSkin || Leprechaun || Jolly O'Fella || [[File:Leprechaun Quest.png|32px]] || [[File:Leprechaun Quest Icon.png|32px]] ||  ||  || 10 || LeprechaunSkin || 6000
+|-
+| StarfishSkin || Starfish || Storm-51 || [[File:Starfish Skin.png|32px]] || [[File:Starfish Skin Icon.png|32px]] ||  || Star Spawn Rate +10%<br>Starfish Level Up Chance +15% || 5 ||  || 2000
+|-
+| StarfishQuestSkin || Starfish || Patricia || [[File:Starfish Quest.png|32px]] || [[File:Starfish Quest Icon.png|32px]] ||  ||  || 10 || StarfishSkin || 8000
+|-
+| DinoSkin || Dino || Drumstick || [[File:Dino Skin.png|32px]] || [[File:Dino Skin Icon.png|32px]] ||  || Pet Level Cap +1<br>Dino Level Up Chance +15% || 5 ||  || 3000
+|-
+| DinoQuestSkin || Dino || Nugget || [[File:Dino Quest.png|32px]] || [[File:Dino Quest Icon.png|32px]] ||  ||  || 10 || DinoSkin || 10000
+|-
+| Mr NibblesSkin || Mr Nibbles || Dr Cool || [[File:Mr Nibbles Skin.png|32px]] || [[File:Mr Nibbles Skin Icon.png|32px]] ||  || Shiny Fish Chance +2%<br>Mr Nibbles Level Up Chance +15% || 5 ||  || 4500
+|-
+| Mr NibblesQuestSkin || Mr Nibbles || Mechalodon || [[File:Mr Nibbles Quest.png|32px]] || [[File:Mr Nibbles Quest Icon.png|32px]] ||  ||  || 10 || Mr NibblesSkin || 12000
+|-
+| NaginiSkin || Nagini || Abomination || [[File:Nagini Skin.png|32px]] || [[File:Nagini Skin Icon.png|32px]] ||  || Golden Ore Chance +2%<br>Nagini Level Up Chance +15% || 5 ||  || 6000
+|-
+| NaginiQuestSkin || Nagini || Beholder || [[File:Nagini Quest.png|32px]] || [[File:Nagini Quest Icon.png|32px]] ||  ||  || 10 || NaginiSkin || 14000
+|-
+| ButterflySkin || Butterfly || Scorchwing || [[File:Butterfly Skin.png|32px]] || [[File:Butterfly Skin Icon.png|32px]] ||  || Unlock Infernal Pet Cards =1<br>Butterfly Level Up Chance +15% || 5 ||  || 250000
+|-
+| ButterflyQuestSkin || Butterfly || Flutterfrost || [[File:Butterfly Quest.png|32px]] || [[File:Butterfly Quest Icon.png|32px]] ||  ||  || 10 || ButterflySkin || 350000
+|-
+| RhinoSkin || Rhino || Shaun || [[File:Rhino Skin.png|32px]] || [[File:Rhino Skin Icon.png|32px]] ||  || Essence Max Loot +1<br>Rhino Level Up Chance +30% || 5 ||  || 1750000
+|-
+| RhinoQuestSkin || Rhino || Capybara || [[File:Rhino Quest.png|32px]] || [[File:Rhino Quest Icon.png|32px]] ||  ||  || 10 || RhinoSkin || 3250000
+|}
+
+== Pet quests ==
+{| class="wikitable ve-only" id="pet_quests"
+! source_id !! pet !! trigger !! xp_base !! xp_scaling !! effect
+|-
+| CrabQuestSkin || Crab || Trigger Battery Cap Increases || 25 || 2 || Bomb Of Plenty Multiplier +0.5x<br>Exp Bomb Multiplier +0.5x
+|-
+| DwarfQuestSkin || Dwarf || Buy a World 2+ Base Upgrade || 350 || 1.8 || Prestige Point Gain +12%<br>Floor Clear Requirement Multiplier -2%
+|-
+| DuckQuestSkin || Duck || Deplete Void Portal Rainbow Veins || 1000 || 2 || Vein Income Multiplier +2%<br>Golden Vein Multiplier +2%
+|-
+| RabbitQuestSkin || Rabbit || Complete Contracts at Contract 750+ || 650 || 1.8 || Contract 5x Points Chance +1%<br>Contract Upgrade Cost Reduction -1%
+|-
+| PenguinQuestSkin || Penguin || Clear Golden Rainbow Floors || 2500 || 2 || Golden Floor Multiplier +2%<br>Rainbow Floor Chance +0.25%
+|-
+| AxolotlQuestSkin || Axolotl || Gain Relic Chests || 250 || 1.8 || Archaeology Fragment Gain +3%<br>Star Supernova Multiplier +3%
+|-
+| WhaleQuestSkin || Whale || Gain Gems via Gem Bomb || 1000 || 2.9 || Gem Bomb Gem Chance +0.10%<br>Lootbug Bank Cap +1
+|-
+| TotemQuestSkin || Totem || Fill Drones With Fuel || 325 || 1.8 || Drone Experience Gain +4%<br>Chain Drone Grade Cap +2
+|-
+| Happy-BotQuestSkin || Happy-Bot || Level Up at Level 225+ || 150 || 1.5 || Poly Ore Multiplier +2%<br>Poly Star Multiplier +2%<br>Poly Vein Multiplier +2%<br>Freebie Bank Cap +1
+|-
+| LeprechaunQuestSkin || Leprechaun || Deplete Golden Ores on Galactic Rainbow Floors || 6500 || 2.4 || Galactic Floor Multi +4%<br>Transmuter Bomb BoP Chance +2%
+|-
+| StarfishQuestSkin || Starfish || Rank up when catching a supernova supergiant super star || 125 || 1.6 || Novagiant Combo Multiplier +3%<br>Capricorn Cap +1<br>Ophiuchus Cap +1
+|-
+| DinoQuestSkin || Dino || Rank up when clearing archaeology stages 110+ || 925 || 1.8 || Astraeus Idol Cap +50<br>Chione Idol Cap +50<br>Aphrodite Idol Cap +30<br>Tethys Idol Cap +30
+|-
+| Mr NibblesQuestSkin || Mr Nibbles || Rank up when gaining fishing ticks from the Angler Drone || 500 || 1.5 || Angler Drone Grade Cap +1<br>Tier 2 Dock Multiplier +5%
+|-
+| NaginiQuestSkin || Nagini || Rank up when depleting a golden ore inside golden void portal on floor 91+ || 2500 || 1.85 || Golden Void Portal Chance +0.50%<br>Golden Void Portal Multiplier +5%
+|-
+| ButterflyQuestSkin || Butterfly || Rank up when catching golden Frogs || 15 || 1.5 || Lootfrog Big Chance +0.25%<br>Prismatic Multiplier +10%
+|-
+| RhinoQuestSkin || Rhino || Rank up when spawning Shiny Brittle Essence Blocks || 30 || 1.65 || Essence Shiny Chance +0.50%<br>Arcanist Spell Power +1.50%
+|}
+
+{{#invoke:Pets|parse}}

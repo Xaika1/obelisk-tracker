@@ -35,9 +35,9 @@
   "candy_eaten": 0.0,
   "chain_fuel_grade": 0.0,
   "challenge_upgrades_array": [
-   1.0,
-   1.0,
-   1.0,
+   0.0,
+   0.0,
+   0.0,
    0.0,
    0.0,
    0.0,
@@ -155,7 +155,7 @@
   "drone_suit_cap": 1.0,
   "drone_triple_damage_chance": 2.7,
   "drones_suit_level_array": [
-   2.0,
+   0.0,
    0.0,
    0.0,
    0.0,
@@ -168,7 +168,7 @@
    0.0
   ],
   "drones_suit_owned_array": [
-   2.0,
+   0.0,
    0.0,
    0.0,
    0.0,
@@ -190,7 +190,7 @@
   "fishing_drone_multiplier": 1.0439,
   "fishing_drone_power": 62.61,
   "fishing_enhance_array": [
-   2.0,
+   0.0,
    0.0,
    0.0,
    0.0,
@@ -208,7 +208,7 @@
   ],
   "fishing_income_multi": 1.0194,
   "fishing_legendary_card_levels_array": [
-   1.0,
+   0.0,
    0.0,
    0.0,
    0.0,
@@ -221,7 +221,7 @@
    0.0
   ],
   "fishing_legendary_tribute_levels_array": [
-   2.0,
+   0.0,
    0.0,
    0.0,
    0.0,
@@ -235,7 +235,7 @@
   ],
   "fishing_notice_requirement": 50.69,
   "fishing_notices_array": [
-   1.0,
+   0.0,
    0.0,
    0.0,
    0.0,
@@ -260,8 +260,8 @@
    0.0
   ],
   "fishing_regular_card_array": [
-   1.0,
-   2.0,
+   0.0,
+   0.0,
    0.0,
    0.0,
    0.0,
@@ -317,7 +317,7 @@
   "fishing_token_multi": 1.1665,
   "fishing_triple_tick_chance": 0.15,
   "fishing_upgrades_array": [
-   2.0,
+   0.0,
    0.0,
    0.0,
    0.0,
@@ -370,8 +370,8 @@
   "golden_void_portal_chance": 0.0,
   "golden_void_portal_multi": 1.0503,
   "idols_array": [
-   1.0,
-   1.0,
+   0.0,
+   0.0,
    0.0,
    0.0,
    0.0,
@@ -509,7 +509,7 @@
   "ore_sell_price_multi": 1.1653,
   "ores_per_screen": 55.9,
   "pet_array": [
-   2.0,
+   0.0,
    0.0,
    0.0,
    0.0,
@@ -528,7 +528,7 @@
   ],
   "pet_levelup_chance_multi": 1.159,
   "pet_quest_array": [
-   1.0,
+   0.0,
    0.0,
    0.0,
    0.0,
@@ -546,7 +546,7 @@
    0.0
   ],
   "pet_skin_set_a_array": [
-   1.0,
+   0.0,
    0.0,
    0.0,
    0.0,
@@ -564,7 +564,7 @@
    0.0
   ],
   "pet_skin_set_b_array": [
-   1.0,
+   0.0,
    0.0,
    0.0,
    0.0,
@@ -745,24 +745,24 @@
    0.0,
    0.0,
    0.0,
-   1.0,
-   0.0,
-   1.0,
-   1.0,
    0.0,
    0.0,
-   1.0,
-   1.0,
-   1.0,
    0.0,
-   1.0,
-   1.0,
    0.0,
-   1.0,
-   1.0,
    0.0,
-   1.0,
-   1.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
    0.0,
    0.0,
    0.0,
@@ -817,7 +817,7 @@
   "star_triple_spawn_chance": 0.0,
   "starburst_fuel_grade": 1.0,
   "stars_regular_upgrades_array": [
-   2.0,
+   0.0,
    0.0,
    0.0,
    0.0,
@@ -835,7 +835,7 @@
    0.0
   ],
   "stars_star_level_array": [
-   2.0,
+   0.0,
    0.0,
    0.0,
    0.0,
@@ -860,7 +860,7 @@
    0.0
   ],
   "stars_super_star_upgrades_array": [
-   1.0,
+   0.0,
    0.0,
    0.0,
    0.0,
@@ -951,12 +951,12 @@
   "void_portal_chance": 0.0,
   "void_portal_multi": 1.0541,
   "workshop_array": [
-   2.0,
-   2.0,
+   1.0,
    0.0,
+   1.0,
    0.0,
-   0.0,
-   0.0,
+   1.0,
+   1.0,
    0.0,
    0.0,
    0.0,

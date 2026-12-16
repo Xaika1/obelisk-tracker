@@ -1,0 +1,639 @@
+__NOINDEX__
+
+{{VEOnly}}
+
+== Categories ==
+{| class="wikitable ve-only" id="cards-categories"
+! name !! bucket !! source_field !! name_format !! source_id_format !! image_field !! index_field !! icon !! effect !! op !! set_bonus !! all_bonus !! version !! gild_gold !! gild_pp !! gild_gems !! drop_odds !! poly_drop_odds !! infernal_drop_odds !! base_formula !! drop !! poly_drop !! infernal_drop
+|-
+| Ore || ore || source_id || %s Ore || %s Card || image || json_index || File:Tin Ore.png || %s Gain 1.5x, 2x, 4x || mul || 0.12 || 0.02 || 1.8.78 || 25000000 || 24:250000,44:2500000000000,45: || 24:50:10,44:1500,56:125000,66:1250000,67: || 24:5e6,44:2e7,64:5e11,76:2e26,77:2e34 || 24:5e9,44:2e10,64:5e12,76:5e36,77:2.5e43 || 24:2e25,44:6e25,64:1e26,76:5e32,77:2.5e46 ||  || Mine the ore ||  || 
+|-
+| Bar || ore || source_id || %s Bar || %s Card || bar_image || json_index || File:Tin Bar.png || %s Gain 1.5x, 2x, 4x || mul || 0.12 || 0.02 || 1.8.78 || 25000000 || 24:250000,44:2500000000000,45: || 24:50:10,44:1500,56:125000,66:1250000,67: || 24:2.5e6,44:1e7,64:5e13,76:1e30,77:5e38 || 24:5e10,44:2e11,64:1.5e14,76:2.5e28,77:2.5e45 || 24:2e31,44:6e31,64:1e32,76:5e38,77:5e43 ||  || Craft the bar ||  || 
+|-
+| Vein || veins || source_id || %s || %s Card || image || json_index || File:Stone Vein.png || %s Gain 1.5x, 2x, 4x || mul || 0.15 || 0.01 || 1.8.78 || 25000000 || 4:2500000,9:3000000,14:3500000,16:4000000,17:10500000 || 4:500,9:1000,14:1500,16:250000,17:2500000 || 4:5e3,9:2e4,14:2.5e7,16:3.5e14,17:3.5e18 || 4:5e5,9:2e6,14:5e7,16:2.5e15,17:2.5e20 || 4:1.5e13,9:3e13,14:4.5e13,16:2.5e16,17:5e18 ||  || Deplete a vein ||  || 
+|-
+| Star || stars || source_id || %s || %s Star Card || image || json_index || File:Aries.png || %s Gain 1.5x, 2x, 4x || mul || 0.20 || 0.01 || 1.8.78 || 25000000 || 12:1e8,17:5.5e12,18:5.5e12 || 12:1000,17:2500,18:250000,19:1e6,20:2.5e6 || 12:1.2345e4,17:5e5,18:2.5e11,19:2e12,20:4e12,21:8e12,22:1.6e13 || 12:3.4567e4,17:1e6,18:5e11,19:4e12,20:6e12,21:1.6e13,22:3.2e13 || 12:1e9,17:3e9,18:5e12,19:2.5e13,20:3.5e13,21:1e14,22:2e14 ||  || Catch the star ||  || 
+|-
+| Fish || fish || source_id || %s || %s Fish Card || image || json_index || File:Guppy.png || %s Fish Gain 1.5x, 2x, 4x || mul || 0.08 || 0.005 || 1.8.78 || 25000000 || 0:1e9:2.5e8 || 0:1000:250 || 23:1500:1.1:0,24:150000:1.1:24 || 23:15000:1.1:0,24:1500000:1.1:24 || 23:1e11,24:2e11 ||  || Catch the fish ||  || 
+|-
+| Legendary Fish || legendary_fish || source_id || %s || %s Legendary Fish Card || image || json_index || File:Lake Legendary Fish.png ||  ||  || 0.20 || 0.001 || 1.8.78 || 25000000 || 0:1e17:1e17 || 0:30000:30000 || 1 || 1 || 3 ||  || Catch the legendary fish ||  || 
+|-
+| Bomb || bombs || source_id || %s || %s Card || image || json_index || File:Basic Bomb.png || Bomb Recharge Bonus Chance +50%, +100%, +100%
+Bomb Recharge Bonus Count +1, +1, +2
+|  ||  ||  ||  || 25000000 || 250000 || 0:100:25 || 5000 || 100000 ||  ||  || Fire the bomb ||  || 
+|-
+| Pet || pets || source_id || %s || %s Pet Card || icon || json_index || File:Crab Default.png ||  ||  || 0.50 || 0.002 || 2.0 || 25000000 ||  ||  ||  || 1 ||  || 1/(12-petLevel) || Level a pet ||  || 
+|-
+| Drone || drones || source_id || %s || %s Card || icon || json_index || File:Drone Bear Icon.png ||  ||  || 0.30 || 0.002 || 2.0 || 25000000 ||  ||  || 7:86400,8:518400,9:864000 || 7:65535,8:196605,9:393216 || 0:493825:49382.5 ||  || Drone consumes fuel time ||  || 
+|-
+| Misc ||  || name || %s || %s Misc Card || icon || json_index || File:Misc Super Star.png ||  ||  || 0.02 || 0.00 || 2.1 || 25000000 || 250000 || 1500 ||  ||  ||  ||  ||  ||  || 
+|-
+| Arch || arch_blocks || source_id || %s || %s Arch Card || card_image || json_index || File:ArchCard0 - T1 Dirt.png ||  ||  || 0.04 || 0.002 || 2.1 || 25000000 || 500000000 || 27:1000:125 || 8:1500,20:5000,23:1500,27:5000 || 8:7500,20:35000,23:7500,27:35000 || 75000 ||  || Break the block ||  || 
+|-
+| Essence || essence || source_id || %s || %s Card || essence_image ||  || File:Soft Essence.png || %s Max Loot +1, +2, +4 ||  ||  ||  ||  || 25000000 || 1e8 || 1.5e6 || 1500 || 5000 ||  ||  || Use an arch ability ||  || 
+|-
+| Rune || runes || source_id || %s || %s Card || image ||  || File:Ash Rune.png || %s Craft Multiplier +15%, +30%, +50% ||  ||  ||  ||  || 25000000 || 1e8 || 1.5e6 || 10000 || 15000 ||  ||  || Craft a rune ||  || 
+|-
+| Spell || spells || source_id || %s || %s Spell Card || icon || json_index || File:Runic Surge.png || %s Spell Effect +10%, +20%, +35% ||  ||  ||  ||  || 25000000 || 1e8 || 1.5e6 || 250 || 500 ||  ||  || Cast a spell ||  || 
+|-
+| Orb || orbs || source_id || %s || %s Card || image ||  || File:White Orb.png || %s Trade Multiplier +15%, +30%, +50% ||  ||  ||  ||  || 25000000 || 1e8 || 1.5e6 || 100 || 50 ||  ||  || Trade an orb ||  || 
+|}
+
+== Card sources ==
+{| class="wikitable ve-only" id="cards-sources"
+! category !! json_index !! name !! source_id !! icon
+|-
+| Misc || 0 || Super Star || Super Star Misc Card || [[File:Misc Super Star.png|32px]]
+|-
+| Misc || 1 || Miner Name || Miner Name Misc Card || [[File:Misc Miner Name.png|32px]]
+|-
+| Misc || 2 || Lootbug || Lootbug Misc Card || [[File:Misc Lootbug.png|32px]]
+|-
+| Misc || 3 || Prestige || Prestige Misc Card || [[File:Misc Prestige.png|32px]]
+|-
+| Misc || 4 || Freebie || Freebie Misc Card || [[File:Misc Freebie.png|32px]]
+|-
+| Misc || 5 || Contract || Contract Misc Card || [[File:Misc Contract.png|32px]]
+|-
+| Misc || 6 || Void Portal || Void Portal Misc Card || [[File:Misc Void.png|32px]]
+|-
+| Misc || 7 || Stonks || Stonks Misc Card || [[File:Misc Stonks.png|32px]]
+|-
+| Misc || 8 || World 1 || World 1 Misc Card || [[File:Misc World 1.png|32px]]
+|-
+| Misc || 9 || World 2 || World 2 Misc Card || [[File:Misc World 2.png|32px]]
+|-
+| Misc || 10 || World 3 || World 3 Misc Card || [[File:Misc World 3.png|32px]]
+|-
+| Misc || 11 || Alex || Alex Misc Card || [[File:Misc Alex.png|32px]]
+|-
+| Misc || 12 || Blue Cow || Blue Cow Misc Card || [[File:Misc Blue Cow.png|32px]]
+|-
+| Misc || 13 || Golden Ore || Golden Ore Misc Card || [[File:Misc Golden Ore.png|32px]]
+|-
+| Misc || 14 || Sushi || Sushi Misc Card || [[File:Misc Sushi.png|32px]]
+|-
+| Misc || 15 || Arch Ability || Arch Ability Misc Card || [[File:Misc Arch Ability.png|32px]]
+|-
+| Misc || 16 || Golden Vein || Golden Vein Misc Card || [[File:Misc Golden Vein.png|32px]]
+|-
+| Misc || 17 || Rainbow Vein || Rainbow Vein Misc Card || [[File:Misc Rainbow Vein.png|32px]]
+|-
+| Misc || 18 || Fuel || Fuel Misc Card || [[File:Misc Fuel.png|32px]]
+|-
+| Misc || 19 || Fishing Rod || Fishing Rod Misc Card || [[File:Misc Fishing Rod.png|32px]]
+|-
+| Misc || 20 || Code || Code Misc Card || [[File:Misc Code.png|32px]]
+|-
+| Misc || 21 || FrozenAra || FrozenAra Misc Card || [[File:Misc FrozenAra.png|32px]]
+|-
+| Misc || 22 || Celio's Hat || Celio's Hat Misc Card || [[File:Misc Celio's Hat.png|32px]]
+|-
+| Misc || 23 || Golden Void Portal || Golden Void Portal Misc Card || [[File:Misc Golden Void.png|32px]]
+|-
+| Misc || 24 || Novagiant Combo || Novagiant Combo Misc Card || [[File:Misc Novagiant Combo.png|32px]]
+|-
+| Misc || 25 || Yummy Pizza || Yummy Pizza Misc Card || [[File:Misc Yummy Pizza.png|32px]]
+|-
+| Misc || 26 || Gleaming Vein || Gleaming Vein Misc Card || [[File:Misc Gleaming Vein.png|32px]]
+|-
+| Misc || 27 || Lootfrog || Lootfrog Misc Card || [[File:Lootfrogs Caught.png|32px]]
+|-
+| Misc || 28 || Golden Lootfrog || Golden Lootfrog Misc Card || [[File:Golden Lootfrogs Caught.png|32px]]
+|-
+| Misc || 29 || Super Stonks || Super Stonks Misc Card || [[File:Super Stonks.png|32px]]
+|-
+| Misc || 30 || Rainbow Void Portal || Rainbow Void Portal Misc Card || [[File:Rainbow Void Portal.png|32px]]
+|-
+| Misc || 31 || World 4 || World 4 Misc Card || [[File:Misc World 4.png|32px]]
+|-
+| Misc || 32 || Vydn || Vydn Misc Card || [[File:Misc Vydn.png|32px]]
+|-
+| Misc || 33 || Lute || Lute Misc Card || [[File:Misc Lute.png|32px]]
+|-
+| Misc || 34 || Julk || Julk Misc Card || [[File:Misc Julk.png|32px]]
+|-
+| Misc || 35 || Ultra Stonks || Ultra Stonks Misc Card || [[File:Misc Ultra Stonks.png|32px]]
+|-
+| Misc || 36 || Big Lootfrog || Big Lootfrog Misc Card || [[File:Misc Big Lootfrog.png|32px]]
+|-
+| Misc || 37 || Floor 73 || Floor 73 Misc Card || [[File:Misc Floor 73.png|32px]]
+|-
+| Misc || 38 || Relic || Relic Misc Card || [[File:Misc Relic.png|32px]]
+|-
+| Misc || 39 || Bone || Bone Misc Card || [[File:Misc Bone.png|32px]]
+|-
+| Misc || 40 || Store || Store Misc Card || [[File:Misc Store.png|32px]]
+|-
+| Misc || 41 || Golden Lootbug || Golden Lootbug Misc Card || [[File:Golden Lootbug Chance.png|32px]]
+|-
+| Misc || 42 || Galactic Void Portal || Galactic Void Portal Misc Card || [[File:Misc Galactic Void Portal.png|32px]]
+|-
+| Misc || 43 || Massive Lootfrog || Massive Lootfrog Misc Card || [[File:Misc Massive Lootfrog.png|32px]]
+|-
+| Misc || 44 || Cookie Clicker || Cookie Clicker Misc Card || [[File:Misc Cookie Clicker.png|32px]]
+|-
+| Misc || 45 || Tellacon || Tellacon Misc Card || [[File:Misc Tellacon.png|32px]]
+|-
+| Misc || 46 || Buns || Buns Misc Card || [[File:Misc Buns.png|32px]]
+|-
+| Misc || 47 || Mana || Mana Misc Card || [[File:Mana.png|32px]]
+|-
+| Misc || 48 || Rainbow Ore || Rainbow Ore Misc Card || [[File:Misc Rainbow Ore.png|32px]]
+|}
+
+== Effect ==
+{| class="wikitable ve-only" id="cards-effect"
+! name !! effect !! op
+|-
+| Crab || Bomb Capacity +5%, +10%, +15% || 
+|-
+| Dwarf || Pickaxe Super Crit Chance +3%, +6%, +10% || 
+|-
+| Dwarf || Pickaxe Ultra Crit Chance +3%, +6%, +10% || 
+|-
+| Duck || Lootbug Spawn Rate +5%, +10%, +15% || 
+|-
+| Rabbit || Contract Upgrade Cost Reduction 0.94x, 0.88x, 0.80x || mul
+|-
+| Penguin || Golden Floor Multi +1x, +2x, +4x || 
+|-
+| Axolotl || Bar Craft Cost -3%, -6%, -10% || 
+|-
+| Whale || Triple Lootbug Chance +5%, +10%, +15% || 
+|-
+| Totem || Vein Spawn Rate +10%, +20%, +30% || 
+|-
+| Happy-Bot || All Artifact Caps +1, +2, +3 || 
+|-
+| Leprechaun || Rainbow Floor Multiplier +10%, +20%, +30% || 
+|-
+| Starfish || Super Star Spawn Rate +5%, +10%, +15% || 
+|-
+| Dino || Experience Gain 1.5x, 2x, 4x || mul
+|-
+| Mr Nibbles || Tiny Notice Chance +1%, +2%, +4% || 
+|-
+| Nagini || Galactic Floor Chance +1%, +2%, +4% || 
+|-
+| Butterfly || Rainbow portal Multiplier +12%, +24%, +50% || 
+|-
+| Rhino || Essence Super Shiny Chance +1%, +2%, +4% || 
+|-
+| Bear Drone || Grade Cap for Bear Drone +2, +5, +10 || 
+|-
+| Chain Drone || Grade Cap for Chain Drone +2, +5, +10 || 
+|-
+| Midas Drone || Grade Cap for Midas Drone +2, +5, +10 || 
+|-
+| Frogger Drone || Grade Cap for Frogger Drone +2, +5, +10 || 
+|-
+| Veinseeker Drone || Grade Cap for Veinseeker Drone +2, +5, +10 || 
+|-
+| Starburst Drone || Grade Cap for Starburst Drone +2, +5, +10 || 
+|-
+| Elixir Drone || Grade Cap for Elixir Drone +2, +5, +10 || 
+|-
+| Void Drone || Grade Cap for Void Drone +2, +5, +10 || 
+|-
+| Angler Drone || Grade Cap for Angler Drone +2, +5, +10 || 
+|-
+| Prism Drone || Grade Cap for Prism Drone +2, +5, +10 || 
+|-
+| Minotaur Drone || Grade Cap for Minotaur Drone +2, +5, +10 || 
+|-
+| Super Star || All Star Value 1.05x, 1.10x, 1.20x || mul
+|-
+| Novagiant Combo || Novagiant Combo Multiplier 1.08x, 1.16x, 1.24x || mul
+|-
+| Miner Name || Experience Gain 1.10x, 1.20x, 1.40x || mul
+|-
+| Lootbug || Lootbug Loot Multiplier 1.10x, 1.20x, 1.30x || mul
+|-
+| Golden Lootbug || Golden Lootbug Chance +2%, +4%, +6% || 
+|-
+| Prestige || Floor Clear Req 0.95x, 0.90x, 0.80x || mul
+|-
+| Freebie || Freebie Gems +1, +2, +4 || 
+|-
+| Stonks || Stonks Multiplier 1.10x, 1.20x, 1.30x || mul
+|-
+| Super Stonks || Super Stonks Chance +0.5%, +1%, +2% || 
+|-
+| Ultra Stonks || Ultra Stonks Chance +0.5%, +1%, +2% || 
+|-
+| Contract || Contract Point gain +1, +2, +3 || 
+|-
+| Void Portal || Void Portal Multiplier 1.05x, 1.10x, 1.20x || mul
+|-
+| Golden Void Portal || Golden Void Portal Multi 1.08x, 1.16x, 1.24x || mul
+|-
+| Rainbow Void Portal || Rainbow Void Portal Multiplier 1.08x, 1.16x, 1.24x || mul
+|-
+| Galactic Void Portal || Galactic Void Portal Multi 8%, 16%, 24% || mul
+|-
+| World 1 || Golden Floor Multiplier 1.06x, 1.12x, 1.24x || mul
+|-
+| World 2 || Rainbow Floor Multiplier 1.06x, 1.12x, 1.24x || mul
+|-
+| World 3 || Galactic Floor Multi 1.06x, 1.12x, 1.24x || mul
+|-
+| World 4 || All Floor Multi 1.06x, 1.12x, 1.24x || mul
+|-
+| Alex || Pickaxe Damage 1.10x, 1.20x, 1.40x || mul
+|-
+| Blue Cow || Drone Experience Gain +5%, +10%, +15% || 
+|-
+| Golden Ore || Golden Ore Multiplier 1.06x, 1.12x, 1.24x || mul
+|-
+| Rainbow Ore || Rainbow Ore Multiplier 1.06x, 1.12x, 1.24x || mul
+|-
+| Sushi || Sushi Ticks +5, +10, +20 || 
+|-
+| Arch Ability || Arch Ability Cooldown -3%, -6%, -10% || 
+|-
+| Golden Vein || Golden Vein Multiplier 1.08x, 1.16x, 1.24x || mul
+|-
+| Rainbow Vein || Rainbow Vein Multiplier 1.08x, 1.16x, 1.24x || mul
+|-
+| Gleaming Vein || Gleaming Vein Multiplier 1.08x, 1.16x, 1.24x || mul
+|-
+| Fuel || Fuel Duration 1.02x, 1.05x, 1.10x || mul
+|-
+| Fishing Rod || Fishing Rod Power Multi 1.02x, 1.05x, 1.10x || mul
+|-
+| Code || Item Duration 1.01x, 1.03x, 1.06x || mul
+|-
+| FrozenAra || 10x Contract Chance +0.10%, +0.20%, +0.30% || 
+|-
+| Celio's Hat || Prestige Point Gain 1.10x, 1.20x, 1.40x || mul
+|-
+| Vydn || Coal Capacity 1.04x, 1.08x, 1.12x || mul
+|-
+| Lute || Rainbow Floor Multi 3%, 6%, 10% || mul
+|-
+| Julk || Ore Sell Price 1.04x, 1.08x, 1.12x || mul
+|-
+| Tellacon || Vein Income Multi 1.02x, 1.04x, 1.08x || mul
+|-
+| Buns || Pet Level Up Chance +1%, +2%, +4% || 
+|-
+| Yummy Pizza || All Floor Multiplier 1.01x, 1.02x, 1.03x || mul
+|-
+| Lootfrog || Lootfrog Capacity +1, +2, +4 || 
+|-
+| Golden Lootfrog || Golden Lootfrogs Chance +0.5%, +1%, +2% || 
+|-
+| Big Lootfrog || Big Lootfrog Multi 1.09x, 1.18x, 1.27x || mul
+|-
+| Massive Lootfrog || Massive Lootfrog Chance +0.20%, +0.40%, +0.60% || 
+|-
+| Floor 73 || Golden Floor Multi 1.02x, 1.04x, 1.06x || mul
+|-
+| Relic || Extra Relic Chest Chance +1%, +2%, +3% || 
+|-
+| Bone || Bomb Damage 1.05x, 1.10x, 1.15x || mul
+|-
+| Store || Freebie Timer -2, -4, -6 || 
+|-
+| Cookie Clicker || Wizard Loot Multi 1%, 2%, 4% || mul
+|-
+| Mana || Mana Cap +2%, +4%, +7% || 
+|-
+| Rainbow Trout || Rainbow Floor Multi +25%, +50%, +100% || 
+|-
+| Dune's Eelworm || Golden Portal Multi +40%, +80%, +140% || 
+|-
+| Glacial Shellstealer || Rainbow Vein Multi +30%, +60%, +100% || 
+|-
+| Megalodon || Star Supernova Multi +35%, +70%, +125% || 
+|-
+| Radioactive Slug || Bomb Damage +300%, +500%, +1100% || 
+|-
+| Radioactive Slug || Experience Gain +300%, +500%, +1100% || 
+|-
+| Cthulhu || Divine Relics Cap +1, +2, +4 || 
+|-
+| Glimmering Geoduck || Banked Freebie Cap +14%, +28%, +52% || 
+|-
+| Laviathan || Bar Output Multiplier +40%, +80%, +140% || 
+|-
+| Storm Serpent || Super Stonks Multiplier +14%, +28%, +56% || 
+|-
+| Melting Gibbous || Gems From Freebie +10%, +20%, +30% || 
+|-
+| Blackened Basker || Super Stonks Chance +0.15%, +0.30%, +0.60% || 
+|}
+
+== Odds ==
+{| class="wikitable ve-only" id="cards-odds"
+! name !! drop_odds !! poly_drop_odds !! infernal_drop_odds !! drop !! poly_drop !! infernal_drop
+|-
+| Crab ||  ||  || 7.5e7 ||  ||  || 
+|-
+| Dwarf ||  ||  || 4e3 ||  ||  || 
+|-
+| Duck ||  ||  || 2.5e7 ||  ||  || 
+|-
+| Rabbit ||  ||  || 1.2e5 ||  ||  || 
+|-
+| Penguin ||  ||  || 8e6 ||  ||  || 
+|-
+| Axolotl ||  ||  || 1e33 ||  ||  || 
+|-
+| Whale ||  ||  || 6.667e6 ||  ||  || 
+|-
+| Totem ||  ||  || 2e7 ||  ||  || 
+|-
+| Happy-Bot ||  ||  || 1.5e5 ||  ||  || 
+|-
+| Leprechaun ||  ||  || 7e6 ||  ||  || 
+|-
+| Starfish ||  ||  || 3.25e8 ||  ||  || 
+|-
+| Dino ||  ||  || 2.05e17 ||  ||  || 
+|-
+| Mr Nibbles ||  ||  || 4e6 ||  ||  || 
+|-
+| Nagini ||  ||  || 1.65e7 ||  ||  || 
+|-
+| Butterfly ||  ||  || 3e3 ||  ||  || 
+|-
+| Rhino ||  ||  || 1500 ||  ||  || 
+|-
+| Super Star || 37373 || 73737 || 5e9 || Gain Super Stars || Gain Super Stars || Gain Super Stars
+|-
+| Novagiant Combo || 350000 || 350000 || 700000 || Collect Supernova Supergiant Stars || Collect Supernova Supergiant Stars || Collect Supernova Supergiant Stars
+|-
+| Miner Name || 300 || 100 || 1 || Reroll Names || Reroll Names || Reroll names and get a 3-letter name, with 3 Luck stat points in Archaeology
+|-
+| Lootbug || 2500 || 2500 || 10000 || Collect Lootbugs || Collect Lootbugs || Collect Lootbugs
+|-
+| Golden Lootbug || 10000 || 10000 || 10000 || Collect golden Lootbugs || Collect golden Lootbugs || Collect golden Lootbugs
+|-
+| Prestige || 175 || 150 || 1 || Prestige || Prestige || Reach miner level 300+, prestige on floor F# matching the shard number
+|-
+| Freebie || 1750 || 4000 || 10000 || Claim Freebies || Claim Freebies || Claim Freebies
+|-
+| Stonks || 125 || 250 || 250 || Roll Stonks on Freebie Claim || Roll Stonks on Freebie Claim || Roll Stonks on Freebie Claim
+|-
+| Super Stonks || 50 || 20 || 30 || Roll Super Stonks on Freebie Claim || Roll Super Stonks on Freebie Claim || Roll Super Stonks on Freebie Claim
+|-
+| Ultra Stonks || 3 || 1 || 3 || Roll Ultra Stonks on Freebie Claim || Roll Ultra Stonks on Freebie Claim || Roll Ultra Stonks on Freebie Claim
+|-
+| Contract || 5000 || 15000 || 15000 || Complete Contracts || Complete Contracts || Complete Contracts above 2500
+|-
+| Void Portal || 500000 || 1000000 || 5e6 || Deplete ores in Void Portals || Deplete ores in Void Portals || Deplete ores in Void Portals
+|-
+| Golden Void Portal || 500000 || 500000 || 1.5e6 || Deplete ores in Golden Void Portals || Deplete ores in Golden Void Portals || Deplete ores in Golden Void Portals
+|-
+| Rainbow Void Portal || 200000 || 200000 || 500000 || Deplete ores in Rainbow Void Portals || Deplete ores in Rainbow Void Portals || Deplete ores in Rainbow Void Portals
+|-
+| Galactic Void Portal || 100000 || 100000 || 200000 || Deplete ores in Galactic Void Portals || Deplete ores in Galactic Void Portals || Deplete ores in Galactic Void Portals
+|-
+| World 1 || 100000 || 200000 || 200000 || Clear World 1 Floors || Clear World 1 Floors || Clear World 1 Floors
+|-
+| World 2 || 200000 || 200000 || 200000 || Clear World 2 Floors || Clear World 2 Floors || Clear World 2 Floors
+|-
+| World 3 || 250000 || 250000 || 250000 || Clear World 3 Floors || Clear World 3 Floors || Clear World 3 Floors
+|-
+| World 4 || 250000 || 250000 || 250000 || Clear World 4 Floors || Clear World 4 Floors || Clear World 4 Floors
+|-
+| Alex || 169 || 69 || 50 || Click Alex in Credits || Click Alex in Credits || Select Blue Cow from bag, be in Atomic Zone, click Alex in credits
+|-
+| Blue Cow || 100 || 250 || 1000 || Use Blue Cows || Use Blue Cows || Use Blue Cows on Floor 23
+|-
+| Golden Ore || 500000 || 1500000 || 1.5e7 || Deplete Golden Ores || Deplete Golden Ores || Deplete Golden Ores
+|-
+| Rainbow Ore || 350000 || 1000000 || 5e6 || Deplete Rainbow Ores || Deplete Rainbow Ores || Deplete Rainbow Ores
+|-
+| Sushi || 150 || 300 || 300 || Use Sushi || Use Sushi || Assign fisher and all drones to Dock 5 (Nuclear), use Sushi
+|-
+| Arch Ability || 25000 || 20000 || 50000 || Use Arch Abilities || Use Arch Abilities || Use Arch Abilities
+|-
+| Golden Vein || 250000 || 500000 || 5e6 || Deplete Golden Veins || Deplete Golden Veins || Deplete Golden Veins
+|-
+| Rainbow Vein || 250000 || 500000 || 5e6 || Deplete Rainbow Veins || Deplete Rainbow Veins || Deplete Rainbow Veins
+|-
+| Gleaming Vein || 500000 || 100000 || 2.5e6 || Deplete Gleaming Veins || Deplete Gleaming Veins || Deplete Gleaming Veins
+|-
+| Fuel || 2000 || 3000 || 25000 || Buy Fuel || Buy Fuel || Buy Fuel
+|-
+| Fishing Rod || 150 || 35 || 30 || Assign Fisher || Assign Fisher || Assign 24 drones on a dock, assign fisher there
+|-
+| Code || 1 || 1 || 1 || Enter Code CODE || Enter Code CODE || Enter INFERNALSHARD codes in order
+|-
+| FrozenAra || 100 || 35 || 50 || Open Relic Menu via Relic Chest Meter on Cloud Zone || Open Relic Menu via Relic Chest Meter on Cloud Zone || Click Setup Pins, spam clicks where Cloud icon would be
+|-
+| Celio's Hat || 100 || 50 || 50 || Click the Hat in Atomic Zone || Click the Hat in Atomic Zone || Click middle crab skin in skin select, pets visible
+|-
+| Vydn || 200 || 200 || 50 || Select the Statue of Craftmanship, leave construct menu open || Select the Statue of Craftmanship, leave construct menu open || Pin only Fishing menu, click Dark Matter Blackdragon in Aquarium
+|-
+| Lute || 250 || 100 || 5 || Click the Bunny in Wonderland Zone || Click the Bunny in Wonderland Zone || Click Apple, Strawberries in bag, click Bunny in Wonderland Zone repeatedly
+|-
+| Julk || 250 || 100 || 50 || Click Hide Maxed in Card Menu || Click Hide Maxed in Card Menu || Pin only contracts, click Julk figure in Credits
+|-
+| Tellacon || 150 || 150 || 50 || Click Stats Menu Button || Click Stats Menu Button || Open top right corner Stats Overlay while in Stats Menu
+|-
+| Buns || 50 || 50 || 50 || Click transparent rainbow star in Stargazing info box || Click transparent rainbow star in Stargazing info box || With Capybara skin equipped, click transparent rainbow star in Stargazing info box
+|-
+| Yummy Pizza || 250 || 100 || 50 || Tap Blue Cow card in Card List || Tap Blue Cow card in Card List || Alternate clicking between Primal Meat and Yummy Pizza in item bag
+|-
+| Lootfrog || 200 || 200 || 1 || Collect Lootfrogs || Collect Lootfrogs || Collect Lootfrogs with flame hat on
+|-
+| Golden Lootfrog || 50 || 50 || 1 || Collect Golden Lootfrog || Collect Golden Lootfrog || Collect Golden Lootfrog with flame hat on
+|-
+| Big Lootfrog || 10 || 10 || 1 || Collect Big Lootfrogs || Collect Big Lootfrogs || Collect Big Lootfrogs with flame hat on
+|-
+| Massive Lootfrog || 1 || 1 || 2 || Collect Massive Lootfrogs || Collect Massive Lootfrogs || Collect Massive Lootfrogs
+|-
+| Floor 73 || 73 || 7 || 3 || Click Floor 73 on floor select || Click Floor 73 on floor select || Have 73 cherry charges and 73 freebies banked, click Floor 73
+|-
+| Relic || 1 || 1 || 3 || Open exactly 69 Relic Chests at same time using open all || Open exactly 69 Relic Chests at same time using open all || Have 69 cherry charges, be on Floor 69, open 69 Relic Chests
+|-
+| Bone || 100 || 50 || 50 || Click the Bone in Jurassic Zone || Click the Bone in Jurassic Zone || Click the Bone in Jurassic Zone with 36 Arch stat points
+|-
+| Store || 125 || 10 || 25 || Pin store menu alone, click to open via pin || Pin store menu alone, click to open via pin || Open store, scroll top to bottom back and forth
+|-
+| Cookie Clicker || 50 || 50 || 50 || Click IOM Cookie beside Relic Chest Bar in Candyland Zone || Click IOM Cookie beside Relic Chest Bar in Candyland Zone || Click IOM Cookie beside Relic Chest Bar in Candyland Zone at xx:33
+|-
+| Mana || 2500 || 2500 || 2500 || Cast any spell in Arcanist Menu || Cast any spell in Arcanist Menu || Cast any spell in Arcanist Menu
+|}
+
+== Gilding ==
+{| class="wikitable ve-only" id="cards-gilding"
+! name !! gild_pp !! gild_gems
+|-
+| Crab || 3500000 || 750
+|-
+| Dwarf || 4250000 || 900
+|-
+| Duck || 5000000 || 1050
+|-
+| Rabbit || 5750000 || 1200
+|-
+| Penguin || 6500000 || 1350
+|-
+| Axolotl || 7250000 || 1500
+|-
+| Whale || 8000000 || 1650
+|-
+| Totem || 8750000 || 1800
+|-
+| Happy-Bot || 9500000 || 1950
+|-
+| Leprechaun || 10250000 || 2100
+|-
+| Starfish || 11000000 || 2250
+|-
+| Dino || 11750000 || 2300
+|-
+| Mr Nibbles || 12500000 || 2550
+|-
+| Nagini || 13250000 || 2700
+|-
+| Butterfly || 14000000 || 125000
+|-
+| Rhino || 14750000 || 125000
+|-
+| Bear Drone || 2000000 || 1000
+|-
+| Chain Drone || 2250000 || 1000
+|-
+| Midas Drone || 2500000 || 1000
+|-
+| Frogger Drone || 2750000 || 1000
+|-
+| Veinseeker Drone || 3000000 || 1000
+|-
+| Starburst Drone || 3250000 || 1000
+|-
+| Elixir Drone || 3500000 || 1000
+|-
+| Void Drone || 3750000 || 1000
+|-
+| Angler Drone || 4000000 || 1000
+|-
+| Prism Drone || 4250000 || 250000
+|-
+| Minotaur Drone || 4500000 || 250000
+|}
+
+== Infernal ==
+{| class="wikitable ve-only" id="cards-infernal"
+! name !! effect !! op
+|-
+| Crab || Bomb Recharge Speed +3.25% || 
+|-
+| Dwarf || Pickaxe Damage 25% || mul
+|-
+| Duck || Vein Income Multi 9% || mul
+|-
+| Rabbit || Item Duration +2.5% || 
+|-
+| Penguin || Golden Ore Multi 6% || mul
+|-
+| Axolotl || Bar Output Multi 4% || mul
+|-
+| Whale || Super Stonks Multiplier 10% || mul
+|-
+| Totem || Rainbow Vein Multi 6.5% || mul
+|-
+| Happy-Bot || Stonks Chance +0.02% || 
+|-
+| Leprechaun || Galactic Floor Chance +0.85% || 
+|-
+| Starfish || Star Radiant Chance +0.25% || 
+|-
+| Dino || Gleaming Vein Chance +0.85% || 
+|-
+| Mr Nibbles || 5x Fishing Tick Chance +0.9% || 
+|-
+| Nagini || All Floor Multipliers 3% || mul
+|-
+| Butterfly || Lootfrog Loot Multi 4% || mul
+|-
+| Rhino || Essence Ultra Shiny Chance +0.32% || 
+|-
+| Bear Drone || Pickaxe Damage 45% || mul
+|-
+| Bear Drone || Bomb Damage 45% || mul
+|-
+| Chain Drone || Golden Floor Multi 14% || mul
+|-
+| Midas Drone || Coal Capacity 6% || mul
+|-
+| Frogger Drone || Lootfrog Loot Multi 10% || mul
+|-
+| Veinseeker Drone || Vein Income Multi 11% || mul
+|-
+| Starburst Drone || Star Supergiant Multi 9% || mul
+|-
+| Elixir Drone || Elixir Crit Multi 7% || mul
+|-
+| Void Drone || Void Portal Base Multi 9% || mul
+|-
+| Angler Drone || Tier 2 Dock Power 11% || mul
+|-
+| Prism Drone || Prismatic Floor Chance +1% || 
+|-
+| Minotaur Drone || Galactic Portal Multi 15% || mul
+|-
+| Tier 1 Dirt || Loot Mod Gain +10% || 
+|-
+| Tier 2 Dirt || Arch Experience Gain +12% || 
+|-
+| Tier 3 Dirt || Fragment Gain +8% || 
+|-
+| Tier 4 Dirt || Gleaming Floor Multi 10% || mul
+|-
+| Tier 1 Common || Arch Crit Damage +6% || 
+|-
+| Tier 2 Common || Arch Super Crit Damage +7% || 
+|-
+| Tier 3 Common || Arch Ultra Crit Damage +8% || 
+|-
+| Tier 4 Common || All Arch Crit Chances +1.5% || 
+|-
+| Tier 1 Rare || Crosshair Auto-Tap +5% || 
+|-
+| Tier 2 Rare || Arch Flat Damage +20 || 
+|-
+| Tier 3 Rare || Armor Pen +40% || 
+|-
+| Tier 4 Rare || Loot Mod Gain +8% || 
+|-
+| Tier 1 Epic || Gold Crosshair Multi 20% || mul
+|-
+| Tier 2 Epic || Arch Super Crit Chance +4% || 
+|-
+| Tier 3 Epic || Max Stamina +5% || 
+|-
+| Tier 4 Epic || Arch Crit Damage +10% || 
+|-
+| Tier 1 Legendary || Fragment Gain +4% || 
+|-
+| Tier 2 Legendary || Golden Crosshair Chance +5% || 
+|-
+| Tier 3 Legendary || Flat Armor Pen +40 || 
+|-
+| Tier 4 Legendary || Flat Maximum Stamina +20 || 
+|-
+| Tier 1 Mythic || Gleaming Floor Chance +1.3% || 
+|-
+| Tier 2 Mythic || Loot Mod Chance +0.8% || 
+|-
+| Tier 3 Mythic || Stamina Mod Chance +0.7% || 
+|-
+| Tier 4 Mythic || Ability Instacharge +1% || 
+|-
+| Tier 1 Divine || Arch Damage 10% || mul
+|-
+| Tier 2 Divine || Gleaming Floor Chance +1.25% || 
+|-
+| Tier 3 Divine || Stamina Mod Gain +1 || 
+|-
+| Tier 4 Divine || All Mod Chances +0.5% || 
+|}
+
+{{#invoke:Cards|parse}}

@@ -54,6 +54,21 @@ def skill_levels(skills, length, obelisk, p, rng):
     return out
 
 
+def section_levels(section, length, prof, p, rng):
+    out = [0.0] * length
+    for item in section['items']:
+        if item.get('obelisk', 0) > prof['obelisk'] or item.get('world', 1) > prof['worlds']:
+            continue
+        if rng.random() >= 0.3 + p * 0.7:
+            continue
+        cap = item.get('cap')
+        top = cap if cap is not None else 10
+        if section['grows'] and cap is not None:
+            top = cap + int(10 * p)
+        out[item['index']] = float(rng.randint(1, max(1, top)))
+    return out
+
+
 def generate(name, schema, game, seed=None):
     prof = PROFILES[name]
     rng = random.Random(seed if seed is not None else name)
@@ -70,6 +85,8 @@ def generate(name, schema, game, seed=None):
     stats['world_4_quest_progress'] = 0.0 if prof['worlds'] < 3 else float(int(10 * p))
     length = schema['fields']['skill_tree_nodes_array']['length']
     stats['skill_tree_nodes_array'] = skill_levels(game['skills'], length, prof['obelisk'], p, rng)
+    for section in game.get('progress', {}).get('sections', []):
+        stats[section['array']] = section_levels(section, schema['fields'][section['array']]['length'], prof, p, rng)
     return {'stats': stats, 'time': 46000.0, 'version': schema['version'], 'synthetic': name}
 
 

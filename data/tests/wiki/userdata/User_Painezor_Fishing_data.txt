@@ -1,0 +1,247 @@
+__NOINDEX__
+{{VEOnly}}
+
+== Docks ==
+{| class="wikitable ve-only" id="docks"
+! source_id !! tier !! number !! image !! base_ticks !! unlock_source !! unlock_level
+|-
+| Lake || 1 || 1 || [[File:Dock Lake.png|32px]] || 5 || FishUpgrade2 || 0
+|-
+| Desert || 1 || 2 || [[File:Dock Desert.png|32px]] || 8 || FishUpgrade2 || 1
+|-
+| Tundra || 1 || 3 || [[File:Dock Tundra.png|32px]] || 12 || FishUpgrade2 || 2
+|-
+| Ocean || 1 || 4 || [[File:Dock Ocean.png|32px]] || 16 || FishUpgrade2 || 3
+|-
+| Nuclear || 1 || 5 || [[File:Dock Nuclear.png|32px]] || 22 || FishUpgrade2 || 4
+|-
+| Abyss || 1 || 6 || [[File:Dock Abyss.png|32px]] || 30 || FishUpgrade2 || 5
+|-
+| Cave || 2 || 7 || [[File:Dock Cave.png|32px]] || 40 || FishUpgrade12 || 1
+|-
+| Volcano || 2 || 8 || [[File:Dock Volcano.png|32px]] || 50 || FishUpgrade12 || 2
+|-
+| Sky || 2 || 9 || [[File:Dock Sky.png|32px]] || 60 || FishUpgrade12 || 3
+|-
+| Solaris || 2 || 10 || [[File:Dock Solaris.png|32px]] || 70 || FishUpgrade12 || 4
+|-
+| Galaxy || 2 || 11 || [[File:Dock Galaxy.png|32px]] || 80 || FishUpgrade12 || 5
+|}
+
+== Legendary Fish ==
+{| class="wikitable ve-only" id="legendary_fish"
+! source_id !! json_index !! dock !! image !! image_full !! home_image !! description
+|-
+| Rainbow Trout || 0 || Lake || [[File:Lake Legendary Fish Head.png|32px]] || [[File:Lake Legendary Fish.png|32px]] || [[File:Lake Legendary Fish Home.png|32px]] || 
+|-
+| Dune's Eelworm || 1 || Desert || [[File:Desert Legendary Fish Head.png|32px]] || [[File:Desert Legendary Fish.png|32px]] || [[File:Desert Legendary Fish Home.png|32px]] || 
+|-
+| Glacial Shellstealer || 2 || Tundra || [[File:Tundra Legendary Fish Head.png|32px]] || [[File:Tundra Legendary Fish.png|32px]] || [[File:Tundra Legendary Fish Home.png|32px]] || 
+|-
+| Megalodon || 3 || Ocean || [[File:Ocean Legendary Fish Head.png|32px]] || [[File:Ocean Legendary Fish.png|32px]] || [[File:Ocean Legendary Fish Home.png|32px]] || 
+|-
+| Radioactive Slug || 4 || Nuclear || [[File:Nuclear Legendary Fish Head.png|32px]] || [[File:Nuclear Legendary Fish.png|32px]] || [[File:Nuclear Legendary Fish Home.png|32px]] || 
+|-
+| Cthulhu || 5 || Abyss || [[File:Abyss Legendary Fish Head.png|32px]] || [[File:Abyss Legendary Fish.png|32px]] || [[File:Abyss Legendary Fish Home.png|32px]] || 
+|-
+| Glimmering Geoduck || 6 || Cave || [[File:Cave Legendary Fish Head.png|32px]] || [[File:Cave Legendary Fish.png|32px]] || [[File:Cave Legendary Fish Home.png|32px]] || 
+|-
+| Laviathan || 7 || Volcano || [[File:Volcano Legendary Fish Head.png|32px]] || [[File:Volcano Legendary Fish.png|32px]] || [[File:Volcano Legendary Fish Home.png|32px]] || 
+|-
+| Storm Serpent || 8 || Sky || [[File:Sky Legendary Fish Head.png|32px]] || [[File:Sky Legendary Fish.png|32px]] || [[File:Sky Legendary Fish Home.png|32px]] || 
+|-
+| Melting Gibbous || 9 || Solaris || [[File:Solaris Legendary Fish Head.png|32px]] || [[File:Solaris Legendary Fish.png|32px]] || [[File:Solaris Legendary Fish Home.png|32px]] || 
+|-
+| Blackened Basker || 10 || Galaxy || [[File:Galaxy Legendary Fish Head.png|32px]] || [[File:Galaxy Legendary Fish.png|32px]] || [[File:Galaxy Legendary Fish Home.png|32px]] || 
+|}
+
+== Fishing Upgrades ==
+{| class="wikitable ve-only" id="fishing_upgrades"
+! source_id !! name !! image !! tier !! base_cap !! description !! effect !! unlock_source !! unlock_level !! op !! round_gain !! cost_object !! cost_image !! cost_base !! cost_scaling !! cost_scaling_type !! cost_override !! cost_object_override
+|-
+| FishUpgrade0 || Fishing Rod || [[File:Fishing Rod Power Multi.png|32px]] || 1 || 60 || Increases the power of the fishing rod, improving power to the assigned dock {{CollapsedDescription|You can assign your miner (turned fisher) to a specific dock to increase the power on that dock, more power {{=}} improved fish chance!}} || Rod Power 60:10:1.16:0 ||  ||  || base || 1 || 0 || [[File:Guppy.png|32px]] || 10 || 1.23 || exponential || 51=1564000 || 3=1, 5=2, 7=3, 9=4, 11=5, 13=6, 15=7, 17=8, 19=9, 21=10, 23=11, 25=12, 27=13, 29=14, 31=15, 33=16, 35=17, 37=18, 39=19, 41=20, 15, 16, 17, 14, 10, 4, 15, 18, 19, 25, 26, 29, 30, 33, 34, 37, 38, 41, 42
+|-
+| FishUpgrade1 || Fishing Drone || [[File:Fishing Drone Capacity.png|32px]] || 1 || 50 || Gives +1 Fishing Drone to assign to docks for fishing power {{CollapsedDescription|Fishing drones can be assigned to any dock to increase the docks power!}} || Drone Capacity +1 ||  ||  ||  ||  || 1 || [[File:Bass.png|32px]] || 12 || 1.22 || exponential ||  || 0, 1, 0, 2, 0, 2, 3, 4, 5, 1, 4, 3, 6, 3, 5, 7, 4, 5, 6, 7, 8, 25=0, 9, 29=10, 31=12, 34=13, 37=3, 40=6, 43=16, 3, 16, 7, 16, 17
+|-
+| FishUpgrade2 || Upgrade Boat || [[File:Fishing Boat Upgrade.png|32px]] || 1 || 5 || Upgrades your Boat, allowing you to travel to new docks {{CollapsedDescription|Upgrade your boat, unlock new docks!}} ||  ||  ||  ||  ||  || 3 || [[File:Golden Trout.png|32px]] || 15 || 3 || exponential ||  || 7, 11, 15, 19
+|-
+| FishUpgrade3 || Tick Speed || [[File:Fishing Tick Reduction.png|32px]] || 1 || 40 || Increases the speed of the fishing tick meter {{CollapsedDescription|This makes ticks occur faster, speeding up your fishing progress!}} || Fishing Tick Reduction +0.50s || FishUpgrade2 || 1 ||  ||  || 1 || [[File:Bass.png|32px]] || 40 || 1.24 || exponential ||  || 2, 3, 4, 5, 4, 3, 2, 1, 5, 6, 7, 8, 9, 10, 9, 8, 7, 9, 11, 12, 13, 14, 15, 14, 13, 12, 11, 10, 9, 8, 7, 6, 5, 4, 3, 2, 1, 0, 1
+|-
+| FishUpgrade4 || Fish Multiplier || [[File:Fish Income Multiplier.png|32px]] || 1 || 30 || Increases the amount of fish you gain per successful catch  {{CollapsedDescription|Increases the amount of fish you get. If your multiplier is e.g. 1.52x, you get 1 fish with a 52% chance to get 2.}} || Fish Income Multiplier +0.03x || FishUpgrade2 || 1 ||  ||  || 0 || [[File:Guppy.png|32px]] || 55 || 1.25 || exponential ||  || 1, 2, 3, 4, 5, 6, 7, 0, 1, 2, 3, 4, 5, 6, 7, 0, 1, 2, 3, 4, 5, 6, 7, 0, 1, 2, 3, 4, 5
+|-
+| FishUpgrade5 || Fishing Rod Power Multi || [[File:Fishing Rod Power Multi.png|32px]] || 1 || 20 || Multiplies the power of the fishing rod {{CollapsedDescription|Makes the fishing rod stronger, improving the power to the fisher assigned dock.}} || Fishing Rod Power Multi +0.04x || FishUpgrade2 || 2 ||  ||  || 4 || [[File:Sandscale Carp.png|32px]] || 75 || 1.3 || exponential ||  || 3=5, 5=3, 7=4, 9=5, 11=6, 13=8, 17=9
+|-
+| FishUpgrade6 || Drone Multiplier || [[File:Drone Power Multiplier.png|32px]] || 1 || 20 || Multiplies the power of your drones {{CollapsedDescription|Multiplies the power of all your drones, increasing dock power they are assigned to.}} || Drone Multiplier +0.06x || FishUpgrade2 || 2 ||  ||  || 5 || [[File:Armored Roller.png|32px]] || 95 || 1.3 || exponential ||  || 3=6, 5=8, 7=9, 9=3, 11=7, 13=10, 15=8, 17=6, 0, 3
+|-
+| FishUpgrade7 || Double Tick Chance || [[File:Double Fish Tick Chance.png|32px]] || 1 || 30 || Chance for 2 fishing ticks to occur at once {{CollapsedDescription|When the fishing tick meter at the top of the screen fills up, it has a chance to proc twice!}} || Double Tick Chance +0.50% || FishUpgrade2 || 3 ||  ||  || 8 || [[File:Snow-bellied Swarmer.png|32px]] || 125 || 1.22 || exponential ||  || 4=9, 7=8, 10=9, 13=10, 16=6, 19=12, 22=13, 25=12, 28=13, 0
+|-
+| FishUpgrade8 || Fishing Drone || [[File:Fishing Drone Capacity.png|32px]] || 1 || 30 || Gives +2 Fishing Drones to assign to docks for fishing power {{CollapsedDescription|Fishing drones can be assigned to any dock to increase the docks power!}} || Drone Capacity +2 || FishUpgrade2 || 3 ||  ||  || 0 || [[File:Guppy.png|32px]] || 145 || 1.22 || exponential ||  || 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 0, 1, 2, 3, 4, 5
+|-
+| FishUpgrade9 || Shiny Fish Chance || [[File:Shiny Fish Chance.png|32px]] || 1 || 25 || Chance for a catch to be shiny, giving bonus fish {{CollapsedDescription|When catching a shiny fish, the total fish amount caught is multiplied by your shiny fish multiplier.}} || Shiny Fish Chance +0.50% || FishUpgrade2 || 4 ||  ||  || 2 || [[File:Catfish.png|32px]] || 175 || 1.23 || exponential ||  || 6, 10, 2, 6, 10, 12, 13, 10, 2, 6, 10, 6, 10, 14, 12, 0, 19=12, 10, 14, 12, 10, 14, 12
+|-
+| FishUpgrade10 || Drone Base Power || [[File:Fishing Drone Base Power.png|32px]] || 1 || 30 || Increases the base power of your drones {{CollapsedDescription|Adds flat base damage to your drones, which is then multiplied by all drone multipliers!}} || Drone Power +0.25 || FishUpgrade2 || 4 ||  ||  || 0 || [[File:Guppy.png|32px]] || 205 || 1.2 || exponential ||  || 4, 8, 12, 0, 4, 8, 12, 0, 4, 8, 12, 0, 4, 8, 12, 8, 19=9, 21=10, 23=11, 25=12, 0, 1, 2, 3, 14
+|-
+| FishUpgrade11 || Triple Tick Chance || [[File:Triple Fish Tick Chance.png|32px]] || 1 || 25 || Chance for 3 fishing ticks to occur at once {{CollapsedDescription|When the fishing tick meter at the top of the screen fills up, it has a chance to proc thrice!}} || Triple Tick Chance +0.35% || FishUpgrade2 || 4 ||  ||  || 3 || [[File:Golden Trout.png|32px]] || 245 || 1.23 || exponential ||  || 4=7, 7=11, 10=12, 13=13, 16=14, 19=16, 21=17, 23=18
+|-
+| FishUpgrade12 || Upgrade Tier 2 Boat || [[File:Fishing Boat Upgrade T2.png|32px]] || 2 || 5 || Upgrades your Tier 2 Boat, allowing you to travel to even more docks {{CollapsedDescription|Upgrade your Tier 2 Boat, unlock new docks!}} ||  || FishUpgrade2 || 5 ||  ||  || 23 || [[File:Wreckshell Pilferer.png|32px]] || 2e6 || 1.5 || exponential ||  || 27, 31, 35, 39
+|-
+| FishUpgrade13 || Shiny Multiplier || [[File:Shiny Multiplier.png|32px]] || 2 || 20 || Increase the value of shiny fish! {{CollapsedDescription|Shiny fish multiplier increases the value of shiny fish!}} || Shiny Fish Multiplier +0.05x || FishUpgrade12 || 1 ||  ||  || 24 || [[File:Stonescale Carp.png|32px]] || 215000 || 1.2 || exponential ||  || 25, 26, 27, 24, 25, 26, 27, 28, 29, 30, 31, 28, 29, 30, 31, 33, 34, 35, 31
+|-
+| FishUpgrade14 || Tier 2 Dock Power || [[File:Tier 2 Dock Power.png|32px]] || 2 || 20 || Increase your Power on Tier 2 Docks! {{CollapsedDescription|Increases your power on Tier 2 docks, this is a multiplier added onto the end of your dock power calculation.}} || Tier 2 Dock Multiplier +0.05x || FishUpgrade12 || 2 ||  ||  || 28 || [[File:Molten Archerfish.png|32px]] || 325000 || 1.2 || exponential ||  || 29, 30, 31, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39
+|-
+| FishUpgrade15 || Super Shiny Chance || [[File:Super Shiny Fish Chance.png|32px]] || 2 || 20 || Make your Shiny Fish become Super Shiny! {{CollapsedDescription|Super Shiny fish are the next level of multiplier, like Mining Super Crits. Roll a Shiny Fish to be Eligible to make it Super Shiny!}} || Super Shiny Fish Chance +1% || FishUpgrade12 || 3 ||  ||  || 32 || [[File:Sunglazed Flying Fish.png|32px]] || 475000 || 1.2 || exponential ||  || 33, 34, 35, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 35, 36, 37, 38
+|-
+| FishUpgrade16 || Poly Card Multi || [[File:Super Shiny Multiplier.png|32px]] || 2 || 25 || Increases your Fish Polychrome Card Multiplier! {{CollapsedDescription|Adds a flat multiplier to your Fish Polyhome Card Multiplier.}} || Fish Polychrome Card Multiplier +0.08x || FishUpgrade12 || 4 ||  ||  || 36 || [[File:Lanternfish Comet.png|32px]] || 625000 || 1.2 || exponential ||  || 3=37, 5=38, 7=39, 9=28, 11=29, 13=30, 15=31, 17=39, 19=40, 21=41, 23=42, 25=43
+|-
+| FishUpgrade17 || Drone Cloner || [[File:Fishing Drone Cloner.png|32px]] || 2 || 30 || Multiply your total Fishing Drones! {{CollapsedDescription|Multiplies your total amount of Fishing Drones, giving you more Fishing Drones! (Woah)}} || Drone Capacity 1.05x || FishUpgrade12 || 5 ||  ||  || 36 || [[File:Lanternfish Comet.png|32px]] || 8.5e5 || 1.2 || exponential ||  || 37, 38, 39, 32, 33, 34, 35, 40, 41, 42, 43, 40, 41, 42, 43, 40, 41, 42, 35, 28, 34, 25, 29, 35, 43, 40, 37, 34, 36
+|}
+
+== Enhance ==
+{| class="wikitable ve-only" id="enhance"
+! source_id !! name !! image !! tier !! base_cap !! description !! effect !! unlock_source !! unlock_level !! cost_object !! cost_image !! cost_base !! cost_scaling !! cost_scaling_type !! cost_override !! cost_object_override
+|-
+| Enhance0 || Fish Multiplier || [[File:Fish Income Multiplier.png|32px]] || 1 || 255 || Increases the amount of fish you gain per successful catch {{CollapsedDescription|Increases the amount of fish you get. If your multiplier is e.g. 1.52x, you get 1 fish with a 52% chance to get 2.}} || Fish Income Multiplier +0.05x ||  ||  || Gems || [[File:Gem.png|32px]] || 500 || 500 || min(99999, baseCost + costScaling * n) ||  || 
+|-
+| Enhance1 || Fishing Drone || [[File:Fishing Drone Capacity.png|32px]] || 1 || 25 || Gives +1 Fishing Drone to assign to docks for fishing power {{CollapsedDescription|Fishing drones can be assigned to any dock to increase the docks power!}} || Drone Capacity +1 ||  ||  || Gems || [[File:Gem.png|32px]] || 750 || 500 || linear ||  || 
+|-
+| Enhance2 || Fishing Rod Power Multi || [[File:Fishing Rod Power Multi.png|32px]] || 1 || 20 || Multiplies the power of the fishing rod {{CollapsedDescription|Makes the fishing rod stronger, improving the power to the fisher assigned dock.}} || Fishing Rod Power Multi +0.05x ||  ||  || Gems || [[File:Gem.png|32px]] || 850 || 750 || linear ||  || 
+|-
+| Enhance3 || Tick Speed || [[File:Fishing Tick Reduction.png|32px]] || 1 || 20 || Increases the speed of the fishing tick meter {{CollapsedDescription|This makes ticks occur faster, speeding up your fishing progress!}} || Fishing Tick Reduction +0.5s || FishUpgrade2 || 1 || Gems || [[File:Gem.png|32px]] || 1e3 || 750 || linear ||  || 
+|-
+| Enhance4 || Drone Multiplier || [[File:Drone Power Multiplier.png|32px]] || 1 || 25 || Multiplies the power of your drones {{CollapsedDescription|Multiplies the power of all your drones, increasing dock power they are assigned to.}} || Drone Multiplier +0.08x || FishUpgrade2 || 1 || Gems || [[File:Gem.png|32px]] || 1150 || 850 || linear ||  || 
+|-
+| Enhance5 || Token Multiplier || [[File:Fish Token Gain Multiplier.png|32px]] || 1 || 20 || Increases the tokens you get from notices<ref name=retroactive>This is retroactive and provides a stimulus when bought. The stimulus is the amount of retroactive tokens you gain.</ref> {{CollapsedDescription|Increases the fishing tokens you get from completing notices.}} || Token Multiplier +0.05x || FishUpgrade2 || 1 || Gems || [[File:Gem.png|32px]] || 1250 || 950 || linear ||  || 
+|-
+| Enhance6 || Double Tick Chance || [[File:Double Fish Tick Chance.png|32px]] || 1 || 20 || Chance for 2 fishing ticks to occur at once {{CollapsedDescription|When the fishing tick meter at the top of the screen fills up, it has a chance to proc twice!}} || Double Tick Chance +0.5% || FishUpgrade2 || 2 || Gems || [[File:Gem.png|32px]] || 1450 || 1050 || linear ||  || 
+|-
+| Enhance7 || Tiny Notice Chance || [[File:Tiny Notice Chance.png|32px]] || 1 || 20 || Chance for notices to ask for 90% less fish {{CollapsedDescription|When a new notice is added, it rolls a percent chance to add 90% less fish!}} || Tiny Notice Chance +0.5% || FishUpgrade2 || 3 || Gems || [[File:Gem.png|32px]] || 1750 || 1125 || linear ||  || 
+|-
+| Enhance8 || Shiny Multiplier || [[File:Shiny Multiplier.png|32px]] || 1 || 20 || Increases the value of shiny fish! {{CollapsedDescription|Shiny fish multiplier increases the value of shiny fish (wow).}} || Shiny Fish Multiplier +0.05x || FishUpgrade2 || 4 || Gems || [[File:Gem.png|32px]] || 1950 || 1325 || linear ||  || 
+|-
+| Enhance9 || Fishing Drone +3 || [[File:Fishing Drone Capacity.png|32px]] || 1 || 20 || Gives +3 Fishing Drones {{CollapsedDescription|More Drones, More Power, More Robotic Friends :)}} || Drone Capacity +3 || FishUpgrade2 || 5 || Gems || [[File:Gem.png|32px]] || 2450 || 1775 || linear ||  || 
+|-
+| Enhance10 || Tier 2 Dock Ticks || [[File:Tier 2 Dock Ticks.png|32px]] || 2 || 10 || Reduce Ticks required for Tier 2 Docks {{CollapsedDescription|Each dock must complete x ticks to roll for fish, this upgrade reduces those tick requirements!}} || Tier 2 Dock Tick Req -1 || FishUpgrade12 || 1 || Gems || [[File:Gem.png|32px]] || 15000 || 5e3 || linear ||  || 
+|-
+| Enhance11 || Triple Tick Chance || [[File:Triple Fish Tick Chance.png|32px]] || 2 || 20 || Chance for 3 fishing ticks to occur at once {{CollapsedDescription|When the fishing tick meter at the top of the screen fills up, it has a chance to proc thrice!}} || Triple Tick Chance +0.4% || FishUpgrade12 || 2 || Gems || [[File:Gem.png|32px]] || 4450 || 3475 || linear ||  || 
+|-
+| Enhance12 || Super Shiny Multi || [[File:Super Shiny Multiplier.png|32px]] || 2 || 20 || Increases the value of Super Shiny Fish! {{CollapsedDescription|Super Shiny Multi increases the multiplier of Super Shiny fish, who would've thunk it?}} || Super Shiny Fish Multiplier +0.15x || FishUpgrade12 || 3 || Gems || [[File:Gem.png|32px]] || 5550 || 4250 || linear ||  || 
+|-
+| Enhance13 || Tier 2 Dock Power || [[File:Tier 2 Dock Power.png|32px]] || 2 || 20 || Increases your Power on Tier 2 Docks! {{CollapsedDescription|Increases your power on Tier 2 docks, this is a multiplier added onto the end of your dock power calculation.}} || Tier 2 Dock Multiplier +0.05x || FishUpgrade12 || 4 || Gems || [[File:Gem.png|32px]] || 7550 || 4950 || linear ||  || 
+|-
+| Enhance14 || Poly Card Multi || [[File:Poly Card Multi.png|32px]] || 2 || 20 || Increases your Fish Polychrome Card Multiplier! {{CollapsedDescription|Adds a flat multiplier to your Fish Polychome Card Multiplier.}} || Fish Polychrome Card Multiplier +0.10x || FishUpgrade12 || 5 || Gems || [[File:Gem.png|32px]] || 9550 || 6250 || linear ||  || 
+|}
+
+== Notices ==
+{| class="wikitable ve-only" id="notices"
+! source_id !! name !! image !! tier !! base_cap !! description !! effect !! unlock_source !! unlock_level !! cap_increase_stats !! per_effect !! per !! per_amt !! cost_object !! cost_image !! cost_base !! cost_scaling !! cost_scaling_type !! cost_override !! cost_object_override
+|-
+| NoticeReward0 || Golden Floor Multiplier || [[File:Golden Floor Multiplier.png|32px]] || 1 || 25 ||  || Golden Floor Multiplier 1.02x ||  ||  || Notice Upgrade Cap<br>Tier 1 Notice Upgrade Cap ||  ||  ||  || Tier 1 Notice Token || [[File:Tier 1 Notice Token.png|32px]] || 20 || 1.25 || exponential ||  || 
+|-
+| NoticeReward1 || Rainbow Vein Multiplier || [[File:Rainbow Vein Multiplier.png|32px]] || 1 || 25 ||  || Rainbow Vein Multiplier 1.05x || FishUpgrade2 || 3 || Notice Upgrade Cap<br>Tier 1 Notice Upgrade Cap ||  ||  ||  || Tier 1 Notice Token || [[File:Tier 1 Notice Token.png|32px]] || 30 || 1.25 || exponential ||  || 
+|-
+| NoticeReward2 || Pickaxe & Bomb Damage || [[File:Pickaxe and Bomb Damage.png|32px]] || 1 || 25 ||  || Pickaxe Damage 1.15x<br>Bomb Damage 1.15x || FishUpgrade2 || 3 || Notice Upgrade Cap<br>Tier 1 Notice Upgrade Cap ||  ||  ||  || Tier 1 Notice Token || [[File:Tier 1 Notice Token.png|32px]] || 40 || 1.25 || exponential ||  || 
+|-
+| NoticeReward3 || All star Multiplier || [[File:All Star Multiplier.png|32px]] || 1 || 20 ||  || All Star Multiplier +1% || FishUpgrade2 || 3 || Notice Upgrade Cap<br>Tier 1 Notice Upgrade Cap ||  ||  ||  || Tier 1 Notice Token || [[File:Tier 1 Notice Token.png|32px]] || 55 || 1.25 || exponential ||  || 
+|-
+| NoticeReward4 || Rainbow Floor Chance || [[File:Rainbow Floor Chance.png|32px]] || 1 || 1 ||  || Rainbow Floor Chance +2% || FishUpgrade2 || 3 ||  ||  ||  ||  || Tier 1 Notice Token || [[File:Tier 1 Notice Token.png|32px]] || 750 || 1.25 || exponential ||  || 
+|-
+| NoticeReward5 || Experience Gain || [[File:Experience Gain Multiplier.png|32px]] || 1 || 30 ||  || Experience Gain 1.20x || FishUpgrade2 || 1 || Notice Upgrade Cap<br>Tier 1 Notice Upgrade Cap ||  ||  ||  || Tier 1 Notice Token || [[File:Tier 1 Notice Token.png|32px]] || 85 || 1.25 || exponential ||  || 
+|-
+| NoticeReward6 || Triple Contract Chance || [[File:Triple Contract Point Chance.png|32px]] || 1 || 15 ||  || Triple Contract Chance +1% || FishUpgrade2 || 3 || Notice Upgrade Cap<br>Tier 1 Notice Upgrade Cap ||  ||  ||  || Tier 1 Notice Token || [[File:Tier 1 Notice Token.png|32px]] || 100 || 1.25 || exponential ||  || 
+|-
+| NoticeReward7 || Pet Level Up Chance || [[File:Pet Level Up Chance.png|32px]] || 1 || 20 ||  || Pet Level Up Chance +0.50% || FishUpgrade2 || 3 || Notice Upgrade Cap<br>Tier 1 Notice Upgrade Cap ||  ||  ||  || Tier 1 Notice Token || [[File:Tier 1 Notice Token.png|32px]] || 120 || 1.25 || exponential ||  || 
+|-
+| NoticeReward8 || Super Star Supernova Multi || [[File:Super Star Supernova Multiplier.png|32px]] || 1 || 15 ||  || Super Star Supernova Multiplier +4% || FishUpgrade2 || 3 || Notice Upgrade Cap<br>Tier 1 Notice Upgrade Cap ||  ||  ||  || Tier 1 Notice Token || [[File:Tier 1 Notice Token.png|32px]] || 150 || 1.25 || exponential ||  || 
+|-
+| NoticeReward9 || All Floor Multiplier || [[File:All Floor Multis (Gold,Rainbow,Galactic).png|32px]] || 1 || 1 ||  || All Floor Multipliers +20% || FishUpgrade2 || 3 ||  ||  ||  ||  || Tier 1 Notice Token || [[File:Tier 1 Notice Token.png|32px]] || 1500 || 1.25 || exponential ||  || 
+|-
+| NoticeReward10 || Bomb Recharge Rate || [[File:Bomb Recharge Speed.png|32px]] || 1 || 20 ||  || Bomb Recharge Rate +0.50% || FishUpgrade2 || 1 || Notice Upgrade Cap<br>Tier 1 Notice Upgrade Cap ||  ||  ||  || Tier 1 Notice Token || [[File:Tier 1 Notice Token.png|32px]] || 200 || 1.25 || exponential ||  || 
+|-
+| NoticeReward11 || Golden Vein Multiplier || [[File:Golden Vein Multiplier.png|32px]] || 1 || 25 ||  || Golden Vein Multiplier 1.04x || FishUpgrade2 || 3 || Notice Upgrade Cap<br>Tier 1 Notice Upgrade Cap ||  ||  ||  || Tier 1 Notice Token || [[File:Tier 1 Notice Token.png|32px]] || 240 || 1.25 || exponential ||  || 
+|-
+| NoticeReward12 || Star Supernova Multiplier || [[File:Star Supernova Multiplier.png|32px]] || 1 || 3 ||  || Star Supernova Multiplier +1x || FishUpgrade2 || 3 || Notice Upgrade Cap<br>Tier 1 Notice Upgrade Cap ||  ||  ||  || Tier 1 Notice Token || [[File:Tier 1 Notice Token.png|32px]] || 500 || 1.5 || exponential ||  || 
+|-
+| NoticeReward13 || 10x [[Craft#Craft_Chance|Craft Chance]] || [[File:10x Craft Chance.png|32px]] || 1 || 10 ||  || 10x Craft Chance +0.5% || FishUpgrade2 || 1 || Notice Upgrade Cap<br>Tier 1 Notice Upgrade Cap ||  ||  ||  || Tier 1 Notice Token || [[File:Tier 1 Notice Token.png|32px]] || 300 || 1.25 || exponential ||  || 
+|-
+| NoticeReward14 || Remove World 3 -30% Game Speed Mod || [[File:Remove World 3 -30% Game Speed Mod.png|32px]] || 1 || 1 ||  || Remove World 3 -30% Game Speed Mod +30% || FishUpgrade2 || 3 ||  ||  ||  ||  || Tier 1 Notice Token || [[File:Tier 1 Notice Token.png|32px]] || 2500 || 1.25 || exponential ||  || 
+|-
+| NoticeReward15 || 10x Contract Chance || [[File:10x Contract Point Chance.png|32px]] || 2 || 25 ||  || 10x Contract Chance +0.1% || FishUpgrade12 || 1 || Notice Upgrade Cap ||  ||  ||  || Tier 2 Notice Token || [[File:Tier 2 Notice Token.png|32px]] || 80 || 1.25 || exponential ||  || 
+|-
+| NoticeReward16 || Veinseeker Grade Cap || [[File:Drone Veinseeker Icon.png|32px]] || 2 || 25 ||  || Veinseeker Drone Grade Cap +1 || FishUpgrade12 || 5 || Notice Upgrade Cap ||  ||  ||  || Tier 2 Notice Token || [[File:Tier 2 Notice Token.png|32px]] || 125 || 1.25 || exponential ||  || 
+|-
+| NoticeReward17 || 100x Craft Chance || [[File:100x Craft Chance.png|32px]] || 2 || 15 ||  || 100x Craft Chance +0.1% || FishUpgrade12 || 5 || Notice Upgrade Cap ||  ||  ||  || Tier 2 Notice Token || [[File:Tier 2 Notice Token.png|32px]] || 250 || 1.25 || exponential ||  || 
+|-
+| NoticeReward18 || Star Supergiant Chance || [[File:Star Supergiant Chance.png|32px]] || 2 || 25 ||  || Star Supergiant Chance +0.2% || FishUpgrade12 || 5 || Notice Upgrade Cap ||  ||  ||  || Tier 2 Notice Token || [[File:Tier 2 Notice Token.png|32px]] || 175 || 1.25 || exponential ||  || 
+|-
+| NoticeReward19 || Midas Drone Enhancement || [[File:Drone Midas Icon.png|32px]] || 2 || 1 || Midas Drone Enhancement<br>+0.5% All Star Multi Per Grade<br>Midas Grade Cap: +25 || Midas Drone Grade Cap +25 || FishUpgrade12 || 5 ||  || All Star Multiplier +0.5% || Midas Drone Grade || 1 || Tier 2 Notice Token || [[File:Tier 2 Notice Token.png|32px]] || 3e3 || 1.25 || exponential ||  || 
+|-
+| NoticeReward20 || Freebie Jackpot Chance || [[File:Chance For Freebie Jackpot.png|32px]] || 2 || 25 ||  || Freebie Jackpot Chance +0.1% || FishUpgrade12 || 1 || Notice Upgrade Cap ||  ||  ||  || Tier 2 Notice Token || [[File:Tier 2 Notice Token.png|32px]] || 315 || 1.25 || exponential ||  || 
+|-
+| NoticeReward21 || Tier 1 Notice Upgrade Cap || [[File:Gem Upgrade Cap Increase.png|32px]] || 2 || 5 ||  || Tier 1 Notice Upgrade Cap +1 || FishUpgrade12 || 5 || Notice Upgrade Cap ||  ||  ||  || Tier 2 Notice Token || [[File:Tier 2 Notice Token.png|32px]] || 1500 || 1.5 || exponential ||  || 
+|-
+| NoticeReward22 || Lasagna: Golden Ore Multi || [[File:Lasagna.png|32px]] || 2 || 25 ||  || Lasagna Golden Ore Multiplier +0.15x || FishUpgrade12 || 5 || Notice Upgrade Cap ||  ||  ||  || Tier 2 Notice Token || [[File:Tier 2 Notice Token.png|32px]] || 335 || 1.25 || exponential ||  || 
+|}
+
+== Tributes ==
+{| class="wikitable ve-only" id="tributes"
+! source_id !! legendary_fish !! image !! description !! effect !! per_effect !! per !! per_amt !! resource_1 !! amount_1 !! image_1 !! resource_2 !! amount_2 !! image_2 !! resource_3 !! amount_3 !! image_3 !! resource_4 !! amount_4 !! image_4 !! resource_5 !! amount_5 !! image_5
+|-
+| D1T1 || Rainbow Trout || [[File:Tribute Rank 1.png|32px]] || [[Pets|Leprechaun]] Cap +3<br> Rainbow Floor Multi 1.15x || Leprechaun Pet Cap +3<br>Rainbow Floor Multiplier 1.15x ||  ||  ||  || Aries || 50e6 || [[File:Aries.png|32px]] || Pinnaclite Bar || 5e18 || [[File:Pinnaclite Bar.png|32px]] || Stone Vein || 20e9 || [[File:Stone Vein.png|32px]] || 3 || 15e6 || [[File:Golden Trout.png|32px]] || Gems || 25e3 || [[File:Gem.png|32px]]
+|-
+| D1T2 || Rainbow Trout || [[File:Tribute Rank 2.png|32px]] || [[Pets|Mr Nibbles]] Cap +3<br>All Floor Multis 1.10x || Mr Nibbles Pet Cap +3<br>All Floor Multipliers 1.10x ||  ||  ||  || Virgo || 250e6 || [[File:Virgo.png|32px]] || Guardium Bar || 50e18 || [[File:Guardium Bar.png|32px]] || Virtual Vein || 100e9 || [[File:Virtual Vein.png|32px]] || 3 || 75e6 || [[File:Golden Trout.png|32px]] || Gems || 125e3 || [[File:Gem.png|32px]]
+|-
+| D2T1 || Dune's Eelworm || [[File:Tribute Rank 1.png|32px]] || Golden Void Portal Chance 5%<br>[[Stargazing#Stars|Hercules]] and [[Stargazing#Stars|Draco]] Cap +3 || Golden Void Portal Chance +5%<br>Hercules Cap +3<br>Draco Cap +3 ||  ||  ||  || Leo || 250e6 || [[File:Leo.png|32px]] || Tricerastone Bar || 30e18 || [[File:Tricerastone Bar.png|32px]] || Deepsea Vein || 40e9 || [[File:Deepsea Vein.png|32px]] || 7 || 80e6 || [[File:Scarabshoe Crab.png|32px]] || Gems || 50e3 || [[File:Gem.png|32px]]
+|-
+| D2T2 || Dune's Eelworm || [[File:Tribute Rank 2.png|32px]] || [[Drones#Drone_Suits|Elixir]] Buff Crit Chance +10% (3x duration)<br>Golden Void Portal Multi 1.50x || Elixir Crit Chance +10%<br>Golden Void Portal Multi 1.50x ||  ||  ||  || Capricorn || 1.25e9 || [[File:Capricorn.png|32px]] || Equinine Bar || 300e18 || [[File:Equinine Bar.png|32px]] || Jungle Vein || 200e9 || [[File:Jungle Vein.png|32px]] || 7 || 400e6 || [[File:Scarabshoe Crab.png|32px]] || Gems || 150e3 || [[File:Gem.png|32px]]
+|-
+| D3T1 || Glacial Shellstealer || [[File:Tribute Rank 1.png|32px]] || Gleaming [[Construct#Veins|Vein]] Chance +5%<br>[[Pets|Totem]] Cap +5 || Gleaming Vein Chance +5%<br>Totem Pet Cap +5 ||  ||  ||  || Scorpio || 750e6 || [[File:Scorpio.png|32px]] || Omeletite Bar || 120e18 || [[File:Omeletite Bar.png|32px]] || Beach Vein || 80e9 || [[File:Beach Vein.png|32px]] || 11 || 100e6 || [[File:Auroreel.png|32px]] || Gems || 80e3 || [[File:Gem.png|32px]]
+|-
+| D3T2 || Glacial Shellstealer || [[File:Tribute Rank 2.png|32px]] || Gleaming Vein Multi +10x<br>Void Drone Grade Cap +15 || Gleaming Vein Multiplier +10x<br>Void Drone Grade Cap +15 ||  ||  ||  || Ophiuchus || 3.75e9 || [[File:Ophiuchus.png|32px]] || Rationium Bar || 1.2e21 || [[File:Rationium Bar.png|32px]] || Volcano Vein || 400e9 || [[File:Volcano Vein.png|32px]] || 11 || 500e6 || [[File:Auroreel.png|32px]] || Gems || 300e3 || [[File:Gem.png|32px]]
+|-
+| D4T1 || Megalodon || [[File:Tribute Rank 1.png|32px]] || [[Stargazing#Stars|Cancer]] Cap +10<br>Triple [[Stargazing|Star]] Chance +5%<br>Galactic Floor Multi 1.15x || Cancer Cap +10<br>Star Triple Spawn Chance +5%<br>Galactic Floor Multi 1.15x ||  ||  ||  || Sagittarius || 2e9 || [[File:Sagittarius.png|32px]] || Arcusite Bar || 1e21 || [[File:Arcusite Bar.png|32px]] || Deepsea Vein || 125e9 || [[File:Deepsea Vein.png|32px]] || 15 || 120e6 || [[File:Gem Whale.png|32px]] || Gems || 100e3 || [[File:Gem.png|32px]]
+|-
+| D4T2 || Megalodon || [[File:Tribute Rank 2.png|32px]] || All [[Stargazing|Supernova]] Multis 1.25x<br>[[Stargazing#Super Stars|Super Star]] 10x Chance +5% || All Supernova Multipliers 1.25x<br>Super Star 10x Chance +5% ||  ||  ||  || Cetus || 10e9 || [[File:Cetus.png|32px]] || Palmite Bar || 10e21 || [[File:Palmite Bar.png|32px]] || Valley Vein || 600e9 || [[File:Valley Vein.png|32px]] || 15 || 600e6 || [[File:Gem Whale.png|32px]] || Gems || 400e3 || [[File:Gem.png|32px]]
+|-
+| D5T1 || Radioactive Slug || [[File:Tribute Rank 1.png|32px]] || All Bomb Crit Multis 2.00x<br>[[Workshop|Workshop]] Cap +3 || All Bomb Crit Multipliers 2.00x<br>Workshop Upgrade Cap +3 ||  ||  ||  || Orion || 3e9 || [[File:Orion.png|32px]] || Genevium Bar || 25e21 || [[File:Genevium Bar.png|32px]] || Jurassic Vein || 250e9 || [[File:Jurassic Vein.png|32px]] || 19 || 150e6 || [[File:Wastefish.png|32px]] || Gems || 150e3 || [[File:Gem.png|32px]]
+|-
+| D5T2 || Radioactive Slug || [[File:Tribute Rank 2.png|32px]] || Unlock [[Bombs#tabber-Golden|Golden Plenty Bomb]]! || Unlock Bomb: Golden Plenty =1 ||  ||  ||  || Hercules || 15e9 || [[File:Hercules.png|32px]] || Palmite Bar || 125e21 || [[File:Palmite Bar.png|32px]] || Roman Vein || 1.25e12 || [[File:Roman Vein.png|32px]] || 19 || 600e6 || [[File:Wastefish.png|32px]] || Gems || 500e3 || [[File:Gem.png|32px]]
+|-
+| D6T1 || Cthulhu || [[File:Tribute Rank 1.png|32px]] || All Dock Ticks Reqs -10%<br>Super Shiny Multi +3x || All Dock Tick Requirements -10%<br>Super Shiny Fish Multiplier +3x ||  ||  ||  || Pisces || 4e9 || [[File:Pisces.png|32px]] || Cognite Bar || 125e21 || [[File:Cognite Bar.png|32px]] || Volcano Vein || 400e9 || [[File:Volcano Vein.png|32px]] || 23 || 200e6 || [[File:Wreckshell Pilferer.png|32px]] || Gems || 175e3 || [[File:Gem.png|32px]]
+|-
+| D6T2 || Cthulhu || [[File:Tribute Rank 2.png|32px]] || Unlock +1 Mining [[Drones|Drone]]! || Drone Count +1 ||  ||  ||  || Draco || 20e9 || [[File:Draco.png|32px]] || Equinine Bar || 625e21 || [[File:Equinine Bar.png|32px]] || Warfront Vein || 2e12 || [[File:Warfront Vein.png|32px]] || 23 || 1e9 || [[File:Wreckshell Pilferer.png|32px]] || Gems || 750e3 || [[File:Gem.png|32px]]
+|-
+| D7T1 || Glimmering Geoduck || [[File:Tribute Rank 1.png|32px]] || [[Archaeology|Fragment]] Gain per [[Chests#Relic Chests|Mythic Chest]] Owned +0.25%<br>Polychrome [[Stargazing|Star]] [[Cards|Card]] Multi 1.25x || Polychrome Star Card Multiplier 1.25x || Archaeology Fragment Gain +0.25% || Mythic Chests Owned || 1 || Hercules || 8e9 || [[File:Hercules.png|32px]] || Manhattite Bar || 12.5e27 || [[File:Manhattite Bar.png|32px]] || Neon Vein || 10e12 || [[File:Neon Vein.png|32px]] || 27 || 300e6 || [[File:Arapaim-al.png|32px]] || Gems || 225e3 || [[File:Gem.png|32px]]
+|-
+| D7T2 || Glimmering Geoduck || [[File:Tribute Rank 2.png|32px]] || Unlock [[Bombs#tabber-Golden_4|Golden Gem Bomb]]!<br>Polychrome Ore [[Cards|Card]] Multi 1.30x || Unlock Bomb: Golden Gem =1<br>Polychrome Ore Card Multiplier 1.30x ||  ||  ||  || Cetus || 35e9 || [[File:Cetus.png|32px]] || Ransomite Bar || 125e27 || [[File:Ransomite Bar.png|32px]] || Neon Vein || 50e12 || [[File:Neon Vein.png|32px]] || 27 || 1.5e9 || [[File:Arapaim-al.png|32px]] || Gems || 1.1e6 || [[File:Gem.png|32px]]
+|-
+| D8T1 || Laviathan || [[File:Tribute Rank 1.png|32px]] || Unlock Infernal Ore and Bar [[Cards|Cards]]! || Unlock Infernal Ore Cards =1<br>Unlock Infernal Bar Cards =1 ||  ||  ||  || Aries || 16e9 || [[File:Aries.png|32px]] || Demonite Bar || 66e27 || [[File:Demonite Bar.png|32px]] || Magma Vein || 60e12 || [[File:Magma Vein.png|32px]] || 31 || 666e6 || [[File:Basalturtle.png|32px]] || Gems || 266e3 || [[File:Gem.png|32px]]
+|-
+| D8T2 || Laviathan || [[File:Tribute Rank 2.png|32px]] || Unlock Infernal Fish and Legendary Fish [[Cards|Cards]]! || Unlock Infernal Fish Cards =1<br>Unlock Infernal Legendary Fish Cards =1 ||  ||  ||  || Aries || 66e9 || [[File:Aries.png|32px]] || Infernite Bar || 666e27 || [[File:Infernite Bar.png|32px]] || Volcano Vein || 160e12 || [[File:Volcano Vein.png|32px]] || 31 || 6.66e9 || [[File:Basalturtle.png|32px]] || Gems || 1.26e6 || [[File:Gem.png|32px]]
+|-
+| D9T1 || Storm Serpent || [[File:Tribute Rank 1.png|32px]] || Unlock [[Bombs#tabber-Golden_2|Golden Exp Bomb]]<br> [[Pets|Crab]] Pet Cap + 5<br>Lootbug Banked Cap + 10 || Unlock Bomb: Golden Exp =1<br>Crab Pet Cap +5<br>Lootbug Bank Cap +10 ||  ||  ||  || Phoenix || 40e9 || [[File:Phoenix.png|32px]] || Omeletite Bar || 75e30 || [[File:Omeletite Bar.png|32px]] || Valley Vein || 250e12 || [[File:Valley Vein.png|32px]] || 35 || 999e6 || [[File:Lunar Sunfish.png|32px]] || Gems || 275e3 || [[File:Gem.png|32px]]
+|-
+| D9T2 || Storm Serpent || [[File:Tribute Rank 2.png|32px]] || Unlock [[Items#GoldenEyeOfNewt|Golden Eye of Newt]]<br>[[Stargazing#Stars|Cetus]] Star Cap + 10<br>Lootbug Loot Multi 1.20x<span> || Unlock Item: Golden Eye of Newt =1<br>Cetus Cap +10<br>Lootbug Loot Multiplier 1.20x ||  ||  ||  || Orion || 150e9 || [[File:Orion.png|32px]] || Tricerastone Bar || 755e30 || [[File:Tricerastone Bar.png|32px]] || Warfront Vein || 700e12 || [[File:Warfront Vein.png|32px]] || 35 || 9.99e9 || [[File:Lunar Sunfish.png|32px]] || Gems || 1.38e6 || [[File:Gem.png|32px]]
+|-
+| D10T1 || Melting Gibbous || [[File:Tribute Rank 1.png|32px]] || All Star Multi 1.20x<br>Rainbow Portal Chance +2%<br>Notice Upgrade Cap +5 || All Star Multiplier 1.20x<br>Rainbow Void Portal Chance +2%<br>Notice Upgrade Cap +5 ||  ||  ||  || Draco || 5e12 || [[File:Draco.png|32px]] || Teatimium Bar || 2e30 || [[File:Teatimium Bar.png|32px]] || Wonderland Vein || 425e12 || [[File:Wonderland Vein.png|32px]] || 39 || 40e9 || [[File:Planetary Jellyfish.png|32px]] || Gems || 650e3 || [[File:Gem.png|32px]]
+|-
+| D10T2 || Melting Gibbous || [[File:Tribute Rank 2.png|32px]] || Pet Quest Cap +1<br>Unlock [[Items#GoldenLootbugLantern|Golden Lootbug Lantern]]<br>Golden Frog Chance +1% || Pet Quest Cap +1<br>Unlock Item: Golden Lootbug Lantern =1<br>Golden Frog Chance +1% ||  ||  ||  || Hercules || 50e12 || [[File:Hercules.png|32px]] || Anchorium Bar || 25e30 || [[File:Anchorium Bar.png|32px]] || Pirate Vein || 1.25e15 || [[File:Pirate Vein.png|32px]] || 39 || 140e9 || [[File:Planetary Jellyfish.png|32px]] || Gems || 1.65e6 || [[File:Gem.png|32px]]
+|-
+| D11T1 || Blackened Basker || [[File:Tribute Rank 1.png|32px]] || All Drone Grade Caps +5<br>Radiant Super Star Chance +2%<br>Unlock [[Items#GoldenHamburger|Golden Hamburger]] || All Drone Grade Caps +5<br>Super Star Radiant Chance +2%<br>Unlock Item: Golden Hamburger =1 ||  ||  ||  || Hercules || 8e12 || [[File:Hercules.png|32px]] || Djinnium Bar || 8e30 || [[File:Djinnium Bar.png|32px]] || Arabian Vein || 950e12 || [[File:Arabian Vein.png|32px]] || 43 || 100e9 || [[File:Dark Matter Blackdragon.png|32px]] || Gems || 850e3 || [[File:Gem.png|32px]]
+|-
+| D11T2 || Blackened Basker || [[File:Tribute Rank 2.png|32px]] || Unlock +1 Mining Drone!<br>Radiant Star Chance +2% || Drone Count +1<br>Star Radiant Chance +2% ||  ||  ||  || Phoenix || 95e12 || [[File:Phoenix.png|32px]] || Turbanite Bar || 250e30 || [[File:Turbanite Bar.png|32px]] || Arabian Vein || 4e15 || [[File:Arabian Vein.png|32px]] || 43 || 250e9 || [[File:Dark Matter Blackdragon.png|32px]] || Gems || 2.45e6 || [[File:Gem.png|32px]]
+|}
+
+== Notice Difficulties ==
+{| class="wikitable ve-only" id="notice_difficulties"
+! source_id !! name !! base_cost !! base_cost_cap !! base_tokens !! base_item_count
+|-
+| Easy Fishing Notice || Easy || 10 || 2.5e5 || 10 || 0
+|-
+| Medium Fishing Notice || Medium || 14 || 5e5 || 30 || 1
+|-
+| Hard Fishing Notice || Hard || 29 || 7.5e5 || 35 || 2
+|-
+| Expert Fishing Notice || Expert || 52 || 1e6 || 100 || 4
+|}
+
+{{#invoke:Fishing|parse}}

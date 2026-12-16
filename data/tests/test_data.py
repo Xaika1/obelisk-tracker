@@ -66,6 +66,50 @@ class CollectTest(unittest.TestCase):
         self.assertEqual(game['source']['license'], 'CC BY-NC-SA 4.0')
 
 
+class ProgressTest(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.schema = load(os.path.join(ROOT, 'web', 'data', 'exportstats.schema.json'))
+        cls.game = load(os.path.join(ROOT, 'web', 'data', 'game.json'))
+        cls.fixture = collect.collect(os.path.join(HERE, 'wiki'), cls.schema)
+
+    def test_every_array_covered_or_skipped(self):
+        arrays = {k for k, v in self.schema['fields'].items() if v['kind'] == 'levels'}
+        for data in (self.game, self.fixture):
+            covered = [s['array'] for s in data['progress']['sections']]
+            skipped = set(data['progress']['skipped'])
+            self.assertEqual(len(covered), len(set(covered)))
+            self.assertFalse(set(covered) & skipped)
+            self.assertEqual(set(covered) | skipped, arrays)
+
+    def test_items_inside_arrays(self):
+        for section in self.game['progress']['sections']:
+            length = self.schema['fields'][section['array']]['length']
+            indices = [i['index'] for i in section['items']]
+            self.assertEqual(len(indices), len(set(indices)), section['id'])
+            self.assertTrue(all(0 <= i < length for i in indices), section['id'])
+            self.assertTrue(all(i['name'] for i in section['items']), section['id'])
+
+    def test_known_mappings(self):
+        by = {s['id']: s for s in self.fixture['progress']['sections']}
+        challenges = by['challenges']['items']
+        self.assertEqual(len(challenges), 52)
+        self.assertEqual(challenges[0]['name'], 'Bar Upgrade Costs')
+        self.assertEqual([c['tier'] for c in challenges].count('divine'), 25)
+        workshop = {i['index']: i for i in by['workshop']['items']}
+        self.assertEqual(workshop[18]['name'], 'Morph Chance')
+        self.assertEqual(workshop[18]['world'], 3)
+        self.assertTrue(by['workshop']['grows'])
+        self.assertEqual(by['fishcards']['items'][0]['name'], 'Guppy')
+        self.assertEqual(by['pets']['items'][8]['name'], 'Happy-Bot')
+        self.assertEqual(by['petquestskins']['items'][0]['name'], 'Steel Scuttler')
+
+    def test_missing_pages_give_empty_sections(self):
+        import tempfile
+        with tempfile.TemporaryDirectory() as root:
+            self.assertEqual(collect.progress.build(root, self.schema)['sections'], [])
+
+
 class SynthTest(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
@@ -93,6 +137,15 @@ class SynthTest(unittest.TestCase):
                 if level:
                     self.assertLessEqual(int(s['obeliskreq'] or 0), stats['obelisk_level'], name)
                     self.assertLessEqual(level, int(s['base_cap']), name)
+            for section in self.game['progress']['sections']:
+                for item in section['items']:
+                    level = stats[section['array']][item['index']]
+                    if level and item.get('obelisk'):
+                        self.assertLessEqual(item['obelisk'], stats['obelisk_level'], (name, item['name']))
+                    if level and item.get('world'):
+                        self.assertLessEqual(item['world'], top, (name, item['name']))
+                    if level and 'cap' in item and not section['grows']:
+                        self.assertLessEqual(level, item['cap'], (name, item['name']))
 
     def test_committed_fixtures_up_to_date(self):
         folder = os.path.join(DATA, 'fixtures', 'exports')
@@ -108,6 +161,17 @@ class RealExportTest(unittest.TestCase):
         self.assertTrue(files)
         for f in files:
             self.assertEqual(schema.check(spec, load(os.path.join(REAL_EXPORTS, f))), [], f)
+
+    def test_real_levels_within_fixed_caps(self):
+        game = load(os.path.join(ROOT, 'web', 'data', 'game.json'))
+        for f in [f for f in os.listdir(REAL_EXPORTS) if f.endswith('.json')]:
+            stats = load(os.path.join(REAL_EXPORTS, f))['stats']
+            for section in game['progress']['sections']:
+                if section['grows']:
+                    continue
+                for item in section['items']:
+                    if 'cap' in item:
+                        self.assertLessEqual(stats[section['array']][item['index']], item['cap'], (f, section['id'], item['name']))
 
 
 if __name__ == '__main__':

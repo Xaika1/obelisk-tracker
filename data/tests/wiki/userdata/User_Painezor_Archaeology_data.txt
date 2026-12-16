@@ -1,0 +1,299 @@
+__NOINDEX__
+{{VEOnly}}
+
+== Arch Blocks ==
+{| class="wikitable ve-only" id="arch_blocks"
+! source_id !! json_index !! image !! card_image !! tier !! rarity !! min_stage !! min_ascension !! base_health !! base_xp !! base_armor !! base_fragments
+|-
+| T1Dirt || 0 || [[File:Archaeology Tier 1 Dirt.png|32px]] || [[File:ArchCard0 - T1 Dirt.png|32px]] || 1 || Dirt || 1 || 0 || 100 || 0.05 ||  || 
+|-
+| T2Dirt || 1 || [[File:Archaeology Tier 2 Dirt.png|32px]] || [[File:ArchCard1 - T2 Dirt.png|32px]] || 2 || Dirt || 12 || 0 || 300 || 0.15 ||  || 
+|-
+| T3Dirt || 2 || [[File:Archaeology Tier 3 Dirt.png|32px]] || [[File:ArchCard2 - T3 Dirt.png|32px]] || 3 || Dirt || 24 || 0 || 900 || 0.45 ||  || 
+|-
+| T4Dirt || 21 || [[File:Archaeology Tier 4 Dirt.png|32px]] || [[File:ArchCard21 - T4 Dirt.png|32px]] || 4 || Dirt || 81 || 2 || 2700 || 1.35 ||  || 
+|-
+| T1Common || 3 || [[File:Archaeology Tier 1 Common.png|32px]] || [[File:ArchCard3 - T1 Common.png|32px]] || 1 || Common || 1 || 0 || 250 || 0.15 || 5 || 0.01
+|-
+| T2Common || 4 || [[File:Archaeology Tier 2 Common.png|32px]] || [[File:ArchCard4 - T2 Common.png|32px]] || 2 || Common || 18 || 0 || 750 || 0.45 || 8.25 || 0.02
+|-
+| T3Common || 5 || [[File:Archaeology Tier 3 Common.png|32px]] || [[File:ArchCard5 - T3 Common.png|32px]] || 3 || Common || 30 || 0 || 2250 || 1.35 || 13.61 || 0.04
+|-
+| T4Common || 22 || [[File:Archaeology Tier 4 Common.png|32px]] || [[File:ArchCard22 - T4 Common.png|32px]] || 4 || Common || 96 || 2 || 6750 || 4.05 || 22.46 || 0.08
+|-
+| T1Rare || 6 || [[File:Archaeology Tier 1 Rare.png|32px]] || [[File:ArchCard6 - T1 Rare.png|32px]] || 1 || Rare || 3 || 0 || 550 || 0.35 || 12 || 0.01
+|-
+| T2Rare || 7 || [[File:Archaeology Tier 2 Rare.png|32px]] || [[File:ArchCard7 - T2 Rare.png|32px]] || 2 || Rare || 26 || 0 || 1650 || 1.05 || 19.8 || 0.02
+|-
+| T3Rare || 8 || [[File:Archaeology Tier 3 Rare.png|32px]] || [[File:ArchCard8 - T3 Rare.png|32px]] || 3 || Rare || 36 || 0 || 4950 || 3.15 || 32.67 || 0.04
+|-
+| T4Rare || 23 || [[File:Archaeology Tier 4 Rare.png|32px]] || [[File:ArchCard23 - T4 Rare.png|32px]] || 4 || Rare || 111 || 2 || 14850 || 9.45 || 53.91 || 0.08
+|-
+| T1Epic || 9 || [[File:Archaeology Tier 1 Epic.png|32px]] || [[File:ArchCard9 - T1 Epic.png|32px]] || 1 || Epic || 6 || 0 || 1150 || 1 || 25 || 0.01
+|-
+| T2Epic || 10 || [[File:Archaeology Tier 2 Epic.png|32px]] || [[File:ArchCard10 - T2 Epic.png|32px]] || 2 || Epic || 30 || 0 || 3450 || 3 || 41.25 || 0.02
+|-
+| T3Epic || 11 || [[File:Archaeology Tier 3 Epic.png|32px]] || [[File:ArchCard11 - T3 Epic.png|32px]] || 3 || Epic || 42 || 0 || 10350 || 9 || 68.06 || 0.04
+|-
+| T4Epic || 24 || [[File:Archaeology Tier 4 Epic.png|32px]] || [[File:ArchCard24 - T4 Epic.png|32px]] || 4 || Epic || 126 || 2 || 31050 || 27 || 112.3 || 0.08
+|-
+| T1Legendary || 12 || [[File:Archaeology Tier 1 Legendary.png|32px]] || [[File:ArchCard12 - T1 Legendary.png|32px]] || 1 || Legendary || 12 || 0 || 1950 || 3.5 || 50 || 0.01
+|-
+| T2Legendary || 13 || [[File:Archaeology Tier 2 Legendary.png|32px]] || [[File:ArchCard13 - T2 Legendary.png|32px]] || 2 || Legendary || 32 || 0 || 5850 || 10.5 || 82.5 || 0.02
+|-
+| T3Legendary || 14 || [[File:Archaeology Tier 3 Legendary.png|32px]] || [[File:ArchCard14 - T3 Legendary.png|32px]] || 3 || Legendary || 45 || 0 || 17550 || 31.5 || 136.12 || 0.04
+|-
+| T4Legendary || 25 || [[File:Archaeology Tier 4 Legendary.png|32px]] || [[File:ArchCard25 - T4 Legendary.png|32px]] || 4 || Legendary || 136 || 2 || 52650 || 94.5 || 224.61 || 0.08
+|-
+| T1Mythic || 15 || [[File:Archaeology Tier 1 Mythic.png|32px]] || [[File:ArchCard15 - T1 Mythic.png|32px]] || 1 || Mythic || 20 || 0 || 3500 || 7.5 || 150 || 0.01
+|-
+| T2Mythic || 16 || [[File:Archaeology Tier 2 Mythic.png|32px]] || [[File:ArchCard16 - T2 Mythic.png|32px]] || 2 || Mythic || 35 || 0 || 10500 || 22.5 || 247.5 || 0.02
+|-
+| T3Mythic || 17 || [[File:Archaeology Tier 3 Mythic.png|32px]] || [[File:ArchCard17 - T3 Mythic.png|32px]] || 3 || Mythic || 50 || 0 || 31500 || 67.5 || 408.37 || 0.04
+|-
+| T4Mythic || 26 || [[File:Archaeology Tier 4 Mythic.png|32px]] || [[File:ArchCard26 - T4 Mythic.png|32px]] || 4 || Mythic || 141 || 2 || 94500 || 202.5 || 673.82 || 0.08
+|-
+| T1Divine || 18 || [[File:Archaeology Tier 1 Divine.png|32px]] || [[File:ArchCard18 - T1 Divine.png|32px]] || 1 || Divine || 50 || 1 || 25000 || 20 || 300 || 0.01
+|-
+| T2Divine || 19 || [[File:Archaeology Tier 2 Divine.png|32px]] || [[File:ArchCard19 - T2 Divine.png|32px]] || 2 || Divine || 75 || 1 || 75000 || 60 || 495 || 0.02
+|-
+| T3Divine || 20 || [[File:Archaeology Tier 3 Divine.png|32px]] || [[File:ArchCard20 - T3 Divine.png|32px]] || 3 || Divine || 100 || 1 || 225000 || 180 || 816.75 || 0.04
+|-
+| T4Divine || 27 || [[File:Archaeology Tier 4 Divine.png|32px]] || [[File:ArchCard27 - T4 Divine.png|32px]] || 4 || Divine || 150 || 2 || 675000 || 540 || 1347.64 || 0.08
+|}
+
+== Arch Skills ==
+{| class="wikitable ve-only" id="arch_skills"
+! source_id !! image !! base_cap !! effect !! unlock_criteria_id !! unlock_criterion
+|-
+| Strength || [[File:Archaeology Strength.png|32px]] || 50 || Flat Damage +1<br>Damage +1.00%<br>Crit Damage +3% ||  || 
+|-
+| Agility || [[File:Archaeology Agility.png|32px]] || 50 || Max Stamina +5<br>Crit Chance +1%<br>Speed Mod Chance +0.20% ||  || 
+|-
+| Perception || [[File:Archaeology Perception.png|32px]] || 25 || Fragment Gain +4%<br>Loot Mod Chance +0.30%<br>Armor Penetration +2 ||  || 
+|-
+| Intellect || [[File:Archaeology Intellect.png|32px]] || 25 || Experience Gain +5%<br>Exp Mod Chance +0.30%<br>Armor Penetration +3% ||  || 
+|-
+| Luck || [[File:Archaeology Luck.png|32px]] || 25 || Crit Chance +2%<br>All Mod Chances +0.20%<br>Gold Crosshair Ch. +0.50% ||  || 
+|-
+| Divinity || [[File:Archaeology Divinity.png|32px]] || 10 || Flat Damage +2<br>Super Crit Chance +2%<br>Crosshair Auto-Tap +2% || Archaeology Ascension || 1
+|-
+| Corruption || [[File:Archaeology Corruption.png|32px]] || 10 || Damage +6%<br>Max Stamina -3%<br>All Mod Multis +1% || Archaeology Ascension || 2
+|}
+
+== Arch Abilities ==
+{| class="wikitable ve-only" id="arch_abilities"
+! source_id !! image !! base_hits !! base_cooldown !! effect !! on_cast_effect
+|-
+| Enrage || [[File:Archaeology Ability Enrage.png|32px]] || 5 || 60 || Damage +20%<br>Crit Damage +100% || 
+|-
+| Flurry || [[File:Archaeology Ability Flurry.png|32px]] || 10 || 120 || Attack Speed +100% || Stamina +5
+|-
+| Quake || [[File:Archaeology Ability Quake.png|32px]] || 5 || 180 || Deal 20% Damage To All Blocks || 
+|}
+
+== Arch Upgrades ==
+{| class="wikitable ve-only" id="arch_upgrades"
+! source_id !! image !! ascension !! base_cap !! effect !! unlock_criteria_id !! unlock_criterion !! cost_object !! cost_base !! cost_scaling !! cost_scaling_type !! cost_image !! cost_override !! cost_object_override !! cost_image_override
+|-
+| ArchUpgrade0 || [[File:Archaeology Max Stamina.png|32px]] || 0 || 50 || Max Stamina, Stamina Mod Chance: +2/+0.05% || Archaeology Ascension || 0 || Gems || 300 || 1.05 || exponential || [[File:Gem.png|32px]] ||  ||  || 
+|-
+| ArchUpgrade1 || [[File:Archaeology Exp Gain.png|32px]] || 0 || 25 || Archaeology Exp Gain, Exp Mod Chance: +5%/+0.05% || Archaeology Ascension || 0 || Gems || 400 || 1.05 || exponential || [[File:Gem.png|32px]] ||  ||  || 
+|-
+| ArchUpgrade2 || [[File:Archaeology Fragment Gain.png|32px]] || 0 || 25 || Fragment Gain, Loot Mod Chance: +2%/+0.05% || Archaeology Ascension || 0 || Gems || 500 || 1.05 || exponential || [[File:Gem.png|32px]] ||  ||  || 
+|-
+| ArchUpgrade3 || [[File:Archaeology Ability Enrage.png|32px]] || 0 || 3 || Unlock New Ability: +1 || Archaeology Ascension || 0 || Common Fragment || 0.10 || 1 || exponential || [[File:Common Fragment.png|32px]] || 2=0.75, 3=1.5 || 2=Rare Fragment, 3=Epic Fragment || 2=File:Rare Fragment.png, 3=File:Epic Fragment.png
+|-
+| ArchUpgrade4 || [[File:Archaeology Flat Damage.png|32px]] || 0 || 25 || Flat Damage: +1 || Archaeology Ascension || 0 || Common || 0.5 || 1.2 || exponential || [[File:Common Fragment.png|32px]] ||  ||  || 
+|-
+| ArchUpgrade5 || [[File:Archaeology Armor Penetration.png|32px]] || 0 || 25 || Armor Penetration: +1 || Archaeology Ascension<br>Archaeology Highest Stage || 0<br>2 || Common || 0.75 || 1.2 || exponential || [[File:Common Fragment.png|32px]] ||  ||  || 
+|-
+| ArchUpgrade6 || [[File:Archaeology Exp Gain.png|32px]] || 0 || 25 || Archaeology Exp Gain: +2% || Archaeology Ascension<br>Archaeology Highest Stage || 0<br>3 || Common || 1 || 1.2 || exponential || [[File:Common Fragment.png|32px]] ||  ||  || 
+|-
+| ArchUpgrade7 || [[File:Archaeology Crit Damage.png|32px]] || 0 || 25 || Crit Chance, Crit Damage: +0.25%/+1% || Archaeology Ascension<br>Archaeology Highest Stage || 0<br>4 || Common || 2 || 1.2 || exponential || [[File:Common Fragment.png|32px]] ||  ||  || 
+|-
+| ArchUpgrade8 || [[File:Archaeology Stamina Mod Chance.png|32px]] || 0 || 20 || Max Stamina, Stamina Mod Chance: +2/+0.05% || Archaeology Ascension<br>Archaeology Highest Stage || 0<br>5 || Rare || 2 || 1.2 || exponential || [[File:Rare Fragment.png|32px]] ||  ||  || 
+|-
+| ArchUpgrade9 || [[File:Archaeology Flat Damage.png|32px]] || 0 || 20 || Flat Damage: +2 || Archaeology Ascension<br>Archaeology Highest Stage || 0<br>6 || Rare || 3 || 1.2 || exponential || [[File:Rare Fragment.png|32px]] ||  ||  || 
+|-
+| ArchUpgrade10 || [[File:Archaeology Loot Mod Gain.png|32px]] || 0 || 10 || Loot Mod Gain Multiplier: +0.30x || Archaeology Ascension<br>Archaeology Highest Stage || 0<br>6 || Rare || 4.5 || 1.2 || exponential || [[File:Rare Fragment.png|32px]] ||  ||  || 
+|-
+| ArchUpgrade11 || [[File:Archaeology Ability Enrage.png|32px]] || 0 || 15 || Enrage Damage/Crit Damage, Enrage Cooldown: +2%/-1s || Archaeology Ascension<br>Archaeology Highest Stage || 0<br>7 || Rare || 6 || 1.2 || exponential || [[File:Rare Fragment.png|32px]] ||  ||  || 
+|-
+| ArchUpgrade12 || [[File:Archaeology Super Crit Chance.png|32px]] || 0 || 25 || Flat Damage, Super Crit Chance: +2/+0.35% || Archaeology Ascension<br>Archaeology Highest Stage || 0<br>9 || Epic || 3.5 || 1.2 || exponential || [[File:Epic Fragment.png|32px]] ||  ||  || 
+|-
+| ArchUpgrade13 || [[File:Archaeology Exp and Fragment Gain.png|32px]] || 0 || 20 || Archaeology Exp Gain, Fragment Gain: +3%/+2% || Archaeology Ascension<br>Archaeology Highest Stage || 0<br>10 || Epic || 5 || 1.2 || exponential || [[File:Epic Fragment.png|32px]] ||  ||  || 
+|-
+| ArchUpgrade14 || [[File:Archaeology Ability Flurry.png|32px]] || 0 || 10 || Flurry Stamina Gain, Flurry Cooldown: +1/-1s || Archaeology Ascension<br>Archaeology Highest Stage || 0<br>11 || Epic || 7.5 || 1.2 || exponential || [[File:Epic Fragment.png|32px]] ||  ||  || 
+|-
+| ArchUpgrade15 || [[File:Archaeology Stamina Mod Gain.png|32px]] || 0 || 5 || Max Stamina, Stamina Mod Gain: +4/+1 || Archaeology Ascension<br>Archaeology Highest Stage || 0<br>12 || Epic || 25 || 1.2 || exponential || [[File:Epic Fragment.png|32px]] ||  ||  || 
+|-
+| ArchUpgrade16 || [[File:Archaeology Strength.png|32px]] || 0 || 5 || Strength Skill Buff: Flat Damage, Damage: +0.2/+0.1% || Archaeology Ascension<br>Archaeology Highest Stage || 0<br>13 || Common || 100 || 1.2 || exponential || [[File:Common Fragment.png|32px]] ||  ||  || 
+|-
+| ArchUpgrade17 || [[File:Archaeology Agility.png|32px]] || 0 || 5 || Agility Skill Buff: Max Stamina, Mod Ch.: +1/+0.02% || Archaeology Ascension<br>Archaeology Highest Stage || 0<br>15 || Rare || 50 || 1.2 || exponential || [[File:Rare Fragment.png|32px]] ||  ||  || 
+|-
+| ArchUpgrade18 || [[File:Archaeology Exp and Stamina.png|32px]] || 0 || 15 || Archaelogy Exp Gain, Maximum Stamina: +5%/+1% || Archaeology Ascension<br>Archaeology Highest Stage || 0<br>17 || Legendary || 7 || 1.2 || exponential || [[File:Legendary Fragment.png|32px]] ||  ||  || 
+|-
+| ArchUpgrade19 || [[File:Archaeology Armor Penetration Mult.png|32px]] || 0 || 10 || Armor Penetration, Ability Cooldown: +2%/-1s || Archaeology Ascension<br>Archaeology Highest Stage || 0<br>18 || Legendary || 9 || 1.2 || exponential || [[File:Legendary Fragment.png|32px]] ||  ||  || 
+|-
+| ArchUpgrade20 || [[File:Archaeology Super Crit Damage.png|32px]] || 0 || 20 || Crit Damage, Super Crit Damage: +2%/+2% || Archaeology Ascension<br>Archaeology Highest Stage || 0<br>20 || Legendary || 12 || 1.2 || exponential || [[File:Legendary Fragment.png|32px]] ||  ||  || 
+|-
+| ArchUpgrade21 || [[File:Archaeology Ability Quake.png|32px]] || 0 || 10 || Quake Attacks, Quake Cooldown: +1/-2s || Archaeology Ascension<br>Archaeology Highest Stage || 0<br>20 || Legendary || 15 || 1.2 || exponential || [[File:Legendary Fragment.png|32px]] ||  ||  || 
+|-
+| ArchUpgrade22 || [[File:Archaeology Perception.png|32px]] || 0 || 5 || Perception Skill Buff: Mod Ch., Armor Pen: +0.01%/+1 || Archaeology Ascension<br>Archaeology Highest Stage || 0<br>22 || Rare || 150 || 1.2 || exponential || [[File:Rare Fragment.png|32px]] ||  ||  || 
+|-
+| ArchUpgrade23 || [[File:Archaeology Intellect.png|32px]] || 0 || 5 || Intellect Skill Buff: Exp Gain, Mod Ch.: +1%/+0.01% || Archaeology Ascension<br>Archaeology Highest Stage || 0<br>24 || Epic || 125 || 1.2 || exponential || [[File:Epic Fragment.png|32px]] ||  ||  || 
+|-
+| ArchUpgrade24 || [[File:Archaeology Damage Mult.png|32px]] || 0 || 20 || Damage, Armor Penetration: +2%/+3 || Archaeology Ascension<br>Archaeology Highest Stage || 0<br>26 || Mythic || 6 || 1.2 || exponential || [[File:Mythic Fragment.png|32px]] ||  ||  || 
+|-
+| ArchUpgrade25 || [[File:Archaeology Ultra Crit Chance.png|32px]] || 0 || 20 || Super / Ultra Crit Chance: +0.35%/+1% || Archaeology Ascension<br>Archaeology Highest Stage || 0<br>28 || Mythic || 10 || 1.2 || exponential || [[File:Mythic Fragment.png|32px]] ||  ||  || 
+|-
+| ArchUpgrade26 || [[File:Archaeology Exp Mod Chance.png|32px]] || 0 || 20 || EXP Mod Gain/ Chance: +0.10x/0.10% || Archaeology Ascension<br>Archaeology Highest Stage || 0<br>30 || Mythic || 15 || 1.2 || exponential || [[File:Mythic Fragment.png|32px]] ||  ||  || 
+|-
+| ArchUpgrade27 || [[File:Archaeology Ability Instacharge.png|32px]] || 0 || 20 || Ability Instacharge/Max Stamina: +0.30%/+4 || Archaeology Ascension<br>Archaeology Highest Stage || 0<br>32 || Mythic || 20 || 1.2 || exponential || [[File:Mythic Fragment.png|32px]] ||  ||  || 
+|-
+| ArchUpgrade28 || [[File:Poly Shard.png|32px]] || 0 || 1 || Polychrome Archaeology Card Bonus: +15% || Archaeology Ascension<br>Archaeology Highest Stage || 0<br>34 || Common || 10000 || 1.2 || exponential || [[File:Common Fragment.png|32px]] ||  ||  || 
+|-
+| ArchUpgrade29 || [[File:Archaeology Fragment Gain.png|32px]] || 0 || 1 || Fragment Gain: 1.25x || Archaeology Ascension<br>Archaeology Highest Stage || 0<br>36 || Rare || 9000 || 1.2 || exponential || [[File:Rare Fragment.png|32px]] ||  ||  || 
+|-
+| ArchUpgrade30 || [[File:Archaeology Stamina Mod Gain.png|32px]] || 0 || 1 || Stamina Mod Gain: +2 || Archaeology Ascension<br>Archaeology Highest Stage || 0<br>38 || Epic || 8000 || 1.2 || exponential || [[File:Epic Fragment.png|32px]] ||  ||  || 
+|-
+| ArchUpgrade31 || [[File:Archaeology All Mod Chance.png|32px]] || 0 || 1 || All Mod Chances: +1.50% || Archaeology Ascension<br>Archaeology Highest Stage || 0<br>40 || Legendary || 7000 || 1.2 || exponential || [[File:Legendary Fragment.png|32px]] ||  ||  || 
+|-
+| ArchUpgrade32 || [[File:Archaeology Exp and Stat Cap.png|32px]] || 0 || 1 || Exp Gain / All Stat Point Caps: 2.00x / +5 || Archaeology Ascension<br>Archaeology Highest Stage || 0<br>42 || Mythic || 5000 || 1.2 || exponential || [[File:Mythic Fragment.png|32px]] ||  ||  || 
+|-
+| ArchUpgrade33 || [[File:Archaeology Extra Stat Point.png|32px]] || 1 || 5 || Stat Points: +1 || Archaeology Ascension<br>Archaeology Highest Stage || 1<br>4 || Common || 7.25 || 2 || exponential || [[File:Common Fragment.png|32px]] ||  ||  || 
+|-
+| ArchUpgrade34 || [[File:Archaeology Crosshair Fairy Unlock.png|32px]] || 1 || 15 || [Unlock Crosshair Fairies], Armor Penetration: +3 || Archaeology Ascension<br>Archaeology Highest Stage || 1<br>7 || Rare || 37.5 || 1.35 || exponential || [[File:Rare Fragment.png|32px]] ||  ||  || 
+|-
+| ArchUpgrade35 || [[File:Archaeology All Mod Chance.png|32px]] || 1 || 30 || All Mod Chances: +0.02% || Archaeology Ascension<br>Archaeology Highest Stage || 1<br>12 || Epic || 175 || 1.2 || exponential || [[File:Epic Fragment.png|32px]] ||  ||  || 
+|-
+| ArchUpgrade36 || [[File:Archaeology Ability Enrage.png|32px]] || 1 || 5 || Flat Damage, Enrage Cooldown: +3, -1 || Archaeology Ascension<br>Archaeology Highest Stage || 1<br>21 || Legendary || 225 || 1.2 || exponential || [[File:Legendary Fragment.png|32px]] ||  ||  || 
+|-
+| ArchUpgrade37 || [[File:Archaeology Ultra Crit Damage.png|32px]] || 1 || 20 || Ultra Crit Damage, Stamina Mod Chance: +2%, +0.03% || Archaeology Ascension<br>Archaeology Highest Stage || 1<br>33 || Mythic || 175 || 1.2 || exponential || [[File:Mythic Fragment.png|32px]] ||  ||  || 
+|-
+| ArchUpgrade38 || [[File:Archaeology Strength Skill Buff.png|32px]] || 1 || 1 || Strength Skill Buff: Damage, Crit Damage: +1%, +1% || Archaeology Ascension<br>Archaeology Highest Stage || 1<br>50 || Divine || 10 || 1.2 || exponential || [[File:Divine Fragment.png|32px]] ||  ||  || 
+|-
+| ArchUpgrade39 || [[File:Archaeology Golden Crosshair Chance.png|32px]] || 1 || 5 || Gold Crosshair Chance, Crosshair Auto-Tap Chance: +1%, +1% || Archaeology Ascension<br>Archaeology Highest Stage || 1<br>55 || Divine || 7.5 || 1.2 || exponential || [[File:Divine Fragment.png|32px]] ||  ||  || 
+|-
+| ArchUpgrade40 || [[File:Archaeology Crit Damage.png|32px]] || 1 || 5 || Flat Damage, Ultra Crit Chance: +3, +0.50% || Archaeology Ascension<br>Archaeology Highest Stage || 1<br>60 || Divine || 12.5 || 1.2 || exponential || [[File:Divine Fragment.png|32px]] ||  ||  || 
+|-
+| ArchUpgrade41 || [[File:Archaeology Ability Instacharge.png|32px]] || 1 || 25 || Ability Instacharge, Stamina Mod Chance: +0.10%, +0.10% || Archaeology Ascension<br>Archaeology Highest Stage || 1<br>65 || Divine || 25 || 1.2 || exponential || [[File:Divine Fragment.png|32px]] ||  ||  || 
+|-
+| ArchUpgrade42 || [[File:Archaeology Flat Damage.png|32px]] || 1 || 5 || Damage, Archaeology Exp Gain: +10%, +10% || Archaeology Ascension<br>Archaeology Highest Stage || 1<br>70 || Divine || 250 || 2 || exponential || [[File:Divine Fragment.png|32px]] ||  ||  || 
+|-
+| ArchUpgrade43 || [[File:Archaeology Super Crit Damage.png|32px]] || 1 || 40 || Super Crit Damage, Exp Mod Gain: +0.50%, +2% || Archaeology Ascension<br>Archaeology Highest Stage || 1<br>85 || Legendary || 375 || 1.2 || exponential || [[File:Legendary Fragment.png|32px]] ||  ||  || 
+|-
+| ArchUpgrade44 || [[File:Archaeology Max Stamina.png|32px]] || 1 || 50 || Max Stamina, Crosshair Auto-Tap Ch.: +0.50%, +0.20% || Archaeology Ascension<br>Archaeology Highest Stage || 1<br>90 || Mythic || 475 || 1.2 || exponential || [[File:Mythic Fragment.png|32px]] ||  ||  || 
+|-
+| ArchUpgrade45 || [[File:Archaeology Gleaming Floor Chance.png|32px]] || 2 || 30 || Gleaming Floor Chance: +0.10% || Archaeology Ascension<br>Archaeology Highest Stage || 2<br>8 || Common || 200 || 1.2 || exponential || [[File:Common Fragment.png|32px]] ||  ||  || 
+|-
+| ArchUpgrade46 || [[File:Fairy Ability Unlock.png|32px]] || 2 || 30 || [Unlock Ability Fairy], Loot Mod Gain: +0.05x || Archaeology Ascension<br>Archaeology Highest Stage || 2<br>16 || Rare || 1000 || 1.35 || exponential || [[File:Rare Fragment.png|32px]] ||  ||  || 
+|-
+| ArchUpgrade47 || [[File:Archaeology Buff Divinity.png|32px]] || 2 || 5 || Buff Divinity: All Div Stats: +0.20 || Archaeology Ascension<br>Archaeology Highest Stage || 2<br>23 || Epic || 5000 || 1.2 || exponential || [[File:Epic Fragment.png|32px]] ||  ||  || 
+|-
+| ArchUpgrade48 || [[File:Archaeology Gleaming Floor Chance.png|32px]] || 2 || 30 || Gleaming Floor Multi: +3% || Archaeology Ascension<br>Archaeology Highest Stage || 2<br>45 || Legendary || 2500 || 1.2 || exponential || [[File:Legendary Fragment.png|32px]] ||  ||  || 
+|-
+| ArchUpgrade49 || [[File:Archaeology Corruption Buff.png|32px]] || 2 || 10 || Corruption buff: Damage, Speed Mod: +0.2%/+0.1% || Archaeology Ascension<br>Archaeology Highest Stage || 2<br>72 || Mythic || 8000 || 1.2 || exponential || [[File:Mythic Fragment.png|32px]] ||  ||  || 
+|-
+| ArchUpgrade50 || [[File:Archaeology All Mod Multiplier.png|32px]] || 2 || 10 || All Mod Multipliers: +2% || Archaeology Ascension<br>Archaeology Highest Stage || 2<br>92 || Divine || 7500 || 1.2 || exponential || [[File:Divine Fragment.png|32px]] ||  ||  || 
+|}
+
+== Arch Idols ==
+{| class="wikitable ve-only" id="arch_idols"
+! source_id !! json_index !! image !! rarity !! ascension !! base_cap !! quest !! quest_criteria_id !! quest_criterion !! unlock_criteria_id !! unlock_criterion !! effect !! per !! per_amt !! first_effect !! quest_mode
+|-
+| Athena || 0 || [[File:Athena Idol.png|32px]] || Common || 0 || 500 || Complete 40+ [[Challenges#Challenge_tiers|Challenges]] || Challenges Completed || 40 || Archaeology Ascension<br>Obelisk Level || 0<br>30 || Experience Gain +1%<br>Super Star Chance +0.05% || Apple<br>Primal Meat || 1 ||  || 
+|-
+| Cassandra || 1 || [[File:Cassandra Idol.png|32px]] || Common || 0 || 150 || Reach 1000+ Bomb Capacity || Bomb Capacity || 1000 || Archaeology Ascension<br>Obelisk Level<br>Common Idols Owned || 0<br>30<br>10 || Bomb Super Crit Chance +0.10%<br>Bomb Ultra Crit Chance +0.10% || Rock Cake<br>Rock Cake || 1 ||  || 
+|-
+| Demeter || 2 || [[File:Demeter Idol.png|32px]] || Common || 0 || 100 || Unlock [[Construct#Vein_unlocks|Volcano Veins]] || Volcano Vein || 1 || Archaeology Ascension<br>Obelisk Level<br>Common Idols Owned || 0<br>30<br>25 || Golden Vein Multiplier +2% || Strawberries || 1 ||  || 
+|-
+| Eros || 3 || [[File:Eros Idol.png|32px]] || Common || 0 || 50 || Reach lvl 10 Aquarius Star || Aquarius || 10 || Archaeology Ascension<br>Obelisk Level<br>Common Idols Owned || 0<br>30<br>50 || Lootbug Spawn Rate +0.40% || Bread || 1 ||  || 
+|-
+| Hera || 4 || [[File:Hera Idol.png|32px]] || Common || 0 || 3 || Complete 55+ [[Challenges#Challenge_tiers|Challenges]] || Challenges Completed || 55 || Archaeology Ascension<br>Obelisk Level<br>Common Idols Owned || 0<br>35<br>90 || Contract Upgrade Cap +1 ||  ||  ||  || 
+|-
+| Astraeus || 19 || [[File:Astraeus Idol.png|32px]] || Common || 0 || 500 || Own [[Cards#Card_Odds|Polychrome Cetus Star Card]] || Cetus Star Card || 3 || Archaeology Ascension<br>Obelisk Level<br>Common Idols Owned || 0<br>46<br>400 || Star Supernova Multiplier +0.05%<br>Fishing Double Tick Chance +0.03% ||  ||  ||  || 
+|-
+| Apollo || 5 || [[File:Apollo Idol.png|32px]] || Rare || 0 || 500 || Reach [[Obelisk|Obelisk]] Level 31+ || Obelisk Level || 31 || Archaeology Ascension<br>Obelisk Level || 0<br>30 || Transmuter Bomb Multiplier +0.20x ||  ||  ||  || 
+|-
+| Iris || 6 || [[File:Iris Idol.png|32px]] || Rare || 0 || 100 || Level 10  Penguin Pet || Penguin || 10 || Archaeology Ascension<br>Obelisk Level<br>Rare Idols Owned || 0<br>30<br>10 || Golden Floor Multiplier +0.25% || Eye of Newt || 1 ||  || 
+|-
+| Minos || 7 || [[File:Minos Idol.png|32px]] || Rare || 0 || 5 || Level 8 Whale Pet || Whale || 8 || Archaeology Ascension<br>Obelisk Level<br>Rare Idols Owned || 0<br>30<br>25 || Gem Upgrade Cap +1 ||  ||  ||  || 
+|-
+| Leto || 8 || [[File:Leto Idol.png|32px]] || Rare || 0 || 10 || Own Leprechaun Skin || LeprechaunSkin || 1 || Archaeology Ascension<br>Obelisk Level<br>Rare Idols Owned || 0<br>30<br>50 || Pet Skin Level Up Chance +1% ||  ||  ||  || 
+|-
+| Poseidon || 9 || [[File:Poseidon Idol.png|32px]] || Rare || 0 || 20 || Own  [[Cards#Fish_card_odds|Polychrome Guppy Card]] || Guppy Fish Card || 3 || Archaeology Ascension<br>Obelisk Level<br>Rare Idols Owned || 0<br>37<br>85 || Fishing Drone Base Power +0.25 || Pike || 1 ||  || 
+|-
+| Chione || 22 || [[File:Chione Idol.png|32px]] || Rare || 0 || 300 || Own  [[Cards#Card_Odds|Polychrome Neon Vein Card]] || Neon Vein Card || 3 || Archaeology Ascension<br>Obelisk Level<br>Rare Idols Owned || 0<br>48<br>250 || Vein Income Multiplier +0.10% || Ice Cream || 1 ||  || 
+|-
+| Pandora || 10 || [[File:Pandora Idol.png|32px]] || Epic || 0 || 500 || Level 12 Telescope || StargazingUpgrade0 || 12 || Archaeology Ascension<br>Obelisk Level || 0<br>30 || Star Supernova Multiplier +0.50% ||  ||  ||  || 
+|-
+| Cephalus || 11 || [[File:Cephalus Idol.png|32px]] || Epic || 0 || 100 || Use 100k Items || Items Used || 100000 || Archaeology Ascension<br>Obelisk Level<br>Epic Idols Owned || 0<br>30<br>15 || Game Speed +0.10% || Banana Coffee || 1 ||  || 
+|-
+| Dionysus || 12 || [[File:Dionysus Idol.png|32px]] || Epic || 0 || 5 || Grade 15 Void Drone || Void DroneFuelGrade || 15 || Archaeology Ascension<br>Obelisk Level<br>Epic Idols Owned || 0<br>37<br>60 || Coal Upgrade Cap +1<br>Drone Grade Cap +1 ||  ||  ||  || 
+|-
+| Talos || 21 || [[File:Talos Idol.png|32px]] || Epic || 0 || 750 || Level 22 [[Drones#Generator|Fuel Generator]] || Generator || 22 || Archaeology Ascension<br>Obelisk Level<br>Epic Idols Owned || 0<br>50<br>250 || Drone Experience Gain +0.05%<br>Coal Capacity +50 ||  ||  ||  || 
+|-
+| Andromeda || 13 || [[File:Andromeda Idol.png|32px]] || Legendary || 0 || 300 || Own [[Cards#Card_Odds|Polychrome Pinnaclite Bar Card]] || Pinnaclite Bar Card || 3 || Archaeology Ascension<br>Obelisk Level || 0<br>30 || Polychrome Bar Card Bonus +0.05x ||  ||  ||  || 
+|-
+| Nyx || 14 || [[File:Nyx Idol.png|32px]] || Legendary || 0 || 20 || Level 20 [[Drones#Generator|Fuel Generator]] || Generator || 20 || Archaeology Ascension<br>Obelisk Level<br>Legendary Idols Owned || 0<br>35<br>25 || Void Drone Grade Cap +1 ||  ||  ||  || 
+|-
+| Castor || 15 || [[File:Castor Idol.png|32px]] || Legendary || 0 || 5 || Build World 3 [[Construct#Monuments|Monument]] || World 3 Monument || 1 || Archaeology Ascension<br>Obelisk Level<br>Legendary Idols Owned || 0<br>35<br>70 || Aqua Star Cap +2<br>Cancer Star Cap +2 ||  ||  ||  || 
+|-
+| Aphrodite || 20 || [[File:Aphrodite Idol.png|32px]] || Legendary || 0 || 500 || Eat  50 [[Items#Tier_2_items|Yummy Pizzas]] || Yummy Pizzas Eaten || 50 || Archaeology Ascension<br>Obelisk Level<br>Legendary Idols Owned || 0<br>52<br>200 || Rainbow Lollipop Effect 1.002x || Rainbow Lollipop || 1 ||  || 
+|-
+| Zeus || 16 || [[File:Zeus Idol.png|32px]] || Mythic || 0 || 150 || Complete 50+ [[Challenges#Challenge_tiers|Challenges]] || Challenges Completed || 50 || Archaeology Ascension<br>Obelisk Level || 0<br>30 || Legendary Vein Cap +1<br>Legendary Star Cap +1<br>Mythic Pet Cap +1<br>Supernova Relic Cap +1 ||  ||  ||  || 
+|-
+| Atlas || 17 || [[File:Atlas Idol.png|32px]] || Mythic || 0 || 10 || Own  [[Cards#Card_Odds|Polychrome Orion Card]] || Orion Star Card || 3 || Archaeology Ascension<br>Obelisk Level<br>Mythic Idols Owned || 0<br>42<br>20 || Orion Star Cap +1<br>Hercules Star Cap +1 ||  ||  ||  || 
+|-
+| Xanthe || 18 || [[File:Xanthe Idol.png|32px]] || Mythic || 0 || 5 || Complete 75+ [[Challenges#Challenge_tiers|Challenges]] || Challenges Completed || 75 || Archaeology Ascension<br>Obelisk Level<br>Mythic Idols Owned || 0<br>42<br>40 || Starfish Pet Cap +1<br>Dino Pet Cap +1 ||  ||  ||  || 
+|-
+| Tethys || 23 || [[File:Tethys Idol.png|32px]] || Mythic || 0 || 500 || Own Gilded [[Fishing#Legendary_Fish|Rainbow Trout]] Card || Rainbow Trout Legendary Fish Card || 2 || Archaeology Ascension<br>Obelisk Level<br>Mythic Idols Owned || 0<br>54<br>100 || Tier 2 Dock Power +0.05%<br>Fishing Drone Power Multiplier +0.05%<br>Super Shiny Multiplier +0.05% ||  ||  ||  || 
+|-
+| Hestia || 24 || [[File:Hestia Idol.png|32px]] || Common || 1 || 3000 || Level 30 [[Drones#Generator|Fuel Generator]] || Generator || 30 || Archaeology Ascension<br>Archaeology Level<br>Common Idols Owned || 1<br>10<br>20 || Archaeology Fragment Gain +0.01% ||  ||  || Unlocks Infernal Misc Cards =1 || 
+|-
+| Ares || 26 || [[File:Ares Idol.png|32px]] || Rare || 1 || 5000 || Catch [[Fishing#Legendary Fish|Blackened Basker Legendary Fish]] || Blackened Basker || 1 || Archaeology Ascension<br>Archaeology Level<br>Rare Idols Owned || 1<br>30<br>20 || Fishing Drone Power Multiplier +0.010% ||  ||  || Fishing Drone Count +50 || 
+|-
+| Hephaestus || 28 || [[File:Hephaestus Idol.png|32px]] || Epic || 1 || 3000 || Level 31 [[Drones#Generator|Fuel Generator]] || Generator || 31 || Archaeology Ascension<br>Archaeology Level<br>Epic Idols Owned || 1<br>50<br>20 || Coal Production +0.015% || Drone Juice || 1 || Fuel Coal Cost -10 || 
+|-
+| Hyperion || 30 || [[File:Hyperion Idol.png|32px]] || Legendary || 1 || 2500 || [[Stargazing#Black Hole|Level 18 Black Hole]] || Black Hole Level || 18 || Archaeology Ascension<br>Archaeology Level<br>Legendary Idols Owned || 1<br>65<br>20 || Star Supergiant Multiplier +0.015% ||  ||  || Draco Star Cap +10 || 
+|-
+| Cronus || 32 || [[File:Cronus Idol.png|32px]] || Mythic || 1 || 2000 || Infernal Void Drone Card || Void Drone Card || 4 || Archaeology Ascension<br>Archaeology Level<br>Mythic Idols Owned || 1<br>75<br>20 || Rainbow Void Portal Chance +0.005% ||  ||  || Rainbow Void Portal Multiplier +20% || 
+|-
+| Hades || 34 || [[File:Hades Idol.png|32px]] || Divine || 1 || 6666 || [[Fishing#Legendary Fish|Melting Gibbous or Blackened Basker Tribute 2]] || Melting Gibbous Tribute2<br>Blackened Basker Tribute2 || 1<br>1 || Archaeology Ascension<br>Archaeology Level || 1<br>85 || Infernal Card Multiplier +0.0045% ||  ||  || Unlocks Infernal Arch Cards =1 || OR
+|-
+| Hermes || 25 || [[File:Hermes Idol.png|32px]] || Common || 2 || 1000 || Infernal Frozenara Card || FrozenAra Misc Card || 4 || Archaeology Ascension<br>Archaeology Level<br>Common Idols Owned || 2<br>20<br>20 || 10x Contract Chance +0.005% ||  ||  || Contract Upgrade Cap Increase +1 || 
+|-
+| Theseus || 27 || [[File:Theseus Idol.png|32px]] || Rare || 2 || 3000 || Unlock [[Items#Golden_Items|Golden Lootbug Lantern]] || Unlock Item: Golden Lootbug Lantern || 1 || Archaeology Ascension<br>Archaeology Level<br>Rare Idols Owned || 2<br>40<br>20 || Lootbug Loot Multiplier +0.01% ||  ||  || Banked Lootbug Cap +15 || 
+|-
+| Mnemosyne || 29 || [[File:Mnemosyne Idol.png|32px]] || Epic || 2 || 5000 || Grade 35 Prism Drone || Prism DroneFuelGrade || 35 || Archaeology Ascension<br>Archaeology Level<br>Epic Idols Owned || 2<br>60<br>20 || Prismatic Multiplier +0.01% ||  ||  || Prism Drone Grade Cap +5 || 
+|-
+| Themis || 31 || [[File:Themis Idol.png|32px]] || Legendary || 2 || 5000 || Grade 100 Void Drone || Void DroneFuelGrade || 100 || Archaeology Ascension<br>Archaeology Level<br>Legendary Idols Owned || 2<br>65<br>20 || Golden Void Portal Multi +0.01% ||  ||  || Void Portal Chance +10% || 
+|-
+| Charon || 33 || [[File:Charon Idol.png|32px]] || Mythic || 2 || 3000 || Complete Divine Challenge 15 || Divine Challenge 15 || 1 || Archaeology Ascension<br>Archaeology Level<br>Mythic Idols Owned || 2<br>75<br>20 || Super Stonks Multiplier +0.01% ||  ||  || Ultra Stonks Chance +1% || 
+|-
+| Prometheus || 35 || [[File:Prometheus Idol.png|32px]] || Divine || 2 || 1000 || Build 9 [[Construct#World_4_Bonuses|World 4 Statues]] || World 4 Statues Built || 9 || Archaeology Ascension<br>Archaeology Level<br>Divine Idols Owned || 2<br>80<br>20 || All Radiant Star Multiplier +0.125% ||  ||  || All Radiant Star Chances +3% || 
+|-
+| Sisyphus || 38 || [[File:Sisyphus Idol.png|32px]] || Divine || 2 || 7777 || Rank 7 Butterfly Quest || ButterflyQuestSkin || 7 || Archaeology Ascension<br>Archaeology Level<br>Divine Idols Owned || 2<br>90<br>777 || Big Lootfrog Multiplier +0.04%<br>Galactic Floor Chance +0.003%<br>Ultra Stonks Chance +0.0002% ||  ||  || Big Lootfrog Chance +1% || 
+|}
+
+== Arch Requirements ==
+{| class="wikitable ve-only" id="arch_requirements"
+! source_id !! criteria_id !! criterion
+|-
+| Archaeology || Obelisk Level || 30
+|-
+| Archaeology Ascension 1 || Obelisk Level<br>Archaeology Level<br>Archaeology Highest Stage || 66<br>90<br>115
+|-
+| Archaeology Ascension 2 || Obelisk Level<br>Archaeology Ascension<br>Archaeology Level<br>Archaeology Highest Stage || 66<br>1<br>100<br>150
+|}
+
+== xp ==
+{| class="wikitable ve-only" id="arch_resources"
+! source_id !! level !! image !! object !! base_cost !! scaling !! scaling_type
+|-
+| Archaeology Level || 1 || [[File:Archaeology Exp.png|32px]] || Archaeology Exp || 12 || 1.2 || exponential
+|}
+
+{{#invoke:Archaeology|parse}}

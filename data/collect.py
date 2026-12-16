@@ -5,6 +5,9 @@ import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import wikitable
+import progress
+
+SCHEMA = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'web', 'data', 'exportstats.schema.json')
 
 SOURCE = {
     'site': 'https://shminer.miraheze.org',
@@ -156,9 +159,69 @@ def card_world(category, name, ore_world, zone_world):
     return None
 
 
+ODDS_COLUMNS = (('standard', 'drop_odds', 'drop'), ('polychrome', 'poly_drop_odds', 'poly_drop'), ('infernal', 'infernal_drop_odds', 'infernal_drop'))
+
+
+def _odds_value(text):
+    text = (text or '').strip()
+    if not text or ':' in text:
+        return None
+    try:
+        return float(text)
+    except ValueError:
+        return None
+
+
+def card_odds(root):
+    out = {}
+    try:
+        text = user_page(root, 'User_Painezor_Cards_data')
+    except FileNotFoundError:
+        text = ''
+    for r in wikitable.table_records(text, 'cards-odds') if text else []:
+        odds = {}
+        for rank, col, how in ODDS_COLUMNS:
+            value = _odds_value(r.get(col))
+            if value is not None:
+                odds[rank] = value
+            if wikitable.strip_markup(r.get(how, '')):
+                odds.setdefault('how', wikitable.strip_markup(r[how]))
+        if odds:
+            out[canon(wikitable.strip_markup(r['name']))] = odds
+    try:
+        fish = json.loads(read(root, 'buckets', 'card_odds.json'))
+    except FileNotFoundError:
+        fish = []
+    for r in fish:
+        odds = {}
+        for tier, value in zip(r.get('tier', []), r.get('odds', [])):
+            odds[{'Base': 'standard'}.get(tier, tier.lower())] = float(value)
+        req = r.get('requirement') or []
+        if req:
+            odds['how'] = req[0]
+        out[canon(r['name'])] = odds
+    return out
+
+
+def card_categories(root):
+    try:
+        text = user_page(root, 'User_Painezor_Cards_data')
+    except FileNotFoundError:
+        return {}
+    out = {}
+    for r in wikitable.table_records(text, 'cards-categories'):
+        name = r['name'].strip()
+        key = next((c for c in CARD_CATEGORIES if c in (name, name + 's', name + 'es')), None)
+        how = wikitable.strip_markup(r.get('drop', ''))
+        if key and how:
+            out[key] = {'how': how}
+    return out
+
+
 def cards(root, ore_list, zone_list):
     ore_world = {o['name']: o['world'] for o in ore_list}
     zone_world = {z['name']: z['world'] for z in zone_list}
+    odds = card_odds(root)
     out = {}
     for category in CARD_CATEGORIES:
         try:
@@ -175,6 +238,7 @@ def cards(root, ore_list, zone_list):
             'world': card_world(category, n, ore_world, zone_world),
             'gild': costs.get(n, {}),
             'effects': effects.get(n, {}),
+            'odds': odds.get(n, odds.get(re.sub(r'\s+(Ore|Bar|Vein|Card)$', '', n), {})),
         } for n in names]
     return out
 
@@ -198,7 +262,10 @@ def skills(root):
     return out
 
 
-def collect(root):
+def collect(root, schema=None):
+    if schema is None:
+        with open(SCHEMA, encoding='utf-8') as f:
+            schema = json.load(f)
     zone_list = zones(root)
     world_list = worlds(zone_list)
     ore_list = ores(root, world_list)
@@ -209,8 +276,10 @@ def collect(root):
         'zones': zone_list,
         'ores': ore_list,
         'cards': card_map,
+        'cardCategories': card_categories(root),
         'skills': skills(root),
         'gaps': gaps(card_map),
+        'progress': progress.build(root, schema),
     }
 
 
@@ -222,7 +291,7 @@ def main(argv):
     with open(argv[2], 'w', encoding='utf-8') as f:
         json.dump(data, f, ensure_ascii=False, indent=1, sort_keys=True)
     counts = {k: len(v) for k, v in data['cards'].items()}
-    print('worlds', len(data['worlds']), 'ores', len(data['ores']), 'cards', counts, 'skills', len(data['skills']), 'gaps', len(data['gaps']))
+    print('worlds', len(data['worlds']), 'ores', len(data['ores']), 'cards', counts, 'skills', len(data['skills']), 'sections', len(data['progress']['sections']), 'gaps', len(data['gaps']))
     return 0
 
 
