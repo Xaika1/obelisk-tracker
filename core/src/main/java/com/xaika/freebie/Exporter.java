@@ -60,6 +60,7 @@ public final class Exporter {
     private final Collector.Device d;
     private final Templates t;
     private int[] buffer;
+    private Offline offline;
     private int taps;
 
     public Exporter(Collector.Device device, Templates templates) {
@@ -69,6 +70,15 @@ public final class Exporter {
 
     int taps() {
         return taps;
+    }
+
+    public Exporter offline(Offline offline) {
+        this.offline = offline;
+        return this;
+    }
+
+    private Matcher.Image settle(Matcher.Image img) throws InterruptedException {
+        return offline == null || img == null ? img : offline.clear(d, img, this::shot);
     }
 
     public Result run() throws InterruptedException {
@@ -102,7 +112,7 @@ public final class Exporter {
         if (!Collector.GAME.equals(d.activePackage())) {
             return new Result(false, "игра не на экране");
         }
-        Matcher.Image img = shot();
+        Matcher.Image img = settle(shot());
         if (img == null) {
             return new Result(false, "нет снимка экрана");
         }

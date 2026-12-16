@@ -55,6 +55,7 @@ public class FreebieService extends AccessibilityService implements Collector.De
     private File logFile;
     private Collector collector;
     private Exporter exporter;
+    private Offline offline;
     private volatile boolean exporting;
     private volatile boolean scanning;
     private WindowManager wm;
@@ -81,9 +82,10 @@ public class FreebieService extends AccessibilityService implements Collector.De
         try {
             collector = new Collector(this, this, asset("store_button.png"), asset("store_screen.png"),
                     asset("freebie_label.png"), asset("freebie_ready.png"));
+            offline = new Offline(asset("offline_title.png"), asset("offline_summary.png"));
             exporter = new Exporter(this, new Exporter.Templates(asset("export_menu_button.png"), asset("export_close.png"),
                     asset("export_options.png"), asset("export_codes.png"), asset("export_submit.png"),
-                    asset("export_typed.png"), asset("export_done.png")));
+                    asset("export_typed.png"), asset("export_done.png"))).offline(offline);
         } catch (Exception e) {
             throw new IllegalStateException(e);
         }
@@ -163,7 +165,7 @@ public class FreebieService extends AccessibilityService implements Collector.De
                         atlas = CardReader.Atlas.read(in);
                     }
                     CardBot bot = new CardBot(this, new CardBot.Templates(asset("export_menu_button.png"),
-                            asset("export_close.png"), asset("export_options.png"), asset("cards_odds.png")), atlas);
+                            asset("export_close.png"), asset("export_options.png"), asset("cards_odds.png")), atlas).offline(offline);
                     CardBot.Result r = bot.run();
                     message = r.restored ? r.message : r.message + " (галочки Menu Options не вернулись — проверьте вручную)";
                     if (r.ok) {

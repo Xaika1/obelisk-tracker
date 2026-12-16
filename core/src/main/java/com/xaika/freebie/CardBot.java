@@ -72,12 +72,22 @@ public final class CardBot {
     private final Templates t;
     private final CardReader.Atlas atlas;
     private int[] buffer;
+    private Offline offline;
     private boolean[] saved;
 
     public CardBot(Collector.Device device, Templates templates, CardReader.Atlas atlas) {
         this.d = device;
         this.t = templates;
         this.atlas = atlas;
+    }
+
+    public CardBot offline(Offline offline) {
+        this.offline = offline;
+        return this;
+    }
+
+    private Matcher.Image settle(Matcher.Image img) throws InterruptedException {
+        return offline == null || img == null ? img : offline.clear(d, img, this::shot);
     }
 
     public Result run() throws InterruptedException {
@@ -151,7 +161,7 @@ public final class CardBot {
         if (!Collector.GAME.equals(d.activePackage())) {
             return fail("игра не на экране");
         }
-        Matcher.Image img = shot();
+        Matcher.Image img = settle(shot());
         if (img == null) {
             return fail("нет снимка экрана");
         }
@@ -210,7 +220,7 @@ public final class CardBot {
             return true;
         }
         for (int attempt = 0; attempt < 2; attempt++) {
-            Matcher.Image img = shot();
+            Matcher.Image img = settle(shot());
             if (img == null) {
                 continue;
             }
