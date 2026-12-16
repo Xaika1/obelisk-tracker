@@ -100,6 +100,9 @@ public final class CardBot {
         } finally {
             try {
                 restored = restore();
+                if (restored && d.screenOn() && Collector.GAME.equals(d.activePackage())) {
+                    leave();
+                }
             } finally {
                 buffer = null;
                 d.panelVisible(true);
@@ -237,6 +240,18 @@ public final class CardBot {
             }
         }
         return false;
+    }
+
+    private void leave() throws InterruptedException {
+        Matcher.Image img = shot();
+        if (img == null || !cardsScreen(img)) {
+            return;
+        }
+        Matcher.Hit close = bottom(img, t.close);
+        if (close.score >= THRESHOLD) {
+            tap(close.cx, close.cy);
+            d.sleep(AFTER_TAP_MS);
+        }
     }
 
     boolean cardsScreen(Matcher.Image img) {

@@ -35,9 +35,6 @@ public class MainActivity extends Activity {
     static final String HOST = "appassets.androidplatform.net";
     static final String IMPORT = "com.xaika.freebie.IMPORT";
     static final String BACK = "back";
-    static final String CARDS = "com.xaika.freebie.CARDS";
-    static final String CARDS_JSON = "cards";
-    static final String CARDS_MESSAGE = "message";
     static final String START = "https://" + HOST + "/web/index.html";
     private static final int PICK_FILE = 1;
     private static final int SAVE_FILE = 2;
@@ -51,7 +48,6 @@ public class MainActivity extends Activity {
     private boolean importWanted;
     private boolean returnToGame;
     private volatile String pendingImport;
-    private volatile String pendingCards;
 
     @Override
     protected void onCreate(Bundle saved) {
@@ -113,29 +109,12 @@ public class MainActivity extends Activity {
         }
         importWanted = saved == null && IMPORT.equals(getIntent().getAction());
         returnToGame = importWanted && getIntent().getBooleanExtra(BACK, false);
-        if (saved == null) {
-            takeCards(getIntent());
-        }
-    }
-
-    private void takeCards(Intent intent) {
-        if (!CARDS.equals(intent.getAction())) {
-            return;
-        }
-        String json = intent.getStringExtra(CARDS_JSON);
-        String message = intent.getStringExtra(CARDS_MESSAGE);
-        pendingCards = "{\"cards\":" + (json == null ? "null" : json) + ",\"message\":" + CardBot.quote(message == null ? "" : message) + "}";
-        intent.setAction(null);
-        if (web != null) {
-            web.evaluateJavascript("window.OT && window.OT.checkCards && window.OT.checkCards()", null);
-        }
     }
 
     @Override
     protected void onNewIntent(Intent intent) {
         super.onNewIntent(intent);
         setIntent(intent);
-        takeCards(intent);
         if (IMPORT.equals(intent.getAction())) {
             importWanted = true;
             returnToGame = intent.getBooleanExtra(BACK, false);
@@ -223,6 +202,7 @@ public class MainActivity extends Activity {
     protected void onResume() {
         super.onResume();
         web.evaluateJavascript("window.OT && window.OT.refresh()", null);
+        web.evaluateJavascript("window.OT && window.OT.checkCards && window.OT.checkCards()", null);
         checkUpdate(false);
     }
 
@@ -394,9 +374,7 @@ public class MainActivity extends Activity {
 
         @JavascriptInterface
         public String takeCards() {
-            String text = pendingCards;
-            pendingCards = null;
-            return text;
+            return FreebieService.takeCardsResult();
         }
 
         @JavascriptInterface

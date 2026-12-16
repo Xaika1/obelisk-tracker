@@ -26,6 +26,7 @@ import android.view.accessibility.AccessibilityEvent;
 import android.view.accessibility.AccessibilityNodeInfo;
 import android.widget.LinearLayout;
 import android.widget.TextView;
+import android.widget.Toast;
 import java.io.File;
 import java.io.FileWriter;
 import java.io.InputStream;
@@ -46,6 +47,7 @@ public class FreebieService extends AccessibilityService implements Collector.De
     static final int GREEN = 0xFF2E7D32;
     static final int RED = 0xFFC62828;
     static volatile FreebieService instance;
+    private static volatile String cardsResult;
 
     private final Handler ui = new Handler(Looper.getMainLooper());
     private final Executor shotExecutor = Executors.newSingleThreadExecutor();
@@ -135,6 +137,12 @@ public class FreebieService extends AccessibilityService implements Collector.De
         return exporting;
     }
 
+    static String takeCardsResult() {
+        String r = cardsResult;
+        cardsResult = null;
+        return r;
+    }
+
     boolean busy() {
         return exporting || scanning;
     }
@@ -184,10 +192,10 @@ public class FreebieService extends AccessibilityService implements Collector.De
                     collector.start();
                 }
             }
-            status(json != null ? "карты прочитаны" : "карты: " + message);
-            startActivity(new Intent(this, MainActivity.class).setAction(MainActivity.CARDS)
-                    .putExtra(MainActivity.CARDS_JSON, json).putExtra(MainActivity.CARDS_MESSAGE, message)
-                    .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK));
+            String text = json != null ? "Карты прочитаны — откройте Obelisk Tracker, чтобы сохранить" : "Карты не прочитаны: " + message;
+            cardsResult = "{\"cards\":" + (json == null ? "null" : json) + ",\"message\":" + CardBot.quote(message) + "}";
+            status(text);
+            ui.post(() -> Toast.makeText(this, text, Toast.LENGTH_LONG).show());
         }, "cards").start();
         return true;
     }

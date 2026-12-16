@@ -174,7 +174,7 @@ class CardBotTest {
         assertFalse(g.hideUnowned);
         assertTrue(g.hideMaxed);
         assertFalse(g.optionsOpen);
-        assertEquals(View.CARDS, g.view);
+        assertEquals(View.MAIN, g.view);
         assertEquals(g.maxOffset(), g.offset);
     }
 
