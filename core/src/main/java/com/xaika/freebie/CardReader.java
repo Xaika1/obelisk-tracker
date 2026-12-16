@@ -23,6 +23,7 @@ public final class CardReader {
     public static final int COLUMNS = 9;
     public static final int SIZE = 16;
     static final int HEADER_RGB = 0x6b5152;
+    static final int LOCKED_RGB = 0x312829;
     static final int[] HEADER_PROBE = {8, 20, 310, 325};
     static final int[][] FRAME = {
         {165, 176, 200},
@@ -425,13 +426,7 @@ public final class CardReader {
         List<Integer> out = new ArrayList<>();
         int start = -1;
         for (int y = TOP; y < BOTTOM; y++) {
-            boolean on = true;
-            for (int x : HEADER_PROBE) {
-                if (!near(argb[y * width + x], HEADER_RGB, 8)) {
-                    on = false;
-                    break;
-                }
-            }
+            boolean on = header(argb, y * width, HEADER_RGB) || header(argb, y * width, LOCKED_RGB);
             if (on && start < 0) {
                 start = y;
             } else if (!on && start >= 0) {
@@ -442,6 +437,15 @@ public final class CardReader {
             }
         }
         return out;
+    }
+
+    static boolean header(int[] argb, int row, int rgb) {
+        for (int x : HEADER_PROBE) {
+            if (!near(argb[row + x], rgb, 8)) {
+                return false;
+            }
+        }
+        return true;
     }
 
     static boolean near(int p, int rgb, int tol) {
@@ -467,7 +471,7 @@ public final class CardReader {
         int r = (p >> 16) & 255;
         int g = (p >> 8) & 255;
         int b = p & 255;
-        return Math.max(r, Math.max(g, b)) > 120 || near(p, HEADER_RGB, 8);
+        return Math.max(r, Math.max(g, b)) > 120 || near(p, HEADER_RGB, 8) || near(p, LOCKED_RGB, 6);
     }
 
     static int shift(int[] a, int[] b) {

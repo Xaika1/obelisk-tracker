@@ -20,6 +20,7 @@ final class FakeCards {
         final int[] rank;
         final int[] shards;
         final int[] order;
+        boolean locked;
 
         Section(String name, boolean ownedOnly, String[] names, byte[][] art, int[] rank, int[] shards, int[] order) {
             this.name = name;
@@ -142,7 +143,7 @@ final class FakeCards {
         int[] px = Screens.background(seed);
         for (int[] l : layout) {
             Section s = sections.get(l[0]);
-            drawHeader(px, l[1] - offset);
+            drawHeader(px, l[1] - offset, s.locked ? CardReader.LOCKED_RGB : CardReader.HEADER_RGB);
             int[] shown = s.shown();
             for (int k = 0; k < shown.length; k++) {
                 int i = shown[k];
@@ -165,10 +166,10 @@ final class FakeCards {
         }
     }
 
-    static void drawHeader(int[] px, int top) {
+    static void drawHeader(int[] px, int top, int rgb) {
         for (int y = top; y < top + HEADER_H; y++) {
             for (int x = 0; x < 340; x++) {
-                set(px, x, y, CardReader.HEADER_RGB);
+                set(px, x, y, rgb);
             }
         }
         for (int y = top + 15; y < top + 35; y++) {

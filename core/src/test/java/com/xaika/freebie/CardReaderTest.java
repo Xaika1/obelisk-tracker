@@ -69,7 +69,7 @@ class CardReaderTest {
         for (CardReader.Card c : cards) {
             System.out.println(c + " " + c.score);
         }
-        assertEquals(11, reader.headers());
+        assertEquals(15, reader.headers());
         assertEquals(2, m.get("Archaeology/Tier 3 Dirt").rank);
         assertEquals(7, m.get("Archaeology/Tier 3 Dirt").shards);
         assertEquals(2, m.get("Archaeology/Tier 3 Rare").shards);

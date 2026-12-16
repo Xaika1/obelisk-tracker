@@ -931,7 +931,7 @@ function render() {
   );
   const main = document.getElementById('main');
   const top = main.scrollTop;
-  main.replaceChildren(...SCREENS[tab]());
+  main.replaceChildren(...SCREENS[tab]().filter(Boolean));
   main.scrollTop = main.dataset.tab === tab ? top : 0;
   main.dataset.tab = tab;
   document.getElementById('nav').replaceChildren(...TABS.map(x => h('button', {

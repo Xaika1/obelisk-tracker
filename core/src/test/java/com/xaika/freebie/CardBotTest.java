@@ -192,6 +192,23 @@ class CardBotTest {
     }
 
     @Test
+    void readsPastLockedSections() throws Exception {
+        FakeCards f = CardReaderTest.game();
+        for (int i = 0; i < 4; i++) {
+            FakeCards.Section s = FakeCards.section("Locked " + i, false, 5 + i, 40 + i, true);
+            java.util.Arrays.fill(s.rank, 0);
+            java.util.Arrays.fill(s.shards, 0);
+            s.locked = true;
+            f.add(s);
+        }
+        Game g = new Game(f.build());
+        CardBot.Result r = new CardBot(g, templates(), g.cards.readAtlas()).run();
+        assertTrue(r.ok, r.toString());
+        CardReaderTest.expect(g.cards, r.cards);
+        assertEquals(g.maxOffset(), g.offset);
+    }
+
+    @Test
     void opensCardsFromAnotherMenu() throws Exception {
         Game g = game();
         g.view = View.OTHER;
@@ -286,6 +303,10 @@ class CardBotTest {
         assertTrue(bot.cardsScreen(o));
         assertTrue(bot.cardsScreen(m));
         assertTrue(CardBot.atTop(image(top)));
+        File locked = new File(dir, "cards/locked.png");
+        if (locked.exists()) {
+            assertEquals(List.of(920, 1278, 1799), CardReader.headerRows(CardReaderTest.pixels(locked), Screens.W));
+        }
         assertFalse(CardBot.atTop(image(middle)));
     }
 
