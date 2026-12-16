@@ -5,6 +5,7 @@ import { bridge } from './bridge.js';
 import { progress, diff, series, linePath, reference } from './progress.js';
 import { directions, tracker, formatValue } from './trackers.js';
 import { plan, manualKey } from './worlds.js';
+import { hints, goalOptions, MODES } from './hints.js';
 
 const TABS = [
   { id: 'summary', icon: 'menu-stats' },
@@ -372,8 +373,74 @@ function screenReference() {
   ];
 }
 
+function hintTitle(x) {
+  if (x.kind === 'statues') return tr('hint.statues', { w: x.world });
+  if (x.kind === 'world') return tr('hint.world', { w: x.world });
+  if (x.kind === 'power') return `${tr('trackers.' + x.direction)}: ${tr('sec.' + x.section)}`;
+  if (x.kind === 'direction') return tr('trackers.' + x.direction);
+  return tr('sec.' + x.section);
+}
+
+function hintSub(x) {
+  if (x.points) return tr('hint.points', { n: formatNumber(lang(), x.points), m: x.steps.length });
+  if (x.kind === 'world') return tr('hint.left', { n: x.steps.length });
+  return tr('hint.items', { n: x.steps.length });
+}
+
+function stepLine(st) {
+  const name = lang() === 'en' && st.en ? st.en : st.name;
+  const lv = st.level !== null && st.cap !== null && st.level !== undefined ? `${formatNumber(lang(), st.level)}/${formatNumber(lang(), st.cap)}` : '';
+  return h('div', { class: 'ref-row' },
+    h('div', { class: 'row small' }, h('span', { class: 'muted' }, '○'), h('span', { class: 'grow' }, name, st.section ? h('span', { class: 'muted' }, ' · ' + tr('sec.' + st.section)) : null), h('span', { class: st.level ? '' : 'muted' }, st.manual ? tr('hint.manual') : lv || '')),
+    st.effects ? h('div', { class: 'small muted steps-pad' }, st.effects) : null);
+}
+
+function hintCard(x, n) {
+  const key = 'hint:' + x.id;
+  const open = state.open.has(key);
+  const why = state.open.has(key + ':why');
+  const shown = open ? x.steps : x.steps.slice(0, 3);
+  return card(
+    h('div', { class: 'row' }, h('span', { class: 'hint-num' }, String(n)), h('div', { class: 'grow' }, h('div', {}, hintTitle(x)), h('div', { class: 'muted small' }, hintSub(x)))),
+    h('div', { class: 'steps' }, ...shown.map(stepLine)),
+    x.steps.length > shown.length ? h('button', { class: 'link', onclick: toggle(key) }, tr('progress.more', { n: x.steps.length - shown.length })) : null,
+    h('button', { class: 'link', onclick: toggle(key + ':why') }, tr('hint.why')),
+    why ? h('p', { class: 'muted small' }, tr(x.why)) : null);
+}
+
+function goalPicker(stats, goals) {
+  const options = goalOptions(state.game, stats, state.store.manual());
+  const label = o => (o.id === 'world' ? tr('hint.world', { w: o.world }) : o.direction ? tr('trackers.' + o.direction) : tr('sec.' + o.section));
+  const flip = id => () => {
+    const next = goals.includes(id) ? goals.filter(g => g !== id) : [...goals, id];
+    state.store.setManual('goals', next.length ? next : null);
+    render();
+  };
+  return card(h('div', { class: 'card-title' }, tr('hint.goals.pick')),
+    h('p', { class: 'muted small' }, tr('hint.goals.note')),
+    h('div', { class: 'chips wrap' }, ...options.map(o => h('button', { class: 'chip' + (goals.includes(o.id) ? ' active' : ''), 'aria-pressed': goals.includes(o.id) ? 'true' : 'false', onclick: flip(o.id) }, label(o)))));
+}
+
 function screenNext() {
-  return [soon('soon.next')];
+  const mode = MODES.includes(state.store.settings.hint) ? state.store.settings.hint : 'power';
+  const seg = h('div', { class: 'seg' }, ...MODES.map(m => h('button', {
+    class: 'seg-btn' + (m === mode ? ' active' : ''),
+    'aria-pressed': m === mode ? 'true' : 'false',
+    onclick: () => { state.store.setSetting('hint', m); render(); },
+  }, tr('hint.mode.' + m))));
+  const snap = state.store.latest();
+  if (!snap) return [seg, emptyExport()];
+  const stats = snap.export.stats;
+  const manual = state.store.manual();
+  const goals = Array.isArray(manual.goals) ? manual.goals : [];
+  const list = hints(state.game, stats, mode, { manual, goals });
+  const out = [seg];
+  if (mode === 'goals') out.push(goalPicker(stats, goals));
+  if (mode === 'power') out.push(h('p', { class: 'muted small' }, tr('hint.power.note')));
+  list.forEach((x, i) => out.push(hintCard(x, i + 1)));
+  if (!list.length) out.push(card(h('p', { class: 'muted' }, mode === 'goals' ? (goals.length ? tr('hint.goals.done') : tr('hint.goals.empty')) : tr('hint.none'))));
+  out.push(h('p', { class: 'muted small' }, tr('hint.hidden')));
+  return out;
 }
 
 function txt(o) {

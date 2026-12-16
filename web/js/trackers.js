@@ -95,7 +95,7 @@ export function tracker(game, stats, id) {
     sources.push({ section: sec.id, total: open.length, done: open.filter(r => (capped ? r.st.done : r.st.level > 0)).length, capped, ratio: points / open.length });
     for (const r of open) {
       if (r.st.done || r.st.cap === null) continue;
-      next.push({ section: sec.id, name: r.st.name, level: r.st.level, cap: r.st.cap, share: r.st.share, obelisk: r.raw.obelisk || 0, effects: effects(r.raw) });
+      next.push({ section: sec.id, name: r.st.name, level: r.st.level, cap: r.st.cap, share: r.st.share, obelisk: r.raw.obelisk || 0, world: r.raw.world || null, effects: effects(r.raw) });
     }
   }
   next.sort((a, b) => a.obelisk - b.obelisk || a.share - b.share || a.level - b.level);
