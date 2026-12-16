@@ -18,6 +18,8 @@ tasks.test {
     useJUnitPlatform()
     systemProperty("assets", rootProject.file("app/src/main/assets").absolutePath)
     systemProperty("screens", rootProject.file("../screens/export").absolutePath)
+    systemProperty("cards", rootProject.file("../notes/screens/cards").absolutePath)
+    systemProperty("exports", rootProject.file("../exports").absolutePath)
     systemProperty("java.awt.headless", "true")
     testLogging {
         events("failed", "standard_out")
