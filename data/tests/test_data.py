@@ -110,6 +110,56 @@ class ProgressTest(unittest.TestCase):
             self.assertEqual(collect.progress.build(root, self.schema)['sections'], [])
 
 
+class TrackersTest(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.schema = load(os.path.join(ROOT, 'web', 'data', 'exportstats.schema.json'))
+        cls.game = load(os.path.join(ROOT, 'web', 'data', 'game.json'))
+        cls.fixture = collect.collect(os.path.join(HERE, 'wiki'), cls.schema)
+
+    def test_directions(self):
+        for data in (self.game, self.fixture):
+            dirs = data['trackers']['directions']
+            self.assertEqual([d['id'] for d in dirs], ['damage', 'gems', 'ore', 'modes', 'obelisk'])
+            for d in dirs:
+                for f in d['fields']:
+                    self.assertIn(f['key'], self.schema['fields'])
+                for sid in d['sections']:
+                    self.assertIn(sid, [s['id'] for s in data['progress']['sections']])
+
+    def test_gem_path(self):
+        path = self.fixture['trackers']['gemPath']
+        self.assertEqual([p['what'] for p in path], ['Lucky Strikes', 'Permanent Drone', 'Bigger', 'Unknown Skill'])
+        self.assertEqual(path[0]['obelisk'], [0, 17])
+        self.assertEqual(path[0]['gems'], 250)
+        self.assertEqual(path[0]['skill'], 0)
+        self.assertEqual(path[1]['where'], 'Gem Unlock')
+        self.assertEqual(path[1]['gems'], 1000)
+        self.assertEqual(path[1]['note'], 'See the sheet first')
+        self.assertNotIn('skill', path[1])
+        self.assertEqual(path[2]['skill'], 1)
+        self.assertIsNone(path[3]['gems'])
+        self.assertNotIn('skill', path[3])
+        self.assertGreater(len(self.game['trackers']['gemPath']), 30)
+
+    def test_stats_from_wiki(self):
+        by = {s['id']: s for s in self.fixture['progress']['sections']}
+        skills = {i['index']: i for i in by['skills']['items']}
+        self.assertEqual([s['stat'] for s in skills[0]['stats']], ['Pickaxe Crit Chance', 'Pickaxe Crit Damage'])
+        self.assertEqual(skills[1]['stats'][0]['effect'], '+25%')
+        self.assertNotIn('stats', skills[2])
+        workshop = {i['index']: i for i in by['workshop']['items']}
+        self.assertIn('stats', workshop[18])
+
+    def test_missing_pages(self):
+        import tempfile
+        import trackers
+        with tempfile.TemporaryDirectory() as root:
+            self.assertEqual(trackers.build(root, [])['gemPath'], [])
+            self.assertEqual(trackers.stat_sources(root), {})
+            trackers.link_skills([{'where': 'Skill', 'what': 'X'}], [])
+
+
 class SynthTest(unittest.TestCase):
     @classmethod
     def setUpClass(cls):

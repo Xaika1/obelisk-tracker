@@ -3,6 +3,7 @@ import { createStore, SIZES } from './store.js';
 import { parse, summary } from './exportstats.js';
 import { bridge } from './bridge.js';
 import { progress, diff, series, linePath, reference } from './progress.js';
+import { directions, tracker, formatValue } from './trackers.js';
 
 const TABS = [
   { id: 'summary', icon: 'menu-stats' },
@@ -397,18 +398,94 @@ function screenWorlds() {
   return out;
 }
 
+const fmt = {
+  number: v => formatNumber(lang(), v),
+  short: v => formatShort(lang(), v),
+  sec: s => tr('unit.sec', { s }),
+  minsec: (m, s) => tr('unit.minsec', { m, s }),
+};
+
+function trackerNow(tk) {
+  const label = f => (lang() === 'en' ? f.en : f.ru) || f.key;
+  const rows = tk.now.map(f => h('div', { class: 'item-row small' }, h('span', { class: 'grow' }, label(f)), h('span', { class: 'accent' }, formatValue(f.value, f.fmt, fmt))));
+  if (tk.freebiesPerHour) rows.push(h('div', { class: 'item-row small' }, h('span', { class: 'grow' }, tr('tk.freebies.hour')), h('span', { class: 'accent' }, formatNumber(lang(), Math.round(tk.freebiesPerHour * 10) / 10))));
+  return card(h('div', { class: 'card-title' }, tr('tk.now')), ...rows, tk.id === 'gems' ? h('p', { class: 'muted small' }, tr('tk.gems.note')) : null);
+}
+
+function trackerSources(tk) {
+  if (tk.groups) {
+    return card(h('div', { class: 'card-title' }, tr('tk.sources')),
+      ...tk.groups.map(g => h('div', { class: 'group-row static' }, icon(g.icon), h('div', { class: 'grow' }, h('div', { class: 'row' }, h('span', { class: 'grow' }, tr('grp.' + g.id)), h('span', { class: 'muted small' }, formatPercent(lang(), g.ratio))), bar(g.ratio)))));
+  }
+  if (!tk.sources.length) return card(h('div', { class: 'card-title' }, tr('tk.sources')), h('p', { class: 'muted small' }, tr('tk.sources.none')));
+  return card(h('div', { class: 'card-title' }, tr('tk.sources')),
+    h('p', { class: 'muted small' }, tr('tk.sources.note')),
+    ...tk.sources.map(s => h('div', { class: 'src' },
+      h('div', { class: 'row small' }, h('span', { class: 'grow' }, tr('sec.' + s.section)), h('span', { class: 'muted' }, tr(s.capped ? 'progress.done' : 'tk.started', { done: s.done, total: s.total }))),
+      bar(s.ratio))));
+}
+
+function trackerNext(tk) {
+  const key = 'tk:' + tk.id;
+  const shown = state.open.has(key) ? tk.next : tk.next.slice(0, 8);
+  const rows = shown.map(i => h('div', { class: 'ref-row' },
+    h('div', { class: 'row small' }, h('span', { class: 'grow' }, i.name, ' ', h('span', { class: 'muted' }, '· ' + tr('sec.' + i.section))), h('span', { class: i.level ? '' : 'muted' }, i.level ? itemLevel(i) : tr('progress.notstarted'))),
+    i.effects ? h('div', { class: 'small muted' }, i.effects) : null));
+  return card(h('div', { class: 'card-title' }, tr('tk.next')),
+    ...rows,
+    tk.next.length > shown.length ? h('button', { class: 'link', onclick: toggle(key) }, tr('progress.more', { n: tk.next.length - shown.length })) : null,
+    !tk.next.length ? h('p', { class: 'small green' }, tr('tk.next.none')) : null,
+    tk.locked ? h('p', { class: 'muted small' }, tk.nearest ? tr('tk.locked.at', { n: tk.locked, ob: tk.nearest }) : tr('tk.locked', { n: tk.locked })) : null);
+}
+
+function gemStep(r, i) {
+  const key = `gp:${r.obelisk[0]}:${i}`;
+  const open = state.open.has(key);
+  const mark = r.status === 'done' ? '✓ ' : '';
+  return h('div', { class: 'ref-row' },
+    h('button', { class: 'group-row', 'aria-expanded': open ? 'true' : 'false', onclick: toggle(key) },
+      h('div', { class: 'grow' }, h('div', { class: 'small' + (r.status === 'done' ? ' green' : '') }, mark + r.what), h('div', { class: 'muted small' }, r.where)),
+      h('span', { class: 'muted small' }, r.gems ? tr('tk.gems.cost', { n: formatShort(lang(), r.gems) }) : '')),
+    open && r.note ? h('p', { class: 'muted small' }, r.note) : null);
+}
+
+function trackerGemPath(tk) {
+  const p = tk.path;
+  if (!p || !p.range) return null;
+  return card(h('div', { class: 'card-title' }, tr('tk.path')),
+    h('p', { class: 'muted small' }, tr('tk.path.note', { from: p.range[0], to: p.range[1] })),
+    ...p.earlier.map((r, i) => gemStep(r, 1000 + i)),
+    ...p.steps.map(gemStep));
+}
+
+function trackerUnlocks(tk) {
+  if (!tk.unlocks?.length) return null;
+  return card(h('div', { class: 'card-title' }, tr('tk.unlocks')),
+    ...tk.unlocks.map(u => h('div', { class: 'ref-row' },
+      h('div', { class: 'row small' }, h('span', { class: 'grow' }, tr('tk.unlocks.level', { ob: u.level })), h('span', { class: 'muted' }, tr('tk.unlocks.items', { n: u.count }))),
+      h('div', { class: 'small muted' }, [...u.sections.map(s => tr('sec.' + s)), ...u.names].join(', ') + (u.count > u.names.length + u.sections.length ? '…' : '')))));
+}
+
 function screenTrackers() {
-  const items = [
-    ['trackers.damage', 'up-pickaxe-damage'],
-    ['trackers.gems', 'res-gem'],
-    ['trackers.ore', 'ore-tin'],
-    ['trackers.modes', 'menu-fishing'],
-    ['trackers.obelisk', 'obelisk'],
-  ];
+  const dirs = directions(state.game);
+  const current = dirs.some(d => d.id === state.store.settings.tracker) ? state.store.settings.tracker : dirs[0]?.id;
+  const chips = h('div', { class: 'chips' }, ...dirs.map(d => h('button', {
+    class: 'chip' + (d.id === current ? ' active' : ''),
+    'aria-pressed': d.id === current ? 'true' : 'false',
+    onclick: () => { state.store.setSetting('tracker', d.id); render(); },
+  }, tr('trackers.' + d.id))));
+  const snap = state.store.latest();
+  if (!snap) return [chips, emptyExport()];
+  const tk = tracker(state.game, snap.export.stats, current);
+  if (!tk) return [chips];
   return [
-    card(...items.map(([key, ic]) => h('div', { class: 'list-row' }, icon(ic), h('span', {}, tr(key))))),
-    soon('soon.trackers'),
-  ];
+    chips,
+    trackerNow(tk),
+    tk.id === 'gems' ? trackerGemPath(tk) : null,
+    tk.id === 'obelisk' ? trackerUnlocks(tk) : null,
+    trackerSources(tk),
+    trackerNext(tk),
+  ].filter(Boolean);
 }
 
 function choice(key, options, current, labelKey) {

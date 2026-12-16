@@ -7,6 +7,7 @@ export const DEFAULT_SETTINGS = {
   size: 100,
   theme: 'game',
   tab: 'summary',
+  tracker: 'damage',
 };
 
 export const SIZES = [85, 100, 115, 130];

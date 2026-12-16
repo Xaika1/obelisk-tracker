@@ -8065,97 +8065,249 @@
       "cap": 1,
       "index": 0,
       "name": "Lucky Strikes",
-      "obelisk": 4
+      "obelisk": 4,
+      "stats": [
+       {
+        "effect": "+5%",
+        "stat": "Pickaxe Crit Chance"
+       },
+       {
+        "effect": "+15%",
+        "stat": "Pickaxe Crit Damage"
+       }
+      ]
      },
      {
       "cap": 1,
       "index": 1,
       "name": "Bigger Blasts",
-      "obelisk": 4
+      "obelisk": 4,
+      "stats": [
+       {
+        "effect": "+25%",
+        "stat": "Bomb Damage"
+       }
+      ]
      },
      {
       "cap": 1,
       "index": 2,
       "name": "Ore Efficiency",
-      "obelisk": 4
+      "obelisk": 4,
+      "stats": [
+       {
+        "effect": "+5%",
+        "stat": "Double Craft Chance"
+       }
+      ]
      },
      {
       "cap": 1,
       "index": 3,
       "name": "Swing Harder",
-      "obelisk": 4
+      "obelisk": 4,
+      "stats": [
+       {
+        "effect": "+20%",
+        "stat": "Pickaxe Damage"
+       }
+      ]
      },
      {
       "cap": 1,
       "index": 4,
       "name": "Ingot Intuition",
-      "obelisk": 4
+      "obelisk": 4,
+      "stats": [
+       {
+        "effect": "-10",
+        "stat": "Pickaxe Bar Cost"
+       }
+      ]
      },
      {
       "cap": 1,
       "index": 5,
       "name": "All-Round Bomber",
-      "obelisk": 4
+      "obelisk": 4,
+      "stats": [
+       {
+        "effect": "+40%",
+        "stat": "Bomb Damage"
+       },
+       {
+        "effect": "+10%",
+        "stat": "Bomb Recharge Rate"
+       },
+       {
+        "effect": "+5%",
+        "stat": "Bomb Crit Chance"
+       }
+      ]
      },
      {
       "cap": 1,
       "index": 6,
       "name": "Arsenal Adancement",
-      "obelisk": 4
+      "obelisk": 4,
+      "stats": [
+       {
+        "effect": "+10",
+        "stat": "Increase Bomb Capacity"
+       },
+       {
+        "effect": "+10%",
+        "stat": "Bomb Damage"
+       },
+       {
+        "effect": "+1%",
+        "stat": "Free Bomb Chance"
+       }
+      ]
      },
      {
       "cap": 1,
       "index": 7,
       "name": "Easy Progressor",
-      "obelisk": 4
+      "obelisk": 4,
+      "stats": [
+       {
+        "effect": "-10%",
+        "stat": "Floor Clear Requirement"
+       },
+       {
+        "effect": "1.2x",
+        "stat": "Prestige Point Gain"
+       },
+       {
+        "effect": "1.2x",
+        "stat": "Ore Sell Price"
+       }
+      ]
      },
      {
       "cap": 1,
       "index": 8,
       "name": "Wait my Crits can Crit?",
-      "obelisk": 4
+      "obelisk": 4,
+      "stats": [
+       {
+        "effect": "+10%",
+        "stat": "Pickaxe Super Crit Chance"
+       }
+      ]
      },
      {
       "cap": 1,
       "index": 9,
       "name": "PP Go Up",
-      "obelisk": 4
+      "obelisk": 4,
+      "stats": [
+       {
+        "effect": "+25%",
+        "stat": "Prestige Point Gain"
+       },
+       {
+        "effect": "+25%",
+        "stat": "Exp Gain"
+       }
+      ]
      },
      {
       "cap": 1,
       "index": 10,
       "name": "Gems & Chests",
-      "obelisk": 4
+      "obelisk": 4,
+      "stats": [
+       {
+        "effect": "+1",
+        "stat": "Gems from Freebie"
+       },
+       {
+        "effect": "+1%",
+        "stat": "Freebie Relic Chance"
+       }
+      ]
      },
      {
       "cap": 1,
       "index": 11,
       "name": "Super Damage",
-      "obelisk": 4
+      "obelisk": 4,
+      "stats": [
+       {
+        "effect": "+40%",
+        "stat": "Pickaxe Damage"
+       },
+       {
+        "effect": "+20%",
+        "stat": "Pickaxe Crit Damage"
+       },
+       {
+        "effect": "+15%",
+        "stat": "Pickaxe Radius"
+       }
+      ]
      },
      {
       "cap": 1,
       "index": 12,
       "name": "Just Wait Faster",
-      "obelisk": 4
+      "obelisk": 4,
+      "stats": [
+       {
+        "effect": "-60s",
+        "stat": "Freebie Timer"
+       }
+      ]
      },
      {
       "cap": 1,
       "index": 13,
       "name": "Hefty Hammers",
-      "obelisk": 4
+      "obelisk": 4,
+      "stats": [
+       {
+        "effect": "+5%",
+        "stat": "Triple Craft Chance"
+       },
+       {
+        "effect": "+1%",
+        "stat": "10x Craft Chance"
+       }
+      ]
      },
      {
       "cap": 1,
       "index": 14,
       "name": "Relic Rampage",
-      "obelisk": 4
+      "obelisk": 4,
+      "stats": [
+       {
+        "effect": "+0.1% per Relic Chest Opened",
+        "stat": "Pickaxe Damage"
+       }
+      ]
      },
      {
       "cap": 1,
       "index": 15,
       "name": "Chronokeeper",
-      "obelisk": 4
+      "obelisk": 4,
+      "stats": [
+       {
+        "effect": "2x",
+        "stat": "Offline Items And Relics"
+       },
+       {
+        "effect": "+1",
+        "stat": "Banked Freebie Cap"
+       },
+       {
+        "effect": "+10",
+        "stat": "Bomb Capacity"
+       }
+      ]
      },
      {
       "cap": 1,
@@ -8167,25 +8319,61 @@
       "cap": 1,
       "index": 17,
       "name": "Mechanical Evolution",
-      "obelisk": 4
+      "obelisk": 4,
+      "stats": [
+       {
+        "effect": "+3",
+        "stat": "Drone Upgrade Level Cap"
+       }
+      ]
      },
      {
       "cap": 1,
       "index": 18,
       "name": "Treasue Hunter",
-      "obelisk": 4
+      "obelisk": 4,
+      "stats": [
+       {
+        "effect": "+1%",
+        "stat": "Freebie Relic Chance"
+       },
+       {
+        "effect": "+1% per 250 Relics Opened",
+        "stat": "Freebie Relic Chance"
+       }
+      ]
      },
      {
       "cap": 1,
       "index": 19,
       "name": "Demolition Expert",
-      "obelisk": 4
+      "obelisk": 4,
+      "stats": [
+       {
+        "effect": "+0.5% per Bomb Crit Chance",
+        "stat": "Bomb Crit Damage"
+       },
+       {
+        "effect": "+20%",
+        "stat": "Bomb Super Crit Chance"
+       },
+       {
+        "effect": "+3%",
+        "stat": "Free Bomb Chance"
+       }
+      ]
      },
      {
       "cap": 1,
       "index": 20,
       "name": "Wait My Super Crits Can Crit?",
-      "obelisk": 4
+      "obelisk": 4,
+      "stats": [
+       {
+        "effect": "+20%",
+        "stat": "Pickaxe Ultra Crit Chance"
+       }
+      ]
      },
      {
       "cap": 1,
@@ -8197,67 +8385,185 @@
       "cap": 1,
       "index": 22,
       "name": "Perfect Gold",
-      "obelisk": 4
+      "obelisk": 4,
+      "stats": [
+       {
+        "effect": "+2x",
+        "stat": "Golden Floor Ore Multiplier"
+       }
+      ]
      },
      {
       "cap": 1,
       "index": 23,
       "name": "Flamboyant Bombs",
-      "obelisk": 4
+      "obelisk": 4,
+      "stats": [
+       {
+        "effect": "+150%",
+        "stat": "Bomb Damage"
+       },
+       {
+        "effect": "+10%",
+        "stat": "Bomb Ultra Crit Chance"
+       },
+       {
+        "effect": "+5",
+        "stat": "Bomb Capacity"
+       }
+      ]
      },
      {
       "cap": 1,
       "index": 24,
       "name": "More Ore More Problems",
-      "obelisk": 4
+      "obelisk": 4,
+      "stats": [
+       {
+        "effect": "+2",
+        "stat": "Ores Per Floor"
+       },
+       {
+        "effect": "-10%",
+        "stat": "Bar Craft Cost"
+       }
+      ]
      },
      {
       "cap": 1,
       "index": 25,
       "name": "Free? That's A Great Price!",
-      "obelisk": 4
+      "obelisk": 4,
+      "stats": [
+       {
+        "effect": "-60s",
+        "stat": "Freebie Timer"
+       },
+       {
+        "effect": "+2%",
+        "stat": "Freebie Relic Chance"
+       },
+       {
+        "effect": "+5%",
+        "stat": "Freebie Refresh Chance"
+       }
+      ]
      },
      {
       "cap": 1,
       "index": 26,
       "name": "Wait My Ultra Crits Can Crit?",
-      "obelisk": 4
+      "obelisk": 4,
+      "stats": [
+       {
+        "effect": "+200%",
+        "stat": "Pickaxe Damage"
+       },
+       {
+        "effect": "+10%",
+        "stat": "Pickaxe Omega Crit Chance"
+       }
+      ]
      },
      {
       "cap": 1,
       "index": 27,
       "name": "Do These Upgrades Ever End",
-      "obelisk": 4
+      "obelisk": 4,
+      "stats": [
+       {
+        "effect": "+1",
+        "stat": "All Artifact Caps"
+       },
+       {
+        "effect": "+1",
+        "stat": "All Workshop Upgrade Caps"
+       }
+      ]
      },
      {
       "cap": 1,
       "index": 28,
       "name": "Optical Phenomenon",
-      "obelisk": 4
+      "obelisk": 4,
+      "stats": [
+       {
+        "effect": "+1%",
+        "stat": "Rainbow Floor Chance"
+       }
+      ]
      },
      {
       "cap": 1,
       "index": 29,
       "name": "Have You Tried Getting Luckier?",
-      "obelisk": 17
+      "obelisk": 17,
+      "stats": [
+       {
+        "effect": "+15%",
+        "stat": "All Pets level up chance"
+       },
+       {
+        "effect": "15x",
+        "stat": "Chest Meter Fill Rate"
+       }
+      ]
      },
      {
       "cap": 1,
       "index": 30,
       "name": "Stonks",
-      "obelisk": 17
+      "obelisk": 17,
+      "stats": [
+       {
+        "effect": "+1%",
+        "stat": "Stonks Chance: 200 Gems"
+       },
+       {
+        "effect": "+1%",
+        "stat": "Stonks Chance: 20 Item Chests"
+       },
+       {
+        "effect": "+1%",
+        "stat": "Stonks Chance: 10 Relic Chests"
+       }
+      ]
      },
      {
       "cap": 1,
       "index": 31,
       "name": "Gasoline Guzzler",
-      "obelisk": 18
+      "obelisk": 18,
+      "stats": [
+       {
+        "effect": "+20%",
+        "stat": "Fuel Duration"
+       },
+       {
+        "effect": "-10s",
+        "stat": "Coal Production"
+       },
+       {
+        "effect": "+25%",
+        "stat": "Coal Capacity"
+       }
+      ]
      },
      {
       "cap": 1,
       "index": 32,
       "name": "I Have Wares, If You Have Coin",
-      "obelisk": 18
+      "obelisk": 18,
+      "stats": [
+       {
+        "effect": "2x",
+        "stat": "Ore Sell Price"
+       },
+       {
+        "effect": "1.2x",
+        "stat": "Golden Floor Multiplier"
+       }
+      ]
      },
      {
       "cap": 1,
@@ -8269,43 +8575,129 @@
       "cap": 1,
       "index": 34,
       "name": "Saving for a Rainy Day",
-      "obelisk": 19
+      "obelisk": 19,
+      "stats": [
+       {
+        "effect": "+2",
+        "stat": "Banked Freebie Cap"
+       },
+       {
+        "effect": "+2",
+        "stat": "Banked Lootbug Cap"
+       },
+       {
+        "effect": "-1",
+        "stat": "Lootbug Gem Cost"
+       }
+      ]
      },
      {
       "cap": 1,
       "index": 35,
       "name": "Who's Asking For All These Bars?",
-      "obelisk": 20
+      "obelisk": 20,
+      "stats": [
+       {
+        "effect": "+2",
+        "stat": "Contract Points Earned"
+       },
+       {
+        "effect": "+8%",
+        "stat": "Triple Contract Chance"
+       },
+       {
+        "effect": "+1",
+        "stat": "Contract Upgrade Refunds Per Prestige"
+       }
+      ]
      },
      {
       "cap": 1,
       "index": 36,
       "name": "I'm Running Out Of Creative Names",
-      "obelisk": 20
+      "obelisk": 20,
+      "stats": [
+       {
+        "effect": "+1%",
+        "stat": "Rainbow Floor Chance"
+       },
+       {
+        "effect": "+2%",
+        "stat": "10x Craft Chance"
+       },
+       {
+        "effect": "-10%",
+        "stat": "Bar Craft Cost"
+       }
+      ]
      },
      {
       "cap": 1,
       "index": 37,
       "name": "Tons Of Damage",
-      "obelisk": 23
+      "obelisk": 23,
+      "stats": [
+       {
+        "effect": "2x",
+        "stat": "Pickaxe Damage"
+       },
+       {
+        "effect": "+15%",
+        "stat": "Pickaxe Ultra Crit Chance"
+       },
+       {
+        "effect": "+100%",
+        "stat": "Experience Gain"
+       }
+      ]
      },
      {
       "cap": 1,
       "index": 38,
       "name": "Ctrl+F 'Stars'",
-      "obelisk": 23
+      "obelisk": 23,
+      "stats": [
+       {
+        "effect": "Unlocks ability to follow Stars",
+        "stat": "Star Supernova Multi"
+       },
+       {
+        "effect": "+20%",
+        "stat": "Super Star Supernova Multi"
+       }
+      ]
      },
      {
       "cap": 1,
       "index": 39,
       "name": "Polychrome Power",
-      "obelisk": 26
+      "obelisk": 26,
+      "stats": [
+       {
+        "effect": "+0.03x per Poly Card",
+        "stat": "Pickaxe Damage"
+       },
+       {
+        "effect": "+0.03x per Poly Card",
+        "stat": "Ore Sell Price"
+       },
+       {
+        "effect": "+0.03x per Poly Card",
+        "stat": "Exp Gain"
+       }
+      ]
      },
      {
       "cap": 1,
       "index": 40,
       "name": "Three's A Crowd",
-      "obelisk": 26
+      "obelisk": 26,
+      "stats": [
+       {
+        "effect": "+1",
+        "stat": "Number of Drones"
+       }
+      ]
      },
      {
       "cap": 1,
@@ -8317,67 +8709,213 @@
       "cap": 3,
       "index": 42,
       "name": "Fishing with Friends",
-      "obelisk": 37
+      "obelisk": 37,
+      "stats": [
+       {
+        "effect": "+5",
+        "stat": "Fishing Drones"
+       },
+       {
+        "effect": "+10%",
+        "stat": "Fishing Drone Power"
+       },
+       {
+        "effect": "+3%",
+        "stat": "Fish Multiplier"
+       }
+      ]
      },
      {
       "cap": 3,
       "index": 43,
       "name": "Friendship Ended With Tier 1 Items",
-      "obelisk": 37
+      "obelisk": 37,
+      "stats": [
+       {
+        "effect": "+2",
+        "stat": "Tier 2 Items From Expert Notices"
+       },
+       {
+        "effect": "+15%",
+        "stat": "Item Duration"
+       },
+       {
+        "effect": "-10%",
+        "stat": "Notice Fish Req"
+       }
+      ]
      },
      {
       "cap": 3,
       "index": 44,
       "name": "Let's Pick Up The Pace",
-      "obelisk": 37
+      "obelisk": 37,
+      "stats": [
+       {
+        "effect": "-2s",
+        "stat": "Tick Speed"
+       },
+       {
+        "effect": "+2%",
+        "stat": "Double Tick Chance"
+       },
+       {
+        "effect": "+1%",
+        "stat": "Triple Tick Chance"
+       }
+      ]
      },
      {
       "cap": 3,
       "index": 45,
       "name": "With This Fish I Summon Two More Fish",
-      "obelisk": 37
+      "obelisk": 37,
+      "stats": [
+       {
+        "effect": "+1% per Fish Card",
+        "stat": "Fish Multiplier"
+       },
+       {
+        "effect": "+0.1% per Fish Card",
+        "stat": "Shiny Fish Chance"
+       }
+      ]
      },
      {
       "cap": 1,
       "index": 46,
       "name": "Block Bonker",
-      "obelisk": 30
+      "obelisk": 30,
+      "stats": [
+       {
+        "effect": "+1% per Highest Stage",
+        "stat": "Archaeology Damage"
+       },
+       {
+        "effect": "+1% per Highest Stage",
+        "stat": "Archaeology Max Stamina"
+       },
+       {
+        "effect": "+15",
+        "stat": "Speed Mod Gain"
+       }
+      ]
      },
      {
       "cap": 1,
       "index": 47,
       "name": "Avada Keda-'",
-      "obelisk": 30
+      "obelisk": 30,
+      "stats": [
+       {
+        "effect": "+5",
+        "stat": "Ability Duration"
+       },
+       {
+        "effect": "-10s",
+        "stat": "Ability Cooldown"
+       },
+       {
+        "effect": "+3%",
+        "stat": "Ability Instacharge Chance"
+       }
+      ]
      },
      {
       "cap": 3,
       "index": 48,
       "name": "Please Sir Don't Make Me Prestige Again",
-      "obelisk": 43
+      "obelisk": 43,
+      "stats": [
+       {
+        "effect": "+1",
+        "stat": "Contract Upgrade Refunds Per Prestige"
+       },
+       {
+        "effect": "+0.25%",
+        "stat": "10x Contract Point Chance"
+       }
+      ]
      },
      {
       "cap": 3,
       "index": 49,
       "name": "Insane In The Vein Gain",
-      "obelisk": 44
+      "obelisk": 44,
+      "stats": [
+       {
+        "effect": "+1x",
+        "stat": "Vein Polychrome Card Bonus"
+       },
+       {
+        "effect": "+6%",
+        "stat": "Rainbow Vein Multi"
+       }
+      ]
      },
      {
       "cap": 3,
       "index": 50,
       "name": "Ctrl+C Ctrl+V Stars",
-      "obelisk": 45
+      "obelisk": 45,
+      "stats": [
+       {
+        "effect": "+2",
+        "stat": "Orion Star Cap"
+       },
+       {
+        "effect": "+6%",
+        "stat": "Star Supernova Multi"
+       },
+       {
+        "effect": "+1%",
+        "stat": "Super Star 10x Chance"
+       }
+      ]
      },
      {
       "cap": 3,
       "index": 51,
       "name": "Motley School",
-      "obelisk": 50
+      "obelisk": 50,
+      "stats": [
+       {
+        "effect": "+10%",
+        "stat": "Rod Multiplier"
+       },
+       {
+        "effect": "-2",
+        "stat": "Abyss Dock Tick Req"
+       },
+       {
+        "effect": "-1",
+        "stat": "Tier 2 Dock Tick Req"
+       },
+       {
+        "effect": "+5",
+        "stat": "Fishing Drones"
+       }
+      ]
      },
      {
       "cap": 3,
       "index": 52,
       "name": "Completionist Gatekeeper",
-      "obelisk": 50
+      "obelisk": 50,
+      "stats": [
+       {
+        "effect": "+3% per Legendary Fish Owned",
+        "stat": "Tier 2 Dock Power"
+       },
+       {
+        "effect": "+2% per Legendary Fish Owned",
+        "stat": "Fishing Drone Power"
+       },
+       {
+        "effect": "+1% per Legendary Fish Owned",
+        "stat": "Super Shiny Fish Chance"
+       }
+      ]
      },
      {
       "cap": 1,
@@ -8395,49 +8933,161 @@
       "cap": 1,
       "index": 55,
       "name": "Leprechaun's Legacy",
-      "obelisk": 26
+      "obelisk": 26,
+      "stats": [
+       {
+        "effect": "1.10x",
+        "stat": "All Star Multi"
+       },
+       {
+        "effect": "1.10x",
+        "stat": "Vein Income Multi"
+       },
+       {
+        "effect": "1.10x",
+        "stat": "Golden Floor Multi"
+       },
+       {
+        "effect": "1.10x",
+        "stat": "Bomb Recharge Rate"
+       }
+      ]
      },
      {
       "cap": 3,
       "index": 56,
       "name": "Anyone Up Lootin' They Bugs",
-      "obelisk": 60
+      "obelisk": 60,
+      "stats": [
+       {
+        "effect": "+3",
+        "stat": "Banked Lootbug Cap"
+       },
+       {
+        "effect": "+4%",
+        "stat": "Lootbug Loot Multi"
+       }
+      ]
      },
      {
       "cap": 3,
       "index": 57,
       "name": "Call Of The Void",
-      "obelisk": 60
+      "obelisk": 60,
+      "stats": [
+       {
+        "effect": "+5%",
+        "stat": "Void Portal Multi"
+       },
+       {
+        "effect": "+4",
+        "stat": "Void Drone Grade Cap"
+       }
+      ]
      },
      {
       "cap": 1,
       "index": 58,
       "name": "Pond Yield",
-      "obelisk": 60
+      "obelisk": 60,
+      "stats": [
+       {
+        "effect": "+0.001x per Golden Frog Caught",
+        "stat": "Golden Frog Multiplier"
+       }
+      ]
      },
      {
       "cap": 3,
       "index": 59,
       "name": "Frog Frenzy",
-      "obelisk": 64
+      "obelisk": 64,
+      "stats": [
+       {
+        "effect": "+2",
+        "stat": "Frogger Drone Grade Cap"
+       },
+       {
+        "effect": "+1%",
+        "stat": "Triple Lootfrog Chance"
+       },
+       {
+        "effect": "+1",
+        "stat": "Frog Capacity"
+       }
+      ]
      },
      {
       "cap": 1,
       "index": 60,
       "name": "Idle Obelisk Mincer",
-      "obelisk": 64
+      "obelisk": 64,
+      "stats": [
+       {
+        "effect": "2.5x",
+        "stat": "Pickaxe Damage"
+       },
+       {
+        "effect": "+5",
+        "stat": "Scorpio Cap"
+       },
+       {
+        "effect": "+2",
+        "stat": "Contract Upgrade Cap"
+       },
+       {
+        "effect": "+1",
+        "stat": "Workshop Upgrade Cap"
+       }
+      ]
      },
      {
       "cap": 3,
       "index": 61,
       "name": "Why Are There Stars In My Mining Game",
-      "obelisk": 62
+      "obelisk": 62,
+      "stats": [
+       {
+        "effect": "+5%",
+        "stat": "Novagiant Combo Multi"
+       },
+       {
+        "effect": "+1%",
+        "stat": "Star Supergiant Chance"
+       },
+       {
+        "effect": "+3",
+        "stat": "Capricorn Cap"
+       },
+       {
+        "effect": "+2",
+        "stat": "Gemini Cap"
+       }
+      ]
      },
      {
       "cap": 3,
       "index": 62,
       "name": "I Buried It Here (55.251920, -6.483423)",
-      "obelisk": 64
+      "obelisk": 64,
+      "stats": [
+       {
+        "effect": "+2%",
+        "stat": "Golden Void Portal Chance"
+       },
+       {
+        "effect": "+2%",
+        "stat": "Galactic Floor Chance"
+       },
+       {
+        "effect": "+1%",
+        "stat": "Golden Ore Chance"
+       },
+       {
+        "effect": "+5",
+        "stat": "Chain Drone Grade Cap"
+       }
+      ]
      },
      {
       "cap": 1,
@@ -8449,25 +9099,73 @@
       "cap": 1,
       "index": 64,
       "name": "Portal Schmortal",
-      "obelisk": 70
+      "obelisk": 70,
+      "stats": [
+       {
+        "effect": "+1%",
+        "stat": "Galactic Portal Chance"
+       },
+       {
+        "effect": "+5%",
+        "stat": "Void Portal Chance"
+       },
+       {
+        "effect": "+20",
+        "stat": "Void Drone Grade Cap"
+       }
+      ]
      },
      {
       "cap": 1,
       "index": 65,
       "name": "Mess With The Bull",
-      "obelisk": 70
+      "obelisk": 70,
+      "stats": [
+       {
+        "effect": "+3",
+        "stat": "Minotaur Drone Grade Cap"
+       },
+       {
+        "effect": "+10%",
+        "stat": "Galactic Portal Multi"
+       },
+       {
+        "effect": "+3%",
+        "stat": "Prismatic Floor Chance"
+       }
+      ]
      },
      {
       "cap": 1,
       "index": 66,
       "name": "Straight Outta Yanille",
-      "obelisk": 71
+      "obelisk": 71,
+      "stats": [
+       {
+        "effect": "+10%",
+        "stat": "Arcanist Mana Regen"
+       },
+       {
+        "effect": "+1%",
+        "stat": "Essence Shiny Chance"
+       },
+       {
+        "effect": "+1%",
+        "stat": "Essence Brittle Chance"
+       }
+      ]
      },
      {
       "cap": 1,
       "index": 67,
       "name": "Fronks",
-      "obelisk": 72
+      "obelisk": 72,
+      "stats": [
+       {
+        "effect": "+2%",
+        "stat": "Massive Lootfrog Chance"
+       }
+      ]
      },
      {
       "cap": 1,
@@ -8496,6 +9194,12 @@
       "index": 1,
       "name": "Basic & Chain Damage",
       "obelisk": 1,
+      "stats": [
+       {
+        "effect": "+0.5x",
+        "stat": "Basic & Chain Damage"
+       }
+      ],
       "world": 1
      },
      {
@@ -8510,6 +9214,12 @@
       "index": 3,
       "name": "Chain Bomb Amount",
       "obelisk": 2,
+      "stats": [
+       {
+        "effect": "+1",
+        "stat": "Chain Bomb Amount"
+       }
+      ],
       "world": 1
      },
      {
@@ -8524,6 +9234,12 @@
       "index": 5,
       "name": "Bomb of Plenty Ore Multi",
       "obelisk": 3,
+      "stats": [
+       {
+        "effect": "+1x",
+        "stat": "Bomb of Plenty Ore Multi"
+       }
+      ],
       "world": 1
      },
      {
@@ -8538,6 +9254,12 @@
       "index": 7,
       "name": "Pickaxe Damage",
       "obelisk": 6,
+      "stats": [
+       {
+        "effect": "+3%",
+        "stat": "Pickaxe Damage"
+       }
+      ],
       "world": 1
      },
      {
@@ -8552,6 +9274,12 @@
       "index": 9,
       "name": "Exp Bomb Bonus",
       "obelisk": 8,
+      "stats": [
+       {
+        "effect": "+0.5x",
+        "stat": "Exp Bomb Bonus"
+       }
+      ],
       "world": 1
      },
      {
@@ -8559,6 +9287,12 @@
       "index": 10,
       "name": "Megabomb Damage",
       "obelisk": 9,
+      "stats": [
+       {
+        "effect": "+5x",
+        "stat": "Megabomb Damage"
+       }
+      ],
       "world": 1
      },
      {
@@ -8566,6 +9300,12 @@
       "index": 11,
       "name": "D20 Max Charges",
       "obelisk": 10,
+      "stats": [
+       {
+        "effect": "+1x",
+        "stat": "D20 Max Charges"
+       }
+      ],
       "world": 1
      },
      {
@@ -8573,6 +9313,12 @@
       "index": 12,
       "name": "Chance for 3x Charges",
       "obelisk": 12,
+      "stats": [
+       {
+        "effect": "+0.5%",
+        "stat": "Chance for 3x Charges"
+       }
+      ],
       "world": 1
      },
      {
@@ -8580,6 +9326,12 @@
       "index": 13,
       "name": "Infinity Scaling",
       "obelisk": 14,
+      "stats": [
+       {
+        "effect": "+0.001",
+        "stat": "Infinity Scaling"
+       }
+      ],
       "world": 1
      },
      {
@@ -8587,6 +9339,12 @@
       "index": 14,
       "name": "Transmuter Bar Multi",
       "obelisk": 18,
+      "stats": [
+       {
+        "effect": "+1x",
+        "stat": "Transmuter Bar Multi"
+       }
+      ],
       "world": 1
      },
      {
@@ -8594,6 +9352,12 @@
       "index": 15,
       "name": "Bomb Damage",
       "obelisk": 19,
+      "stats": [
+       {
+        "effect": "+35%",
+        "stat": "Bomb Damage"
+       }
+      ],
       "world": 2
      },
      {
@@ -8601,6 +9365,12 @@
       "index": 16,
       "name": "Megabomb Damage Mark",
       "obelisk": 20,
+      "stats": [
+       {
+        "effect": "+1x",
+        "stat": "Megabomb Damage Mark"
+       }
+      ],
       "world": 2
      },
      {
@@ -8615,6 +9385,12 @@
       "index": 18,
       "name": "Morph Chance",
       "obelisk": 42,
+      "stats": [
+       {
+        "effect": "+0.1%",
+        "stat": "Morph Chance"
+       }
+      ],
       "world": 3
      },
      {
@@ -8622,6 +9398,12 @@
       "index": 19,
       "name": "Pickaxe Damage",
       "obelisk": 42,
+      "stats": [
+       {
+        "effect": "+0.08x",
+        "stat": "Pickaxe Damage"
+       }
+      ],
       "world": 3
      },
      {
@@ -8629,6 +9411,12 @@
       "index": 20,
       "name": "Turns Ores Gold",
       "obelisk": 44,
+      "stats": [
+       {
+        "effect": "+0.15%",
+        "stat": "Turns Ores Gold"
+       }
+      ],
       "world": 3
      },
      {
@@ -8636,6 +9424,12 @@
       "index": 21,
       "name": "Bomb Damage",
       "obelisk": 42,
+      "stats": [
+       {
+        "effect": "+0.15x",
+        "stat": "Bomb Damage"
+       }
+      ],
       "world": 3
      },
      {
@@ -8643,6 +9437,12 @@
       "index": 22,
       "name": "Hamburger Bonus",
       "obelisk": 45,
+      "stats": [
+       {
+        "effect": "+0.12x",
+        "stat": "Hamburger Bonus"
+       }
+      ],
       "world": 3
      },
      {
@@ -8650,6 +9450,12 @@
       "index": 23,
       "name": "Plenty Bomb Multi",
       "obelisk": 48,
+      "stats": [
+       {
+        "effect": "+0.50x",
+        "stat": "Plenty Bomb Multi"
+       }
+      ],
       "world": 3
      },
      {
@@ -8657,6 +9463,12 @@
       "index": 24,
       "name": "Sushi Fishing Ticks",
       "obelisk": 55,
+      "stats": [
+       {
+        "effect": "+1",
+        "stat": "Sushi Fishing Ticks"
+       }
+      ],
       "world": 3
      },
      {
@@ -8664,6 +9476,12 @@
       "index": 25,
       "name": "Fishing Drone Power",
       "obelisk": 60,
+      "stats": [
+       {
+        "effect": "+0.02x",
+        "stat": "Fishing Drone Power"
+       }
+      ],
       "world": 3
      },
      {
@@ -8671,6 +9489,12 @@
       "index": 26,
       "name": "Pickaxe & Bomb Damage",
       "obelisk": 64,
+      "stats": [
+       {
+        "effect": "+0.10x",
+        "stat": "Pickaxe & Bomb Damage"
+       }
+      ],
       "world": 4
      },
      {
@@ -8678,6 +9502,12 @@
       "index": 27,
       "name": "Starfruit: All Star Multi",
       "obelisk": 64,
+      "stats": [
+       {
+        "effect": "+0.5%",
+        "stat": "Starfruit: All Star Multi"
+       }
+      ],
       "world": 4
      },
      {
@@ -8685,6 +9515,12 @@
       "index": 28,
       "name": "Bomb of Plenty Multi",
       "obelisk": 64,
+      "stats": [
+       {
+        "effect": "+1x",
+        "stat": "Bomb of Plenty Multi"
+       }
+      ],
       "world": 4
      },
      {
@@ -8692,6 +9528,12 @@
       "index": 29,
       "name": "Bomb Recharge Rate",
       "obelisk": 65,
+      "stats": [
+       {
+        "effect": "+0.25%",
+        "stat": "Bomb Recharge Rate"
+       }
+      ],
       "world": 4
      },
      {
@@ -8699,6 +9541,12 @@
       "index": 30,
       "name": "Lootfrog Loot Multi",
       "obelisk": 66,
+      "stats": [
+       {
+        "effect": "+0.50%",
+        "stat": "Lootfrog Loot Multi"
+       }
+      ],
       "world": 4
      },
      {
@@ -8706,6 +9554,12 @@
       "index": 31,
       "name": "Veinseeker Drone Grade Cap",
       "obelisk": 70,
+      "stats": [
+       {
+        "effect": "+1",
+        "stat": "Veinseeker Drone Grade Cap"
+       }
+      ],
       "world": 4
      },
      {
@@ -8713,6 +9567,12 @@
       "index": 32,
       "name": "Transmuter Bar Multi",
       "obelisk": 71,
+      "stats": [
+       {
+        "effect": "+1x",
+        "stat": "Transmuter Bar Multi"
+       }
+      ],
       "world": 4
      },
      {
@@ -8720,6 +9580,12 @@
       "index": 33,
       "name": "Golden Void Portal Chance",
       "obelisk": 72,
+      "stats": [
+       {
+        "effect": "+0.15%",
+        "stat": "Golden Void Portal Chance"
+       }
+      ],
       "world": 4
      },
      {
@@ -8727,6 +9593,12 @@
       "index": 34,
       "name": "Wizard Loot Multi",
       "obelisk": 70,
+      "stats": [
+       {
+        "effect": "+0.50%",
+        "stat": "Wizard Loot Multi"
+       }
+      ],
       "world": 4
      },
      {
@@ -8734,6 +9606,12 @@
       "index": 35,
       "name": "Spell Level Up Chance",
       "obelisk": 73,
+      "stats": [
+       {
+        "effect": "+0.75%",
+        "stat": "Spell Level Up Chance"
+       }
+      ],
       "world": 4
      },
      {
@@ -12117,6 +12995,970 @@
  "source": {
   "license": "CC BY-NC-SA 4.0",
   "site": "https://shminer.miraheze.org"
+ },
+ "trackers": {
+  "directions": [
+   {
+    "exclude": "archaeology|plenty|transmuter",
+    "fields": [
+     {
+      "en": "Pickaxe damage",
+      "fmt": "num",
+      "key": "pickaxe_damage",
+      "ru": "Урон кирки"
+     },
+     {
+      "en": "Hits per second",
+      "fmt": "num",
+      "key": "pickaxe_attack_speed_per_second",
+      "ru": "Ударов в секунду"
+     },
+     {
+      "en": "Crit chance",
+      "fmt": "pct",
+      "key": "pickaxe_crit_chance",
+      "ru": "Шанс крита"
+     },
+     {
+      "en": "Crit damage",
+      "fmt": "x",
+      "key": "pickaxe_crit_damage",
+      "ru": "Урон крита"
+     },
+     {
+      "en": "Super crit chance",
+      "fmt": "pct",
+      "key": "pickaxe_super_crit_chance",
+      "ru": "Шанс Super-крита"
+     },
+     {
+      "en": "Super crit damage",
+      "fmt": "x",
+      "key": "pickaxe_super_crit_damage",
+      "ru": "Урон Super-крита"
+     },
+     {
+      "en": "Ultra crit chance",
+      "fmt": "pct",
+      "key": "pickaxe_ultra_crit_chance",
+      "ru": "Шанс Ultra-крита"
+     },
+     {
+      "en": "Ultra crit damage",
+      "fmt": "x",
+      "key": "pickaxe_ultra_crit_damage",
+      "ru": "Урон Ultra-крита"
+     },
+     {
+      "en": "Omega crit chance",
+      "fmt": "pct",
+      "key": "pickaxe_omega_crit_chance",
+      "ru": "Шанс Omega-крита"
+     },
+     {
+      "en": "Omega crit damage",
+      "fmt": "x",
+      "key": "pickaxe_omega_crit_damage",
+      "ru": "Урон Omega-крита"
+     },
+     {
+      "en": "Pickaxe radius",
+      "fmt": "pct",
+      "key": "pickaxe_radius_percent",
+      "ru": "Радиус кирки"
+     },
+     {
+      "en": "Bomb damage",
+      "fmt": "num",
+      "key": "bomb_damage",
+      "ru": "Урон бомб"
+     },
+     {
+      "en": "Bomb crit chance",
+      "fmt": "pct",
+      "key": "bomb_crit_chance",
+      "ru": "Шанс крита бомб"
+     },
+     {
+      "en": "Bomb crit damage",
+      "fmt": "x",
+      "key": "bomb_crit_damage",
+      "ru": "Урон крита бомб"
+     },
+     {
+      "en": "Bomb capacity",
+      "fmt": "num",
+      "key": "bomb_capacity",
+      "ru": "Запас бомб"
+     },
+     {
+      "en": "Drone damage",
+      "fmt": "pct",
+      "key": "drone_damage_percent",
+      "ru": "Урон дронов"
+     }
+    ],
+    "icon": "up-pickaxe-damage",
+    "id": "damage",
+    "match": "damage|crit|attack speed|pickaxe radius|bomb capacity|increase bomb|bomb recharge|chain bomb|demolition|block bonker|infinity scaling|megabomb|charges",
+    "sections": []
+   },
+   {
+    "exclude": "gemini",
+    "fields": [
+     {
+      "en": "Freebie every",
+      "fmt": "sec",
+      "key": "freebie_cooldown_seconds",
+      "ru": "Freebie раз в"
+     },
+     {
+      "en": "Freebie gem bonus",
+      "fmt": "int",
+      "key": "freebie_gems_bonus",
+      "ru": "Бонус гемов Freebie"
+     },
+     {
+      "en": "Freebie ×5 chance",
+      "fmt": "pct",
+      "key": "freebie_5x_chance",
+      "ru": "Шанс Freebie ×5"
+     },
+     {
+      "en": "Freebie refresh chance",
+      "fmt": "pct",
+      "key": "freebie_refresh_chance",
+      "ru": "Шанс повторного Freebie"
+     },
+     {
+      "en": "Freebie bank",
+      "fmt": "int",
+      "key": "freebie_bank_cap",
+      "ru": "Запас Freebie"
+     },
+     {
+      "en": "Lootbug spawn rate",
+      "fmt": "x",
+      "key": "lootbug_spawn_rate",
+      "ru": "Появление Lootbug"
+     },
+     {
+      "en": "Lootbug loot",
+      "fmt": "x",
+      "key": "lootbug_loot_multi",
+      "ru": "Добыча с Lootbug"
+     },
+     {
+      "en": "Lootbug gem discount",
+      "fmt": "int",
+      "key": "lootbug_gem_cost_reduction",
+      "ru": "Скидка гемов на Lootbug"
+     },
+     {
+      "en": "Stonks chance",
+      "fmt": "pct",
+      "key": "stonks_chance",
+      "ru": "Шанс Stonks"
+     },
+     {
+      "en": "Double chest chance",
+      "fmt": "pct",
+      "key": "chest_double_chance",
+      "ru": "Шанс двойного сундука"
+     },
+     {
+      "en": "Chest item bonus",
+      "fmt": "int",
+      "key": "chest_items_bonus",
+      "ru": "Бонус предметов в сундуках"
+     }
+    ],
+    "icon": "res-gem",
+    "id": "gems",
+    "match": "freebie|gem|lootbug|stonks|chest|offline",
+    "sections": []
+   },
+   {
+    "exclude": "fish|notice|dock",
+    "fields": [
+     {
+      "en": "Ores per screen",
+      "fmt": "int",
+      "key": "ores_per_screen",
+      "ru": "Руды на экране"
+     },
+     {
+      "en": "Multi rock chance",
+      "fmt": "pct",
+      "key": "multi_rock_chance",
+      "ru": "Шанс мультикамня"
+     },
+     {
+      "en": "Ore sell price",
+      "fmt": "x",
+      "key": "ore_sell_price_multi",
+      "ru": "Цена продажи руды"
+     },
+     {
+      "en": "Ore income",
+      "fmt": "x",
+      "key": "ore_income_multi",
+      "ru": "Доход с руды"
+     },
+     {
+      "en": "Vein income",
+      "fmt": "x",
+      "key": "vein_income_multi",
+      "ru": "Доход с жил"
+     },
+     {
+      "en": "Vein spawn rate",
+      "fmt": "x",
+      "key": "vein_spawn_rate_multi",
+      "ru": "Появление жил"
+     },
+     {
+      "en": "Veins researched",
+      "fmt": "int",
+      "key": "vein_researched_array",
+      "ru": "Изучено жил"
+     },
+     {
+      "en": "Golden ore chance",
+      "fmt": "pct",
+      "key": "golden_ore_chance",
+      "ru": "Шанс золотой руды"
+     },
+     {
+      "en": "Golden floor chance",
+      "fmt": "pct",
+      "key": "golden_floor_chance",
+      "ru": "Шанс золотого этажа"
+     },
+     {
+      "en": "Golden floor multi",
+      "fmt": "x",
+      "key": "golden_floor_multi",
+      "ru": "Множитель золотого этажа"
+     },
+     {
+      "en": "Rainbow floor chance",
+      "fmt": "pct",
+      "key": "rainbow_floor_chance",
+      "ru": "Шанс радужного этажа"
+     },
+     {
+      "en": "Rainbow floor multi",
+      "fmt": "x",
+      "key": "rainbow_floor_multi",
+      "ru": "Множитель радужного этажа"
+     },
+     {
+      "en": "Galactic floor chance",
+      "fmt": "pct",
+      "key": "galactic_floor_chance",
+      "ru": "Шанс галактического этажа"
+     },
+     {
+      "en": "Void portal multi",
+      "fmt": "x",
+      "key": "void_portal_multi",
+      "ru": "Множитель портала"
+     },
+     {
+      "en": "Double craft chance",
+      "fmt": "pct",
+      "key": "double_craft_chance",
+      "ru": "Шанс двойной плавки"
+     },
+     {
+      "en": "Bar output",
+      "fmt": "x",
+      "key": "bar_output_multi",
+      "ru": "Выход слитков"
+     }
+    ],
+    "icon": "ore-tin",
+    "id": "ore",
+    "match": "\\bores?\\b|sell|income|vein|floor (chance|multi)|floor multiplier|portal|morph|turns ores gold|craft|\\bbar\\b|plenty|transmuter|ores per",
+    "sections": []
+   },
+   {
+    "exclude": null,
+    "fields": [
+     {
+      "en": "Rod power",
+      "fmt": "num",
+      "key": "fishing_rod_power",
+      "ru": "Сила удочки"
+     },
+     {
+      "en": "Fishing income",
+      "fmt": "x",
+      "key": "fishing_income_multi",
+      "ru": "Доход рыбалки"
+     },
+     {
+      "en": "Star spawn rate",
+      "fmt": "x",
+      "key": "star_spawn_rate",
+      "ru": "Появление звёзд"
+     },
+     {
+      "en": "All star multi",
+      "fmt": "x",
+      "key": "all_star_multi",
+      "ru": "Множитель звёзд"
+     },
+     {
+      "en": "Pet level-up chance",
+      "fmt": "x",
+      "key": "pet_levelup_chance_multi",
+      "ru": "Шанс уровня питомцев"
+     },
+     {
+      "en": "Drones",
+      "fmt": "int",
+      "key": "drone_count",
+      "ru": "Дронов"
+     },
+     {
+      "en": "Lootfrogs caught",
+      "fmt": "int",
+      "key": "lootfrogs_caught",
+      "ru": "Поймано лягушек"
+     },
+     {
+      "en": "Game speed",
+      "fmt": "x",
+      "key": "game_speed_multi",
+      "ru": "Скорость игры"
+     }
+    ],
+    "icon": "menu-fishing",
+    "id": "modes",
+    "match": null,
+    "sections": [
+     "fishing",
+     "enhance",
+     "notices",
+     "tributes",
+     "legendarycards",
+     "fishcards",
+     "stars",
+     "stargazing",
+     "superstars",
+     "pets",
+     "petquests",
+     "idols",
+     "drones",
+     "dronelevels",
+     "challenges"
+    ]
+   },
+   {
+    "exclude": null,
+    "fields": [
+     {
+      "en": "Obelisk level",
+      "fmt": "int",
+      "key": "obelisk_level",
+      "ru": "Уровень обелиска"
+     },
+     {
+      "en": "Worlds unlocked",
+      "fmt": "int",
+      "key": "worlds_unlocked",
+      "ru": "Открыто миров"
+     },
+     {
+      "en": "Black hole level",
+      "fmt": "int",
+      "key": "black_hole_level",
+      "ru": "Уровень чёрной дыры"
+     },
+     {
+      "en": "Prestige points",
+      "fmt": "x",
+      "key": "prestige_point_multi",
+      "ru": "Очки престижа"
+     },
+     {
+      "en": "Experience",
+      "fmt": "x",
+      "key": "experience_multi",
+      "ru": "Опыт"
+     },
+     {
+      "en": "Level cap",
+      "fmt": "int",
+      "key": "xp_level_cap",
+      "ru": "Предел уровня"
+     },
+     {
+      "en": "Floor clear requirement",
+      "fmt": "x",
+      "key": "floor_clear_requirement_multi",
+      "ru": "Требование для этажа"
+     },
+     {
+      "en": "Obelisk cooldown",
+      "fmt": "x",
+      "key": "obelisk_cooldown_multi",
+      "ru": "Перезарядка обелиска"
+     }
+    ],
+    "icon": "obelisk",
+    "id": "obelisk",
+    "match": "prestige|\\bexp\\b|experience|obelisk|completionist|floor clear|speed mod",
+    "sections": []
+   }
+  ],
+  "gemPath": [
+   {
+    "gems": 250,
+    "note": "More Damage early - More Skins later",
+    "obelisk": [
+     0,
+     17
+    ],
+    "what": "Permanent Drone",
+    "where": "Gem Unlock"
+   },
+   {
+    "gems": 2000,
+    "note": "Early baseline requirement",
+    "obelisk": [
+     0,
+     17
+    ],
+    "what": "Pickaxe Damage → Level 10",
+    "where": "Gem Upgrade"
+   },
+   {
+    "gems": 1000,
+    "note": "Work on your Bomb Cap ASAP",
+    "obelisk": [
+     0,
+     17
+    ],
+    "what": "Battery Bomb",
+    "where": "Gem Unlock"
+   },
+   {
+    "gems": 750,
+    "note": "",
+    "obelisk": [
+     0,
+     17
+    ],
+    "what": "Transmuter Bomb",
+    "where": "Gem Unlock"
+   },
+   {
+    "gems": 500,
+    "note": "Required for Challenge 6",
+    "obelisk": [
+     0,
+     17
+    ],
+    "what": "Megabomb",
+    "where": "Gem Unlock"
+   },
+   {
+    "gems": 250,
+    "note": "Direct gem income increase",
+    "obelisk": [
+     0,
+     17
+    ],
+    "skill": 10,
+    "what": "Gems & Chests",
+    "where": "Skill"
+   },
+   {
+    "gems": 375,
+    "note": "Faster overall progression",
+    "obelisk": [
+     0,
+     17
+    ],
+    "skill": 7,
+    "what": "Easy Progressor",
+    "where": "Skill"
+   },
+   {
+    "gems": 500,
+    "note": "Direct gem income increase",
+    "obelisk": [
+     0,
+     17
+    ],
+    "skill": 12,
+    "what": "Just Wait Faster",
+    "where": "Skill"
+   },
+   {
+    "gems": 650,
+    "note": "Increases offline rewards",
+    "obelisk": [
+     0,
+     17
+    ],
+    "skill": 15,
+    "what": "Chronokeeper",
+    "where": "Skill"
+   },
+   {
+    "gems": 1250,
+    "note": "critical for overnight/offline play",
+    "obelisk": [
+     0,
+     17
+    ],
+    "skill": 21,
+    "what": "Auto-Bomber",
+    "where": "Skill"
+   },
+   {
+    "gems": 1500,
+    "note": "More gems",
+    "obelisk": [
+     0,
+     17
+    ],
+    "skill": 25,
+    "what": "Free? That’s A Great Price!",
+    "where": "Skill"
+   },
+   {
+    "gems": 625,
+    "note": "Major gem generation source",
+    "obelisk": [
+     0,
+     17
+    ],
+    "skill": 16,
+    "what": "Gem Bomb",
+    "where": "Skill"
+   },
+   {
+    "gems": 2750,
+    "note": "More gems, Items, Relics",
+    "obelisk": [
+     0,
+     17
+    ],
+    "skill": 30,
+    "what": "Stonks",
+    "where": "Skill"
+   },
+   {
+    "gems": 875,
+    "note": "More Relics",
+    "obelisk": [
+     0,
+     17
+    ],
+    "what": "Treasure Hunter",
+    "where": "Skill"
+   },
+   {
+    "gems": 7851,
+    "note": "*Skip Axolotl unless World 2 is unlocked",
+    "obelisk": [
+     17,
+     29
+    ],
+    "what": "Buy pets as soon as they can be leveled",
+    "where": "Pets"
+   },
+   {
+    "gems": 1250,
+    "note": "Highest ROI bomb cards",
+    "obelisk": [
+     17,
+     29
+    ],
+    "what": "Gild Bombs: gem, cherry, battery, D20",
+    "where": "Cards"
+   },
+   {
+    "gems": 4885,
+    "note": "Avoid over-investing early",
+    "obelisk": [
+     17,
+     29
+    ],
+    "what": "Upgrade generators periodically (target lvl 16)",
+    "where": "Generators"
+   },
+   {
+    "gems": null,
+    "note": "Then alternate Statue → Vein → Statue etc. Buy 2x Vein Spawn rate if you struggle with Veins more than with gems.",
+    "obelisk": [
+     17,
+     29
+    ],
+    "what": "Unlock Stone Veins ASAP",
+    "where": "Mining"
+   },
+   {
+    "gems": null,
+    "note": "Best: Middle, Bottom-Left, Bottom-Middle, Middle-Right, Top-Left.",
+    "obelisk": [
+     17,
+     29
+    ],
+    "what": "Begin working on Statues",
+    "where": "Construct"
+   },
+   {
+    "gems": 8100,
+    "note": "Smoothest transition to World 2",
+    "obelisk": [
+     17,
+     29
+    ],
+    "what": "Get all 9 Statues (recommended path)",
+    "where": "Construct"
+   },
+   {
+    "gems": null,
+    "note": "15 bar and ore cards are required later (Extreme Challenge 5)",
+    "obelisk": [
+     30,
+     36
+    ],
+    "what": "Gild bar and ore cards as required for Statue/Challenge goals",
+    "where": "Cards"
+   },
+   {
+    "gems": 14400,
+    "note": "Also for extreme Challenge 6",
+    "obelisk": [
+     30,
+     36
+    ],
+    "what": "Gild all 9 statues",
+    "where": "Construct"
+   },
+   {
+    "gems": 4885,
+    "note": "",
+    "obelisk": [
+     30,
+     36
+    ],
+    "what": "Get the Generator to level 16",
+    "where": "Drones"
+   },
+   {
+    "gems": 1250,
+    "note": "Fuel Stargazing Drone early on to speed things up",
+    "obelisk": [
+     30,
+     36
+    ],
+    "what": "Unlock Taurus and Gemini",
+    "where": "Stargazing"
+   },
+   {
+    "gems": 11250,
+    "note": "Veinmorpher for active play with autobombing and a jumpstart for Stargazing",
+    "obelisk": [
+     30,
+     36
+    ],
+    "what": "Veinmorpher",
+    "where": "Skill-Tree"
+   },
+   {
+    "gems": 15000,
+    "note": "Ctrl+F for better offline gains",
+    "obelisk": [
+     30,
+     36
+    ],
+    "skill": 38,
+    "what": "Ctrl+F",
+    "where": "Skill-Tree"
+   },
+   {
+    "gems": 4750,
+    "note": "",
+    "obelisk": [
+     30,
+     36
+    ],
+    "what": "Buy all pets available",
+    "where": "Pets"
+   },
+   {
+    "gems": 18000,
+    "note": "Mainly unlocking Virgo and Scorpio Unlock more if you wanna Vein farm & always farm a Star as well",
+    "obelisk": [
+     30,
+     36
+    ],
+    "what": "Unlock stars 4–12 (your desired rate)",
+    "where": "Stargazing"
+   },
+   {
+    "gems": 1000,
+    "note": "Elixir card is the priority",
+    "obelisk": [
+     30,
+     36
+    ],
+    "what": "Gild elixir drone (more as desired)",
+    "where": "Cards"
+   },
+   {
+    "gems": 1500,
+    "note": "The only relevant quest at this point. It too is not strictly necessary.",
+    "obelisk": [
+     30,
+     36
+    ],
+    "what": "Crab quest skin",
+    "where": "Pets"
+   },
+   {
+    "gems": 7800,
+    "note": "Save your Chest until x13 - Minos Level 5 from Arch is required",
+    "obelisk": [
+     30,
+     36
+    ],
+    "what": "Items in Chests to x13",
+    "where": "Gem Upgrade"
+   },
+   {
+    "gems": 8700,
+    "note": "",
+    "obelisk": [
+     30,
+     36
+    ],
+    "skill": 37,
+    "what": "Tons of Damage (+ previous skill)",
+    "where": "Skill"
+   },
+   {
+    "gems": 5000,
+    "note": "Polychrome cards",
+    "obelisk": [
+     30,
+     36
+    ],
+    "skill": 41,
+    "what": "This Is Gonna Take A While..",
+    "where": "Skill"
+   },
+   {
+    "gems": 9000,
+    "note": "This is your First step on preparing for Plat Statues",
+    "obelisk": [
+     30,
+     36
+    ],
+    "what": "Gild ore cards until Floor 60",
+    "where": "Cards"
+   },
+   {
+    "gems": 9000,
+    "note": "This is your Second step on preparing for Plat Statues",
+    "obelisk": [
+     30,
+     36
+    ],
+    "what": "Gild bar cards until Floor 60",
+    "where": "Cards"
+   },
+   {
+    "gems": 5000,
+    "note": "",
+    "obelisk": [
+     30,
+     36
+    ],
+    "skill": 40,
+    "what": "Three's a Crowd",
+    "where": "Skill"
+   },
+   {
+    "gems": 32500,
+    "note": "Platinize Statues Guide",
+    "obelisk": [
+     30,
+     36
+    ],
+    "what": "Do Plat Strat",
+    "where": "Statues"
+   },
+   {
+    "gems": 6250,
+    "note": "",
+    "obelisk": [
+     30,
+     36
+    ],
+    "skill": 39,
+    "what": "Polychrome Power",
+    "where": "Skill"
+   },
+   {
+    "gems": 115,
+    "note": "Purchase all X10 Bomb Recharge, Relic Chests, Archaeology Banked Seconds, and Fishing Ticks (after investing 25-50k gems into fishing). Relic chests, Fishing and Archaeology are time gated and will accelerate your progress. X10 Bomb Recharge gives you more gems than it costs. You will keep buying these indefinitely",
+    "obelisk": [
+     37,
+     59
+    ],
+    "what": "Purchasing buffs",
+    "where": "Lootbugs"
+   },
+   {
+    "gems": 3500,
+    "note": "Farm the star on either Floor 65 or 69, Making sure to farm gems while farming the star (Elixir, Frog and Bear(if active))",
+    "obelisk": [
+     37,
+     59
+    ],
+    "what": "Unlocking the Orion Star in World 3",
+    "where": "Stargazing"
+   },
+   {
+    "gems": null,
+    "note": "Focusing on Cards that increase your Gem gains first",
+    "obelisk": [
+     37,
+     59
+    ],
+    "what": "Gilding most/all cards",
+    "where": "Cards"
+   },
+   {
+    "gems": 78000,
+    "note": "Buying Fragments first, then Stamina, and then Experience. Make sure you PAUSE your Archaeology ticks when buying the gem upgrades. Gild all of your Archaeology cards before you use your ticks and the cards you get from using ticks. Pausing to buy upgrades. Use the Archaeology Simulator to push to floor 100.",
+    "obelisk": [
+     37,
+     59
+    ],
+    "what": "Buying all Archaeology Upgrades",
+    "where": "Archaeology"
+   },
+   {
+    "gems": 18105,
+    "note": "You need this for the Nyx Legendary Idol and for Level 15 drones",
+    "obelisk": [
+     37,
+     59
+    ],
+    "what": "Get the Generator to Level 20",
+    "where": "Drones"
+   },
+   {
+    "gems": 100000,
+    "note": "You will need to use the Fishing sheet to make the best progress for spending your gems. You will be buying these upgrades gradually, eventually removing the World 3 -30% speed debuff (IF you have already removed the debuff, you can push off the gem spending until you start doing legendary fish)",
+    "obelisk": [
+     37,
+     59
+    ],
+    "what": "Start Buying Fishing Gem upgrades",
+    "where": "Fishing"
+   },
+   {
+    "gems": 54000,
+    "note": "All 9 W3 statues should be built before touching fishing tributes.",
+    "obelisk": [
+     60,
+     65
+    ],
+    "what": "Statues",
+    "where": "Construct"
+   },
+   {
+    "gems": 290000,
+    "note": "In order: Dock 1 Tribute 1, Dock 2 Tribute 1, Gild Dock 2 Legendary Card, Gild Dock 1 Legendary Card, Dock 1 Tribute 2.",
+    "obelisk": [
+     60,
+     65
+    ],
+    "what": "Legendary Fish Tributes & Card Gilds",
+    "where": "Fishing"
+   },
+   {
+    "gems": 295000,
+    "note": "Complete your world 3 statue gilds and platinize 2-4 of them. YOU SHOULD HAVE DINO LEVEL 10 BY THIS POINT Plats 3-4 might be hard for ftp players at this point, founders shouldn't have too much issue pushing 3-4 before going back to tributes.",
+    "obelisk": [
+     60,
+     65
+    ],
+    "what": "W3 Statue Gilds & 2-4 Statue Plats",
+    "where": "Construct"
+   },
+   {
+    "gems": 150000,
+    "note": "Dock 2 Tribute 2, then Dock 5 Tribute 1 if caught. YOU SHOULD HAVE MR NIBBLES UNLOCKED BY THIS POINT",
+    "obelisk": [
+     60,
+     65
+    ],
+    "what": "Legendary Tributes",
+    "where": "Fishing"
+   },
+   {
+    "gems": 900000,
+    "note": "Depending on previous investment, you should have approximately two million gems invested before doing the next step.",
+    "obelisk": [
+     60,
+     65
+    ],
+    "what": "Fishing Enhance Upgrades",
+    "where": "Fishing"
+   },
+   {
+    "gems": 925000,
+    "note": "Complete Dock 6 Tribute 1 & 2.",
+    "obelisk": [
+     60,
+     65
+    ],
+    "what": "Legendary Tributes",
+    "where": "Fishing"
+   },
+   {
+    "gems": null,
+    "note": "Heavily depends on if you picked up any of the other legendary card gilds while waiting on statues. Although you should have all of them gilded before going into T2 Fishing.",
+    "obelisk": [
+     60,
+     65
+    ],
+    "what": "The rest of the Legendary Fish gilds",
+    "where": "Cards"
+   },
+   {
+    "gems": null,
+    "note": "(WIP) Even though most players will reach Tier 2 fishing around ob62, getting as many sources of drone power / fishing power are very necessary, as the first few t2 upgrades don't pull punches on their fish cost, while the fishing power needed for the t2 fish is high to start.",
+    "obelisk": [
+     60,
+     65
+    ],
+    "what": "Tier 2 Fishing",
+    "where": "Fishing"
+   },
+   {
+    "gems": 700000,
+    "note": "These should be done alongside the t2 notice upgrades and early T2 Legendary Fish tributes",
+    "obelisk": [
+     60,
+     65
+    ],
+    "what": "W3 Statue Plats 5-9",
+    "where": "Construct"
+   }
+  ]
  },
  "worlds": [
   {

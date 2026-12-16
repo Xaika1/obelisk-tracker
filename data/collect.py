@@ -6,6 +6,7 @@ import sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import wikitable
 import progress
+import trackers
 
 SCHEMA = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'web', 'data', 'exportstats.schema.json')
 
@@ -270,6 +271,7 @@ def collect(root, schema=None):
     world_list = worlds(zone_list)
     ore_list = ores(root, world_list)
     card_map = cards(root, ore_list, zone_list)
+    prog = progress.build(root, schema)
     return {
         'source': SOURCE,
         'worlds': world_list,
@@ -279,7 +281,8 @@ def collect(root, schema=None):
         'cardCategories': card_categories(root),
         'skills': skills(root),
         'gaps': gaps(card_map),
-        'progress': progress.build(root, schema),
+        'progress': prog,
+        'trackers': trackers.build(root, prog['sections']),
     }
 
 

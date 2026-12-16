@@ -1,0 +1,75 @@
+[
+ {
+  "page_name": "User:Painezor/sandbox2",
+  "image": [
+   "Lucky Strikes.png",
+   "Lucky Strikes.png"
+  ],
+  "name": [
+   "Lucky Strikes",
+   "Lucky Strikes"
+  ],
+  "effect": [
+   "+5%",
+   "+15%"
+  ],
+  "json": "skill_tree_nodes_array[0]",
+  "stat": [
+   "Pickaxe Crit Chance",
+   "Pickaxe Crit Damage"
+  ],
+  "caps": [
+   1
+  ]
+ },
+ {
+  "page_name": "User:Painezor/sandbox2",
+  "image": [
+   "Bigger Blasts.png"
+  ],
+  "name": [
+   "Bigger Blasts"
+  ],
+  "effect": [
+   "+25%"
+  ],
+  "json": "skill_tree_nodes_array[1]",
+  "stat": [
+   "Bomb Damage"
+  ],
+  "caps": [
+   1
+  ]
+ },
+ {
+  "page_name": "User:Painezor/Workshop",
+  "image": [
+   "File:Workshop18.png"
+  ],
+  "name": [
+   "Morph Chance"
+  ],
+  "effect": [
+   "+0.1%"
+  ],
+  "json": "workshop_array[18]",
+  "stat": [
+   "Morph Chance"
+  ],
+  "caps": [
+   25
+  ]
+ },
+ {
+  "page_name": "x",
+  "name": [
+   "No json"
+  ],
+  "stat": [
+   "Bomb Damage"
+  ],
+  "effect": [
+   "+1%"
+  ]
+ }
+]
