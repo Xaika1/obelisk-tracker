@@ -14033,8 +14033,29 @@
      "ru": "Питомцы — покупать сразу, как откроются"
     },
     {
-     "en": "Veins and statues in Construct (from obelisk 19)",
-     "ru": "Жилы и статуи в Construct (с обелиска 19)"
+     "en": "Statues in Construct (from obelisk 19)",
+     "ru": "Статуи в Construct (с обелиска 19)",
+     "steps": [
+      {
+       "en": "Build 9 statues",
+       "id": "w1f-built",
+       "kind": "statues",
+       "min": 1,
+       "ru": "Построить 9 статуй",
+       "set": "set1"
+      },
+      {
+       "array": "pet_array",
+       "en": "Penguin pet — more bars",
+       "id": "w1f-penguin",
+       "index": 4,
+       "kind": "level",
+       "min": 1,
+       "name": "Penguin",
+       "ru": "Питомец Penguin — больше слитков",
+       "section": "pets"
+      }
+     ]
     },
     {
      "en": "Gild ore cards first, then bar cards",
@@ -14123,24 +14144,202 @@
    ],
    "focus": [
     {
-     "en": "Gild all 9 World 1 statues",
-     "ru": "Позолотить все 9 статуй мира 1"
+     "en": "World 1 statues",
+     "ru": "Статуи мира 1",
+     "steps": [
+      {
+       "en": "Gild all 9",
+       "id": "w2f-gild",
+       "kind": "statues",
+       "min": 2,
+       "ru": "Позолотить все 9",
+       "set": "set1"
+      },
+      {
+       "en": "Platinize all 9",
+       "id": "w2f-plat",
+       "kind": "statues",
+       "min": 3,
+       "ru": "Платина всех 9",
+       "set": "set1"
+      }
+     ]
     },
     {
-     "en": "Pets up to the 8th (Totem)",
-     "ru": "Питомцы до 8-го (Totem)"
+     "en": "Pets up to the 8th",
+     "ru": "Питомцы до 8-го",
+     "steps": [
+      {
+       "array": "pet_array",
+       "en": "Crab",
+       "id": "w2f-pet-crab",
+       "index": 0,
+       "kind": "level",
+       "min": 1,
+       "name": "Crab",
+       "ru": "Crab",
+       "section": "pets"
+      },
+      {
+       "array": "pet_array",
+       "en": "Dwarf",
+       "id": "w2f-pet-dwarf",
+       "index": 1,
+       "kind": "level",
+       "min": 1,
+       "name": "Dwarf",
+       "ru": "Dwarf",
+       "section": "pets"
+      },
+      {
+       "array": "pet_array",
+       "en": "Duck",
+       "id": "w2f-pet-duck",
+       "index": 2,
+       "kind": "level",
+       "min": 1,
+       "name": "Duck",
+       "ru": "Duck",
+       "section": "pets"
+      },
+      {
+       "array": "pet_array",
+       "en": "Rabbit",
+       "id": "w2f-pet-rabbit",
+       "index": 3,
+       "kind": "level",
+       "min": 1,
+       "name": "Rabbit",
+       "ru": "Rabbit",
+       "section": "pets"
+      },
+      {
+       "array": "pet_array",
+       "en": "Penguin",
+       "id": "w2f-pet-penguin",
+       "index": 4,
+       "kind": "level",
+       "min": 1,
+       "name": "Penguin",
+       "ru": "Penguin",
+       "section": "pets"
+      },
+      {
+       "array": "pet_array",
+       "en": "Axolotl",
+       "id": "w2f-pet-axolotl",
+       "index": 5,
+       "kind": "level",
+       "min": 1,
+       "name": "Axolotl",
+       "ru": "Axolotl",
+       "section": "pets"
+      },
+      {
+       "array": "pet_array",
+       "en": "Whale",
+       "id": "w2f-pet-whale",
+       "index": 6,
+       "kind": "level",
+       "min": 1,
+       "name": "Whale",
+       "ru": "Whale",
+       "section": "pets"
+      },
+      {
+       "array": "pet_array",
+       "en": "Totem",
+       "id": "w2f-pet-totem",
+       "index": 7,
+       "kind": "level",
+       "min": 1,
+       "name": "Totem",
+       "ru": "Totem",
+       "section": "pets"
+      }
+     ]
     },
     {
-     "en": "Stargazing: Taurus, Gemini, Virgo, Scorpio, then the 12th star",
-     "ru": "Звездочёт: Taurus, Gemini, Virgo, Scorpio, затем 12-я звезда"
+     "en": "Stargazing: stars that speed up star gain",
+     "ru": "Звездочёт: звёзды, которые ускоряют сбор звёзд",
+     "steps": [
+      {
+       "array": "stars_star_level_array",
+       "en": "Taurus",
+       "id": "w2f-star-taurus",
+       "index": 1,
+       "kind": "level",
+       "min": 1,
+       "name": "Taurus",
+       "ru": "Taurus",
+       "section": "stars"
+      },
+      {
+       "array": "stars_star_level_array",
+       "en": "Gemini",
+       "id": "w2f-star-gemini",
+       "index": 2,
+       "kind": "level",
+       "min": 1,
+       "name": "Gemini",
+       "ru": "Gemini",
+       "section": "stars"
+      },
+      {
+       "array": "stars_star_level_array",
+       "en": "Virgo",
+       "id": "w2f-star-virgo",
+       "index": 5,
+       "kind": "level",
+       "min": 1,
+       "name": "Virgo",
+       "ru": "Virgo",
+       "section": "stars"
+      },
+      {
+       "array": "stars_star_level_array",
+       "en": "Scorpio",
+       "id": "w2f-star-scorpio",
+       "index": 7,
+       "kind": "level",
+       "min": 1,
+       "name": "Scorpio",
+       "ru": "Scorpio",
+       "section": "stars"
+      },
+      {
+       "array": "stars_star_level_array",
+       "en": "Pisces",
+       "id": "w2f-star-pisces",
+       "index": 11,
+       "kind": "level",
+       "min": 1,
+       "name": "Pisces",
+       "ru": "Pisces",
+       "section": "stars"
+      }
+     ]
     },
     {
-     "en": "Archaeology: all upgrades first, then Dionysus",
-     "ru": "Археология: сначала все улучшения, потом Dionysus"
+     "en": "Archaeology: upgrades first, then Dionysus",
+     "ru": "Археология: сначала улучшения, потом Dionysus",
+     "steps": [
+      {
+       "array": "idols_array",
+       "en": "Dionysus maxed",
+       "id": "w2f-dionysus",
+       "index": 12,
+       "kind": "level",
+       "min": 5,
+       "name": "Dionysus",
+       "ru": "Dionysus на максимуме",
+       "section": "idols"
+      }
+     ]
     },
     {
-     "en": "Platinize World 1 statues, then fishing",
-     "ru": "Платина статуй мира 1, затем рыбалка"
+     "en": "Fishing — after platinizing statues",
+     "ru": "Рыбалка — после платины статуй"
     }
    ],
    "later": [
@@ -14245,8 +14444,34 @@
      "ru": "Снять штраф скорости мира 3 в объявлениях рыбалки"
     },
     {
-     "en": "World 3 statues: build, gild, platinize",
-     "ru": "Статуи мира 3: построить, позолотить, платина"
+     "en": "World 3 statues",
+     "ru": "Статуи мира 3",
+     "steps": [
+      {
+       "en": "Build 9",
+       "id": "w3f-built",
+       "kind": "statues",
+       "min": 1,
+       "ru": "Построить 9",
+       "set": "set2"
+      },
+      {
+       "en": "Gild 9",
+       "id": "w3f-gild",
+       "kind": "statues",
+       "min": 2,
+       "ru": "Позолотить 9",
+       "set": "set2"
+      },
+      {
+       "en": "Platinize 9",
+       "id": "w3f-plat",
+       "kind": "statues",
+       "min": 3,
+       "ru": "Платина 9",
+       "set": "set2"
+      }
+     ]
     },
     {
      "en": "Cthulhu tribute 2 — the 4th drone",

@@ -112,6 +112,7 @@ html { background: var(--head); } body { background: var(--bg); }
 .ref-row:first-of-type { border-top: 0; }
 .back { font-size: calc(22px * var(--scale)); line-height: 1; background: transparent; color: #fff; }
 .link:focus-visible, .group-row:focus-visible, .search:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.steps { display: flex; flex-direction: column; padding-left: 22px; }
 .src { display: flex; flex-direction: column; gap: 6px; padding: 8px 0; border-top: 1px solid var(--line); }
 .chips { flex: none; display: flex; gap: 6px; overflow-x: auto; padding-bottom: 2px; scrollbar-width: none; }
 .chip { flex: none; min-height: 36px; background: transparent; border: 2px solid var(--line); border-radius: 999px; padding: 0 12px; white-space: nowrap; }

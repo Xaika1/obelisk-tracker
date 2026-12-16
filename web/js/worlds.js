@@ -11,6 +11,11 @@ function num(v) {
 
 export function check(cond, stats, manual = {}) {
   const base = { id: cond.id, ru: cond.ru, en: cond.en, src: cond.src, kind: cond.kind };
+  if (Array.isArray(cond.steps) && cond.steps.length) {
+    const steps = cond.steps.map(c => check(c, stats, manual));
+    const value = steps.filter(c => c.done).length;
+    return { ...base, steps, done: value === steps.length, manual: false, value, need: steps.length };
+  }
   if (cond.kind === 'manual') {
     const done = manual[manualKey(cond.id)] === true;
     return { ...base, done, manual: true, value: null, need: null };
@@ -50,7 +55,7 @@ export function plan(game, stats, manual = {}) {
   return {
     world,
     next: next ? next.world : null,
-    focus: here.focus,
+    focus: here.focus.map(f => (f.steps ? check(f, stats, manual) : { ...f, done: false, value: null, need: null })),
     later: here.later,
     checks,
     done,

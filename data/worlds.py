@@ -12,7 +12,10 @@ PLAN = [
             ('Бомбы в мастерской и Battery Bomb из магазина', 'Bombs in the Workshop and the Battery Bomb from the Store'),
             ('Испытания: всегда берите нижнюю награду в списке', 'Challenges: always buy the bottom reward in the list'),
             ('Питомцы — покупать сразу, как откроются', 'Pets: buy them as soon as they unlock'),
-            ('Жилы и статуи в Construct (с обелиска 19)', 'Veins and statues in Construct (from obelisk 19)'),
+            {'ru': 'Статуи в Construct (с обелиска 19)', 'en': 'Statues in Construct (from obelisk 19)', 'steps': [
+                {'id': 'w1f-built', 'kind': 'statues', 'set': 'set1', 'min': 'built', 'ru': 'Построить 9 статуй', 'en': 'Build 9 statues'},
+                {'id': 'w1f-penguin', 'kind': 'level', 'section': 'pets', 'name': 'Penguin', 'min': 1, 'ru': 'Питомец Penguin — больше слитков', 'en': 'Penguin pet — more bars'},
+            ]},
             ('Сначала золотить карты руд, потом слитков', 'Gild ore cards first, then bar cards'),
         ],
         'before': [
@@ -30,11 +33,22 @@ PLAN = [
     {
         'world': 2,
         'focus': [
-            ('Позолотить все 9 статуй мира 1', 'Gild all 9 World 1 statues'),
-            ('Питомцы до 8-го (Totem)', 'Pets up to the 8th (Totem)'),
-            ('Звездочёт: Taurus, Gemini, Virgo, Scorpio, затем 12-я звезда', 'Stargazing: Taurus, Gemini, Virgo, Scorpio, then the 12th star'),
-            ('Археология: сначала все улучшения, потом Dionysus', 'Archaeology: all upgrades first, then Dionysus'),
-            ('Платина статуй мира 1, затем рыбалка', 'Platinize World 1 statues, then fishing'),
+            {'ru': 'Статуи мира 1', 'en': 'World 1 statues', 'steps': [
+                {'id': 'w2f-gild', 'kind': 'statues', 'set': 'set1', 'min': 'gilded', 'ru': 'Позолотить все 9', 'en': 'Gild all 9'},
+                {'id': 'w2f-plat', 'kind': 'statues', 'set': 'set1', 'min': 'plat', 'ru': 'Платина всех 9', 'en': 'Platinize all 9'},
+            ]},
+            {'ru': 'Питомцы до 8-го', 'en': 'Pets up to the 8th', 'steps': [
+                {'id': 'w2f-pet-' + n.lower(), 'kind': 'level', 'section': 'pets', 'name': n, 'min': 1, 'ru': n, 'en': n}
+                for n in ('Crab', 'Dwarf', 'Duck', 'Rabbit', 'Penguin', 'Axolotl', 'Whale', 'Totem')
+            ]},
+            {'ru': 'Звездочёт: звёзды, которые ускоряют сбор звёзд', 'en': 'Stargazing: stars that speed up star gain', 'steps': [
+                {'id': 'w2f-star-' + n.lower(), 'kind': 'level', 'section': 'stars', 'name': n, 'min': 1, 'ru': n, 'en': n}
+                for n in ('Taurus', 'Gemini', 'Virgo', 'Scorpio', 'Pisces')
+            ]},
+            {'ru': 'Археология: сначала улучшения, потом Dionysus', 'en': 'Archaeology: upgrades first, then Dionysus', 'steps': [
+                {'id': 'w2f-dionysus', 'kind': 'level', 'section': 'idols', 'name': 'Dionysus', 'min': 'cap', 'ru': 'Dionysus на максимуме', 'en': 'Dionysus maxed'},
+            ]},
+            ('Рыбалка — после платины статуй', 'Fishing — after platinizing statues'),
         ],
         'before': [
             {'id': 'w2-plat', 'kind': 'statues', 'set': 'set1', 'min': 'plat', 'ru': 'Все 9 статуй мира 1 — платина', 'en': 'All 9 World 1 statues platinized', 'src': 'game'},
@@ -55,7 +69,11 @@ PLAN = [
         'focus': [
             ('Рыбалка, археология и звездочёт — параллельно', 'Fishing, archaeology and stargazing in parallel'),
             ('Снять штраф скорости мира 3 в объявлениях рыбалки', 'Remove the World 3 speed debuff in fishing notices'),
-            ('Статуи мира 3: построить, позолотить, платина', 'World 3 statues: build, gild, platinize'),
+            {'ru': 'Статуи мира 3', 'en': 'World 3 statues', 'steps': [
+                {'id': 'w3f-built', 'kind': 'statues', 'set': 'set2', 'min': 'built', 'ru': 'Построить 9', 'en': 'Build 9'},
+                {'id': 'w3f-gild', 'kind': 'statues', 'set': 'set2', 'min': 'gilded', 'ru': 'Позолотить 9', 'en': 'Gild 9'},
+                {'id': 'w3f-plat', 'kind': 'statues', 'set': 'set2', 'min': 'plat', 'ru': 'Платина 9', 'en': 'Platinize 9'},
+            ]},
             ('Подношение Cthulhu 2 — четвёртый дрон', 'Cthulhu tribute 2 — the 4th drone'),
             ('Чёрная дыра и звёзды', 'Black hole and stars'),
         ],
@@ -119,8 +137,26 @@ def monuments(root):
     return out
 
 
+def _cond(c, sections):
+    c = _resolve(dict(c), sections)
+    if c['kind'] == 'statues':
+        c['min'] = STATUE[c['min']]
+    if 'steps' in c:
+        c['steps'] = [_cond(x, sections) for x in c['steps']]
+    return c
+
+
+def _focus(f, sections):
+    if isinstance(f, tuple):
+        return {'ru': f[0], 'en': f[1]}
+    out = {'ru': f['ru'], 'en': f['en']}
+    if f.get('steps'):
+        out['steps'] = [_cond(x, sections) for x in f['steps']]
+    return out
+
+
 def _resolve(cond, sections):
-    if cond['kind'] != 'level':
+    if cond.get('kind') != 'level':
         return cond
     sec = next((s for s in sections if s['id'] == cond['section']), None)
     item = next((i for i in sec['items'] if i['name'] == cond['name']), None) if sec else None
@@ -136,16 +172,10 @@ def build(root, sections):
     opens = monuments(root)
     plan = []
     for w in PLAN:
-        before = []
-        for c in w['before']:
-            c = _resolve(dict(c), sections)
-            if c['kind'] == 'statues':
-                c['min'] = STATUE[c['min']]
-            before.append(c)
         plan.append({
             'world': w['world'],
-            'focus': [{'ru': ru, 'en': en} for ru, en in w['focus']],
-            'before': before,
+            'focus': [_focus(f, sections) for f in w['focus']],
+            'before': [_cond(c, sections) for c in w['before']],
             'later': [{'ru': ru, 'en': en} for ru, en in w['later']],
             'opens': opens.get(w['world']),
         })

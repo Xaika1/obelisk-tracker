@@ -100,3 +100,23 @@ test('current world is clamped and synthetic profiles get a plan', () => {
     assert.ok(p && p.done <= p.total, name);
   }
 });
+
+test('focus items with sub-steps get their own marks', () => {
+  const stats = empty(2);
+  let p = plan(game, stats);
+  const pets = p.focus.find(f => f.steps && f.steps.length === 8);
+  assert.ok(pets);
+  assert.equal(pets.value, 0);
+  assert.equal(pets.done, false);
+  const sec = game.progress.sections.find(s => s.id === 'pets');
+  for (let i = 0; i < 3; i++) stats[sec.array][i] = 1;
+  p = plan(game, stats);
+  assert.equal(p.focus.find(f => f.steps && f.steps.length === 8).value, 3);
+  for (let i = 0; i < 8; i++) stats[sec.array][i] = 1;
+  p = plan(game, stats);
+  assert.equal(p.focus.find(f => f.steps && f.steps.length === 8).done, true);
+  assert.ok(p.focus.some(f => !f.steps && f.done === false));
+  const nested = check({ id: 'n', steps: [{ id: 'a', kind: 'manual' }, { id: 'b', kind: 'obelisk', min: 1 }] }, { obelisk_level: 2 }, { [manualKey('a')]: true });
+  assert.equal(nested.done, true);
+  assert.equal(nested.need, 2);
+});

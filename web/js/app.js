@@ -388,15 +388,33 @@ function monumentText(opens) {
   return parts.join(' · ');
 }
 
-function checkRow(c) {
+function checkRow(c, sub = false) {
+  if (c.steps) return stepsRow(c);
   const mark = c.done ? '✓' : '○';
   const value = c.value !== null && c.need !== null ? `${formatNumber(lang(), c.value)}/${formatNumber(lang(), c.need)}` : '';
   return h('div', { class: 'item-row small' + (c.done ? ' done-row' : '') },
     h('span', { class: c.done ? 'green' : 'muted' }, mark),
-    h('span', { class: 'grow' }, txt(c), ' ', h('span', { class: 'muted' }, '· ' + tr('worlds.src.' + c.src))),
+    h('span', { class: 'grow' }, txt(c), c.src && !sub ? h('span', { class: 'muted' }, ' · ' + tr('worlds.src.' + c.src)) : null),
     c.manual
       ? h('button', { class: 'chip' + (c.done ? ' active' : ''), 'aria-pressed': c.done ? 'true' : 'false', onclick: () => { state.store.setManual(manualKey(c.id), c.done ? null : true); render(); } }, c.done ? tr('worlds.manual.undo') : tr('worlds.manual.mark'))
       : h('span', { class: c.done ? 'green' : '' }, value));
+}
+
+function stepsRow(c) {
+  const key = 'steps:' + (c.id || c.ru);
+  const open = state.open.has(key);
+  return h('div', { class: 'ref-row' },
+    h('button', { class: 'group-row', 'aria-expanded': open ? 'true' : 'false', onclick: toggle(key) },
+      h('span', { class: c.done ? 'green' : 'muted' }, c.done ? '✓' : '○'),
+      h('span', { class: 'grow small' }, txt(c)),
+      h('span', { class: 'small ' + (c.done ? 'green' : 'accent') }, `${c.value}/${c.need}`),
+      h('span', { class: 'chev' }, open ? '▴' : '▾')),
+    open ? h('div', { class: 'steps' }, ...c.steps.map(x => checkRow(x, true))) : null);
+}
+
+function focusRow(f) {
+  if (f.steps) return stepsRow(f);
+  return h('div', { class: 'item-row small' }, h('span', { class: 'muted' }, '•'), h('span', { class: 'grow' }, txt(f)));
 }
 
 function worldPlanCards(p) {
@@ -409,7 +427,12 @@ function worldPlanCards(p) {
     p.next ? h('div', { class: 'row small' }, h('span', { class: 'grow' }, tr('worlds.readiness', { next: p.next })), h('span', { class: 'accent' }, `${p.done} / ${p.total}`)) : null,
     p.next ? bar(p.total ? p.done / p.total : 0) : null,
     h('p', { class: p.ready ? 'green' : 'small' }, verdict)));
-  out.push(card(h('div', { class: 'card-title' }, tr('worlds.focus')), ...p.focus.map(f => h('div', { class: 'item-row small' }, h('span', { class: 'grow' }, txt(f))))));
+  const focusTodo = p.focus.filter(f => !f.done);
+  const focusDone = p.focus.filter(f => f.done);
+  out.push(card(h('div', { class: 'card-title' }, tr('worlds.focus')),
+    ...focusTodo.map(focusRow),
+    focusDone.length ? h('button', { class: 'link', onclick: toggle('focus:done') }, tr(state.open.has('focus:done') ? 'worlds.done.hide' : 'worlds.done.show', { n: focusDone.length })) : null,
+    ...(state.open.has('focus:done') ? focusDone.map(focusRow) : [])));
   if (p.next) {
     const key = 'worlds:done';
     const todo = p.checks.filter(c => !c.done);
@@ -417,9 +440,9 @@ function worldPlanCards(p) {
     out.push(card(
       h('div', { class: 'card-title' }, tr('worlds.before', { next: p.next })),
       h('p', { class: 'muted small' }, tr('worlds.before.note')),
-      ...todo.map(checkRow),
+      ...todo.map(c => checkRow(c)),
       done.length ? h('button', { class: 'link', onclick: toggle(key) }, tr(state.open.has(key) ? 'worlds.done.hide' : 'worlds.done.show', { n: done.length })) : null,
-      ...(state.open.has(key) ? done.map(checkRow) : []),
+      ...(state.open.has(key) ? done.map(c => checkRow(c)) : []),
       p.opens ? h('p', { class: 'small' }, tr('worlds.monument', { next: p.next, cost: monumentText(p.opens) })) : null));
   }
   out.push(card(h('div', { class: 'card-title' }, tr('worlds.keep')),
