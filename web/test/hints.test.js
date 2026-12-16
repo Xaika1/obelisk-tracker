@@ -118,3 +118,20 @@ test('real exports (local only): tips skip locked worlds and done items', async 
     }
   }
 });
+
+test('card ranks count only for categories with known cards and vanish when maxed', () => {
+  const stats = fixture('world2').stats;
+  const g = { ...game, progress: { sections: [] } };
+  for (let i = 0; i < 9; i++) for (const k of ['set1', 'set2', 'set3']) stats[`statue_${i}_${k}`] = 3;
+  assert.ok(!completionHints(g, stats).some(x => x.kind === 'cards'));
+  const cards = { 'Ores/Tin Ore': { rank: 2, src: 'manual' } };
+  const list = hints(g, stats, 'completion', { manual: { cards } });
+  const ores = list.find(x => x.id === 'c:cards:Ores');
+  assert.ok(ores && ores.steps.some(s => s.name === 'Tin Ore' && s.level === 2));
+  assert.ok(ores.steps.every(s => !s.world || s.world <= 2));
+  assert.ok(!list.some(x => x.id === 'c:cards:Bars'));
+  const maxed = completionHints(g, stats, { 'Ores/Tin Ore': { rank: 4, src: 'manual' } }).find(x => x.id === 'c:cards:Ores');
+  assert.ok(!maxed.steps.some(s => s.name === 'Tin Ore'));
+  const fish = completionHints(g, { ...stats, fishing_regular_card_array: [1] }, { 'Fish/Guppy': { rank: 1, src: 'manual' } });
+  assert.ok(!fish.some(x => x.id === 'c:cards:Fish'));
+});

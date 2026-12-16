@@ -6,6 +6,7 @@ import { progress, diff, series, linePath, reference } from './progress.js';
 import { directions, tracker, formatValue } from './trackers.js';
 import { plan, manualKey } from './worlds.js';
 import { hints, goalOptions, MODES } from './hints.js';
+import { RANKS, SHARDS, KEY as CARDS_KEY, cardList, counts, filterCards, setCard, parseText, merge, shardsFor, categories } from './cards.js';
 
 const TABS = [
   { id: 'summary', icon: 'menu-stats' },
@@ -15,9 +16,9 @@ const TABS = [
   { id: 'more', icon: 'menu-options' },
 ];
 
-const SUBSCREENS = { history: 'summary', reference: 'summary' };
+const SUBSCREENS = { history: 'summary', reference: 'summary', cards: 'more' };
 
-const state = { store: null, game: null, schema: null, toastTimer: 0, open: new Set(), ref: { query: '', kind: 'cards', world: 0, cat: '', limit: 40 } };
+const state = { store: null, game: null, schema: null, toastTimer: 0, open: new Set(), ref: { query: '', kind: 'cards', world: 0, cat: '', limit: 40 }, cards: { query: '', cat: '', hideDone: false, limit: 40, edit: '', paste: false } };
 
 const lang = () => state.store.settings.lang;
 const tr = (key, vars) => t(lang(), key, vars);
@@ -240,6 +241,7 @@ function screenSummary() {
     progressCard(p),
     changesCard(),
     h('div', { class: 'row gap' },
+      h('button', { class: 'btn', onclick: go('cards') }, tr('cards.title')),
       h('button', { class: 'btn', onclick: go('history') }, tr('history.title')),
       h('button', { class: 'btn', onclick: go('reference') }, tr('reference.title'))),
   ];
@@ -373,9 +375,115 @@ function screenReference() {
   ];
 }
 
+function savedCards() {
+  const m = state.store.manual()[CARDS_KEY];
+  return m && typeof m === 'object' ? m : {};
+}
+
+function allCards() {
+  const snap = state.store.latest();
+  const stats = snap ? snap.export.stats : {};
+  const worlds = snap ? Math.max(1, Math.round(stats.worlds_unlocked || 1)) : 1;
+  return cardList(state.game, stats, savedCards(), worlds);
+}
+
+function saveCards(next) {
+  state.store.setManual(CARDS_KEY, Object.keys(next).length ? next : null);
+}
+
+function rankName(r) {
+  return r ? tr('rank.' + RANKS[r]) : tr('cards.none');
+}
+
+function cardEditor(c) {
+  const set = (rank, shards) => () => { saveCards(setCard(savedCards(), c.id, rank, shards)); drawCards(); };
+  const kind = shardsFor(c.rank, c.top);
+  return h('div', { class: 'stack' },
+    h('div', { class: 'chips wrap' }, ...RANKS.slice(0, c.top + 1).map((_, r) => h('button', { class: 'chip' + (c.rank === r ? ' active' : ''), 'aria-pressed': c.rank === r ? 'true' : 'false', onclick: set(r, r === c.rank ? c.shards : 0) }, rankName(r)))),
+    kind ? h('div', { class: 'row gap' },
+      h('span', { class: 'grow small' }, tr('cards.shards.' + kind, { n: c.shards, m: SHARDS })),
+      h('button', { class: 'btn tiny', 'aria-label': tr('cards.minus'), onclick: set(c.rank, Math.max(0, c.shards - 1)) }, '−'),
+      h('button', { class: 'btn tiny', 'aria-label': tr('cards.plus'), onclick: set(c.rank, Math.min(SHARDS, c.shards + 1)) }, '+')) : null,
+    c.src === 'manual' ? h('button', { class: 'link', onclick: set(null) }, c.category in { Fish: 1, 'Legendary Fish': 1 } ? tr('cards.reset.export') : tr('cards.reset')) : null);
+}
+
+function cardLine(c) {
+  const open = state.cards.edit === c.id;
+  const kind = shardsFor(c.rank, c.top);
+  return h('div', { class: 'ref-row' },
+    h('button', { class: 'group-row', 'aria-expanded': open ? 'true' : 'false', onclick: () => { state.cards.edit = open ? '' : c.id; drawCards(); } },
+      h('span', { class: 'grow' }, c.name, h('span', { class: 'muted small' }, ' · ' + tr('cat.' + c.category) + (c.world ? ` · ${tr('summary.world')} ${c.world}` : ''))),
+      h('span', { class: c.rank ? (c.done ? 'ok' : '') : 'muted' }, rankName(c.rank) + (kind && c.shards ? ` · ${c.shards}/${SHARDS}` : '')),
+      c.src ? h('span', { class: 'badge' }, tr('cards.src.' + c.src)) : null),
+    open ? cardEditor(c) : null);
+}
+
+function cardsResults() {
+  const list = filterCards(allCards(), { query: state.cards.query, category: state.cards.cat, hideDone: state.cards.hideDone });
+  const shown = list.slice(0, state.cards.limit);
+  return [
+    h('div', { class: 'muted small' }, tr('ref.found', { n: list.length })),
+    ...shown.map(cardLine),
+    list.length > shown.length ? h('button', { class: 'btn ghost', onclick: () => { state.cards.limit += 40; drawCards(); } }, tr('progress.more', { n: list.length - shown.length })) : null,
+  ];
+}
+
+function drawCards() {
+  const box = document.getElementById('cards-list');
+  if (box) box.replaceChildren(...cardsResults().filter(Boolean));
+  const top = document.getElementById('cards-count');
+  if (top) top.replaceChildren(...cardsCount());
+}
+
+function cardsCount() {
+  const n = counts(allCards());
+  return [
+    h('div', { class: 'row' }, h('span', { class: 'grow' }, tr('cards.owned', { n: n.owned, m: n.total })), h('span', { class: 'muted small' }, tr('cards.max', { n: n.done }))),
+    h('div', { class: 'muted small' }, RANKS.slice(1).map((r, i) => `${tr('rank.' + r)} ${n.byRank[i + 1]}`).join(' · ')),
+  ];
+}
+
+function pasteCards(text) {
+  const { found, bad } = parseText(state.game, text);
+  const res = merge(savedCards(), found, 'manual');
+  saveCards(res.saved);
+  if (!found.length) toast(tr('cards.paste.none'), 'error');
+  else if (bad.length) toast(tr('cards.paste.some', { n: res.changes.length, bad: bad.length }), 'warn');
+  else toast(tr('cards.paste.ok', { n: res.changes.length }));
+  if (found.length) state.cards.paste = false;
+  render();
+}
+
+function screenCards() {
+  const cats = categories(state.game);
+  const pick = v => () => { state.cards.cat = v; state.cards.limit = 40; render(); };
+  const search = h('input', { class: 'search', type: 'search', placeholder: tr('cards.search'), value: state.cards.query, 'aria-label': tr('cards.search') });
+  search.addEventListener('input', () => { state.cards.query = search.value; state.cards.limit = 40; drawCards(); });
+  const area = h('textarea', { class: 'paste', rows: '5', placeholder: tr('cards.paste.hint') });
+  return [
+    card(h('div', { id: 'cards-count', class: 'stack' }, ...cardsCount()),
+      h('div', { class: 'row gap' },
+        h('button', { class: 'btn', disabled: 'disabled' }, tr('cards.auto')),
+        h('button', { class: 'btn ghost', onclick: () => { state.cards.paste = !state.cards.paste; render(); } }, tr('cards.manual'))),
+      h('p', { class: 'muted small' }, tr('cards.auto.soon')),
+      state.cards.paste ? h('div', { class: 'stack' },
+        h('p', { class: 'small' }, tr('cards.paste.note')),
+        area,
+        h('div', { class: 'row gap' },
+          h('button', { class: 'btn primary', onclick: () => pasteCards(area.value) }, tr('cards.paste.add')),
+          h('button', { class: 'btn ghost', onclick: () => pickFile(pasteCards) }, tr('cards.paste.file')))) : null),
+    card(search,
+      h('div', { class: 'chips' }, ...[['', tr('ref.all')], ...cats.map(c => [c, tr('cat.' + c)])].map(([v, label]) => h('button', { class: 'chip' + (state.cards.cat === v ? ' active' : ''), 'aria-pressed': state.cards.cat === v ? 'true' : 'false', onclick: pick(v) }, label))),
+      h('label', { class: 'row small' }, (() => { const cb = h('input', { type: 'checkbox' }); cb.checked = state.cards.hideDone; cb.addEventListener('change', () => { state.cards.hideDone = cb.checked; state.cards.limit = 40; drawCards(); }); return cb; })(), h('span', {}, tr('cards.hidedone'))),
+      h('p', { class: 'muted small' }, tr('cards.tap'))),
+    h('section', { class: 'card', id: 'cards-list' }, ...cardsResults().filter(Boolean)),
+  ];
+}
+
 function hintTitle(x) {
   if (x.kind === 'statues') return tr('hint.statues', { w: x.world });
   if (x.kind === 'world') return tr('hint.world', { w: x.world });
+  if (x.kind === 'cards') return tr('hint.cards', { cat: tr('cat.' + x.category) });
   if (x.kind === 'power') return `${tr('trackers.' + x.direction)}: ${tr('sec.' + x.section)}`;
   if (x.kind === 'direction') return tr('trackers.' + x.direction);
   return tr('sec.' + x.section);
@@ -717,6 +825,7 @@ function screenMore() {
   return [
     freebieCard(),
     h('div', { class: 'row gap' },
+      h('button', { class: 'btn', onclick: go('cards') }, tr('cards.title')),
       h('button', { class: 'btn', onclick: go('history') }, tr('history.title')),
       h('button', { class: 'btn', onclick: go('reference') }, tr('reference.title'))),
     card(
@@ -740,7 +849,7 @@ function screenMore() {
   ];
 }
 
-const SCREENS = { summary: screenSummary, next: screenNext, worlds: screenWorlds, trackers: screenTrackers, more: screenMore, history: screenHistory, reference: screenReference };
+const SCREENS = { summary: screenSummary, next: screenNext, worlds: screenWorlds, trackers: screenTrackers, more: screenMore, history: screenHistory, reference: screenReference, cards: screenCards };
 
 function render() {
   const tab = SCREENS[state.store.settings.tab] ? state.store.settings.tab : 'summary';

@@ -1,6 +1,7 @@
 import { progress } from './progress.js';
 import { tracker, directions } from './trackers.js';
 import { plan } from './worlds.js';
+import { cardList } from './cards.js';
 
 export const MODES = ['goals', 'power', 'completion'];
 export const LIMIT = 8;
@@ -40,7 +41,19 @@ function statueHints(stats, worlds) {
   return out;
 }
 
-export function completionHints(game, stats) {
+function cardHints(game, stats, cards, worlds) {
+  const groups = new Map();
+  for (const c of cardList(game, stats, cards, worlds)) {
+    const g = groups.get(c.category) || { known: false, steps: [] };
+    if (c.src) g.known = true;
+    if (!c.done) g.steps.push({ name: c.name, level: c.rank, cap: c.top, gain: c.top - c.rank, world: c.world });
+    groups.set(c.category, g);
+  }
+  return [...groups.entries()].filter(([cat, g]) => g.known && g.steps.length && cat !== 'Fish' && cat !== 'Legendary Fish')
+    .map(([category, g]) => ({ id: 'c:cards:' + category, kind: 'cards', category, points: g.steps.reduce((a, s) => a + s.gain, 0), steps: cheapest(g.steps), why: 'why.cards' }));
+}
+
+export function completionHints(game, stats, cards = {}) {
   const p = progress(game, stats);
   const out = [];
   for (const sec of game.progress?.sections || []) {
@@ -50,6 +63,7 @@ export function completionHints(game, stats) {
     out.push({ id: 'c:' + sec.id, kind: 'section', section: sec.id, points: steps.reduce((a, s) => a + s.gain, 0), steps: cheapest(steps), why: DISCOVER_ONLY.has(sec.id) ? 'why.discover' : 'why.cheap' });
   }
   out.push(...statueHints(stats, p.ctx.worlds));
+  out.push(...cardHints(game, stats, cards, p.ctx.worlds));
   out.sort((a, b) => avgLevel(a.steps.slice(0, STEPS)) - avgLevel(b.steps.slice(0, STEPS)) || b.points - a.points);
   return out.slice(0, LIMIT);
 }
@@ -114,7 +128,7 @@ export function goalHints(game, stats, manual = {}, goals = []) {
 }
 
 export function hints(game, stats, mode, { manual = {}, goals = [] } = {}) {
-  if (mode === 'completion') return completionHints(game, stats);
+  if (mode === 'completion') return completionHints(game, stats, manual.cards || {});
   if (mode === 'power') return powerHints(game, stats, manual);
   return goalHints(game, stats, manual, goals);
 }

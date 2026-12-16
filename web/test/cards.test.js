@@ -1,0 +1,123 @@
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import { fileURLToPath } from 'node:url';
+import { dirname, join } from 'node:path';
+import { cardList, counts, filterCards, setCard, parseText, toText, merge, maxRank, shardsFor, cardId, SHARDS, categories } from '../js/cards.js';
+
+const web = dirname(dirname(fileURLToPath(import.meta.url)));
+const game = JSON.parse(readFileSync(join(web, 'data', 'game.json'), 'utf8'));
+const byId = (list, id) => list.find(c => c.id === id);
+
+test('categories keep game order', () => {
+  const c = categories(game);
+  assert.equal(c[0], 'Ores');
+  assert.equal(c.length, Object.keys(game.cards).length);
+  assert.deepEqual(categories({ cards: { Zeta: [], Ores: [] } }), ['Ores', 'Zeta']);
+  assert.deepEqual(categories({}), []);
+});
+
+test('max rank follows infernal availability', () => {
+  assert.equal(maxRank(game.cards.Ores[0]), 4);
+  assert.equal(maxRank(game.cards.Bombs[0]), 3);
+  assert.equal(maxRank({ effects: {} }), 3);
+  assert.equal(shardsFor(2, 4), 'polychrome');
+  assert.equal(shardsFor(3, 4), 'infernal');
+  assert.equal(shardsFor(3, 3), null);
+  assert.equal(shardsFor(1, 4), null);
+});
+
+test('locked world cards are hidden, fish cards come from the export', () => {
+  const stats = { fishing_regular_card_array: [3, 2, 9], fishing_legendary_card_levels_array: [0] };
+  const list = cardList(game, stats, {}, 1);
+  assert.ok(list.every(c => !c.world || c.world <= 1));
+  assert.ok(cardList(game, stats, {}, 4).length > list.length);
+  const guppy = byId(list, cardId('Fish', game.cards.Fish[0].name));
+  assert.equal(guppy.rank, 3);
+  assert.equal(guppy.src, 'export');
+  assert.equal(byId(list, cardId('Fish', game.cards.Fish[2].name)).rank, 4);
+  assert.equal(byId(list, cardId('Fish', game.cards.Fish[3].name)).src, null);
+  assert.equal(byId(list, cardId('Ores', 'Tin Ore')).src, null);
+});
+
+test('manual value wins over export, auto does not', () => {
+  const id = cardId('Fish', game.cards.Fish[0].name);
+  const stats = { fishing_regular_card_array: [2] };
+  let c = byId(cardList(game, stats, { [id]: { rank: 4, src: 'manual' } }), id);
+  assert.equal(c.rank, 4);
+  assert.equal(c.src, 'manual');
+  c = byId(cardList(game, stats, { [id]: { rank: 4, src: 'auto' } }), id);
+  assert.equal(c.rank, 2);
+});
+
+test('set, clamp and shards', () => {
+  const id = cardId('Ores', 'Tin Ore');
+  let saved = setCard({}, id, 2, 6, 'manual', 5);
+  assert.deepEqual(saved[id], { rank: 2, shards: 6, src: 'manual', at: 5 });
+  let c = byId(cardList(game, {}, saved), id);
+  assert.equal(c.shards, 6);
+  saved = setCard(saved, id, 1, 6);
+  assert.equal(byId(cardList(game, {}, saved), id).shards, 0);
+  saved = setCard(saved, id, 9, 99);
+  c = byId(cardList(game, {}, saved), id);
+  assert.equal(c.rank, 4);
+  assert.ok(c.done);
+  const bomb = cardId('Bombs', game.cards.Bombs[0].name);
+  assert.equal(byId(cardList(game, {}, { [bomb]: { rank: 4 } }), bomb).rank, 3);
+  saved = setCard(saved, id, null);
+  assert.equal(saved[id], undefined);
+  assert.equal(byId(cardList(game, {}, { [id]: { rank: 'x', shards: 'y' } }), id).rank, 0);
+  assert.equal(byId(cardList(game, {}, { [id]: { rank: 3, shards: 50 } }), id).shards, SHARDS);
+});
+
+test('counts and filters', () => {
+  const id = cardId('Ores', 'Tin Ore');
+  const list = cardList(game, {}, { [id]: { rank: 4, src: 'manual' }, [cardId('Ores', 'Copper Ore')]: { rank: 2, src: 'manual' } });
+  const n = counts(list);
+  assert.equal(n.owned, 2);
+  assert.equal(n.done, 1);
+  assert.equal(n.known, 2);
+  assert.equal(n.byRank[4], 1);
+  assert.deepEqual(filterCards(list, { query: 'tin o' }).map(c => c.name).sort(), ['Tin Ore', 'VR-Tin Ore']);
+  assert.ok(filterCards(list, { category: 'Ores' }).every(c => c.category === 'Ores'));
+  assert.ok(!filterCards(list, { hideDone: true }).some(c => c.id === id));
+  assert.equal(filterCards(list).length, list.length);
+});
+
+test('parse a pasted list', () => {
+  const text = 'Tin Ore: gilded 6\nOres / Copper Ore - polychrome 3\nBasic Bomb: infernal\nАries: золотая\nTin Bar; 2\nnonsense line\nNope Ore: gilded\nTin Ore: wat\n\n';
+  const { found, bad } = parseText(game, text);
+  const get = id => found.find(f => f.id === id);
+  assert.deepEqual(get(cardId('Ores', 'Tin Ore')), { id: cardId('Ores', 'Tin Ore'), rank: 2, shards: 6 });
+  assert.equal(get(cardId('Ores', 'Copper Ore')).shards, 3);
+  assert.equal(get(cardId('Bombs', 'Basic Bomb')).rank, 3);
+  assert.equal(get(cardId('Bars', 'Tin Bar')).rank, 2);
+  assert.equal(bad.length, 4);
+  assert.equal(parseText(game, 'Tin Ore: standard 7').found[0].shards, 0);
+  assert.equal(parseText(game, 'Tin Ore: gilded 40').found[0].shards, SHARDS);
+});
+
+test('text round trip skips export values', () => {
+  const list = cardList(game, { fishing_regular_card_array: [3] }, { [cardId('Ores', 'Tin Ore')]: { rank: 2, shards: 6, src: 'manual' }, [cardId('Bombs', 'Basic Bomb')]: { rank: 1, src: 'auto' } });
+  const text = toText(list);
+  assert.equal(text.split('\n').length, 2);
+  const back = parseText(game, text).found;
+  assert.deepEqual(back.find(f => f.id === cardId('Ores', 'Tin Ore')), { id: cardId('Ores', 'Tin Ore'), rank: 2, shards: 6 });
+});
+
+test('auto results never overwrite manual values silently', () => {
+  const tin = cardId('Ores', 'Tin Ore');
+  const cu = cardId('Ores', 'Copper Ore');
+  const bomb = cardId('Bombs', 'Basic Bomb');
+  const saved = { [tin]: { rank: 2, shards: 1, src: 'manual' }, [cu]: { rank: 1, src: 'auto' }, [bomb]: { rank: 3, shards: 0, src: 'auto' } };
+  const r = merge(saved, [{ id: tin, rank: 3 }, { id: cu, rank: 2, shards: 4 }, { id: bomb, rank: 3 }], 'auto', 9);
+  assert.equal(r.saved[tin].rank, 2);
+  assert.equal(r.conflicts.length, 1);
+  assert.deepEqual(r.conflicts[0].to, { rank: 3, shards: 0 });
+  assert.deepEqual(r.saved[cu], { rank: 2, shards: 4, src: 'auto', at: 9 });
+  assert.equal(r.changes.length, 1);
+  assert.equal(r.changes[0].from.rank, 1);
+  const m = merge(saved, [{ id: tin, rank: 4 }, { id: 'Ores/New', rank: 1 }], 'manual', 9);
+  assert.equal(m.saved[tin].rank, 4);
+  assert.equal(m.changes[1].from, null);
+});
