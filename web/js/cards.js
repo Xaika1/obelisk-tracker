@@ -139,3 +139,33 @@ export function merge(saved, incoming, src = 'auto', now = Date.now()) {
   }
   return { saved: next, changes, conflicts };
 }
+
+export function fromScan(game, list) {
+  const known = new Map(cardList(game, {}, {}, 99).map(c => [c.id, c]));
+  const incoming = [];
+  let unknown = 0;
+  for (const x of Array.isArray(list) ? list : []) {
+    if (!x || FROM_EXPORT[x.category]) continue;
+    const card = x.name ? known.get(cardId(x.category, x.name)) : null;
+    if (!card) { unknown++; continue; }
+    const rank = clampRank(x.rank, card.top);
+    const shards = shardsFor(rank, card.top) ? Math.max(0, Math.min(SHARDS, Math.round(Number(x.shards) || 0))) : 0;
+    incoming.push({ id: card.id, rank, shards, sure: x.sure !== false });
+  }
+  return { incoming, unknown };
+}
+
+export function review(saved, incoming, now = Date.now()) {
+  const sure = incoming.filter(x => x.sure);
+  const res = merge(saved, sure, 'auto', now);
+  const doubtful = merge(saved, incoming.filter(x => !x.sure), 'auto', now);
+  const ask = [...res.conflicts.map(c => ({ ...c, why: 'manual' })), ...doubtful.changes.map(c => ({ ...c, why: 'unsure' })), ...doubtful.conflicts.map(c => ({ ...c, why: 'manual' }))];
+  const shown = res.changes.filter(c => c.from || c.to.rank > 0);
+  return { saved: res.saved, changes: shown, quiet: res.changes.length - shown.length, ask };
+}
+
+export function accept(saved, picks, src = 'auto', now = Date.now()) {
+  const next = { ...saved };
+  for (const c of picks) next[c.id] = { rank: c.to.rank, shards: c.to.shards || 0, src, at: now };
+  return next;
+}

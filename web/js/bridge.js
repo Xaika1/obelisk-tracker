@@ -52,6 +52,12 @@ export const bridge = {
   exportStats() {
     return call('exportStats');
   },
+  scanCards() {
+    return call('scanCards');
+  },
+  takeCards() {
+    return json(call('takeCards'), null);
+  },
   checkUpdate() {
     return call('checkUpdate');
   },

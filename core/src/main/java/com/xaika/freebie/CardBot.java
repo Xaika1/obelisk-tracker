@@ -1,0 +1,422 @@
+package com.xaika.freebie;
+
+import java.util.Collections;
+import java.util.List;
+
+public final class CardBot {
+    static final double THRESHOLD = 0.85;
+    static final long TAP_MS = 100;
+    static final long AFTER_TAP_MS = 1_500;
+    static final long AFTER_DRAG_MS = 700;
+    static final int ATTEMPTS = 3;
+    static final int BOTTOM_BAR = 600;
+    static final int CARDS_DX = -302;
+    static final int CARDS_DY = -840;
+    static final int[] OPTIONS_BUTTON = {80, 271};
+    static final int[] HIDE_UNOWNED = {80, 415};
+    static final int[] HIDE_MAXED = {80, 498};
+    static final int BOX = 26;
+    static final int BOX_ON = 200;
+    static final int TITLE_X0 = 55;
+    static final int TITLE_X1 = 240;
+    static final int TITLE_Y0 = 335;
+    static final int TITLE_Y1 = 365;
+    static final int TITLE_ON = 200;
+    static final int TOP_HEADER = 801;
+    static final int TOP_TOLERANCE = 12;
+    static final int DRAG_X = 540;
+    static final int DRAG_FROM = 1900;
+    static final int DRAG_TO = 1700;
+    static final int UP_FROM = 900;
+    static final int UP_TO = 2000;
+    static final long DRAG_MS = 600;
+    static final long HOLD_MS = 800;
+    static final int MAX_UP = 30;
+    static final int MAX_FRAMES = 80;
+    static final int STILL_FRAMES = 2;
+
+    public static final class Templates {
+        final Matcher.Image menuButton;
+        final Matcher.Image close;
+        final Matcher.Image options;
+        final Matcher.Image cardOdds;
+
+        public Templates(Matcher.Image menuButton, Matcher.Image close, Matcher.Image options, Matcher.Image cardOdds) {
+            this.menuButton = menuButton;
+            this.close = close;
+            this.options = options;
+            this.cardOdds = cardOdds;
+        }
+    }
+
+    public static final class Result {
+        public final boolean ok;
+        public final String message;
+        public final List<CardReader.Card> cards;
+        public final boolean restored;
+
+        Result(boolean ok, String message, List<CardReader.Card> cards, boolean restored) {
+            this.ok = ok;
+            this.message = message;
+            this.cards = cards;
+            this.restored = restored;
+        }
+
+        @Override
+        public String toString() {
+            return (ok ? "ok: " : "fail: ") + message + (restored ? "" : " (галочки не восстановлены)");
+        }
+    }
+
+    private final Collector.Device d;
+    private final Templates t;
+    private final CardReader.Atlas atlas;
+    private int[] buffer;
+    private boolean[] saved;
+
+    public CardBot(Collector.Device device, Templates templates, CardReader.Atlas atlas) {
+        this.d = device;
+        this.t = templates;
+        this.atlas = atlas;
+    }
+
+    public Result run() throws InterruptedException {
+        d.panelVisible(false);
+        saved = null;
+        Result r = null;
+        boolean restored = false;
+        try {
+            r = steps();
+        } finally {
+            try {
+                restored = restore();
+            } finally {
+                buffer = null;
+                d.panelVisible(true);
+                if (!restored) {
+                    d.log("карты: галочки не восстановлены, было " + describe(saved));
+                }
+            }
+        }
+        r = new Result(r.ok, r.message, r.cards, restored);
+        d.log("карты: " + r);
+        return r;
+    }
+
+    public static String json(List<CardReader.Card> cards) {
+        StringBuilder out = new StringBuilder("[");
+        for (CardReader.Card c : cards) {
+            if (out.length() > 1) {
+                out.append(',');
+            }
+            out.append("{\"category\":").append(quote(c.category))
+                .append(",\"name\":").append(c.name == null ? "null" : quote(c.name))
+                .append(",\"rank\":").append(c.rank)
+                .append(",\"shards\":").append(c.shards)
+                .append(",\"sure\":").append(c.sure)
+                .append('}');
+        }
+        return out.append(']').toString();
+    }
+
+    public static String quote(String s) {
+        StringBuilder out = new StringBuilder("\"");
+        for (char ch : s.toCharArray()) {
+            if (ch == '"' || ch == '\\') {
+                out.append('\\').append(ch);
+            } else if (ch < 0x20) {
+                out.append(String.format("\\u%04x", (int) ch));
+            } else {
+                out.append(ch);
+            }
+        }
+        return out.append('"').toString();
+    }
+
+    public static String describe(boolean[] boxes) {
+        if (boxes == null) {
+            return "неизвестно";
+        }
+        return "Hide Unowned " + (boxes[0] ? "вкл" : "выкл") + ", Hide Maxed " + (boxes[1] ? "вкл" : "выкл");
+    }
+
+    private Result fail(String message) {
+        return new Result(false, message, Collections.emptyList(), true);
+    }
+
+    private Result steps() throws InterruptedException {
+        if (!d.screenOn()) {
+            return fail("экран выключен");
+        }
+        if (!Collector.GAME.equals(d.activePackage())) {
+            return fail("игра не на экране");
+        }
+        Matcher.Image img = shot();
+        if (img == null) {
+            return fail("нет снимка экрана");
+        }
+        if (!cardsScreen(img)) {
+            if (!openCards(img)) {
+                return fail("не открылось меню карт");
+            }
+        }
+        img = optionsOpen();
+        if (img == null) {
+            return fail("не открылось окно Menu Options");
+        }
+        boolean[] was = boxes(img);
+        saved = was;
+        d.log("карты: было " + describe(was));
+        if (!setBoxes(img, new boolean[] {false, false})) {
+            return fail("не переключились галочки");
+        }
+        if (!closeOptions()) {
+            return fail("не закрылось окно Menu Options");
+        }
+        if (!toTop()) {
+            return fail("не долистал до начала списка");
+        }
+        CardReader reader = new CardReader(atlas);
+        img = shot();
+        if (img == null) {
+            return fail("нет снимка экрана");
+        }
+        reader.add(img.argb, img.width(), img.height());
+        int still = 0;
+        while (still < STILL_FRAMES) {
+            if (reader.frames() >= MAX_FRAMES) {
+                return fail("список не кончился за " + MAX_FRAMES + " кадров");
+            }
+            drag(DRAG_FROM, DRAG_TO);
+            img = shot();
+            if (img == null) {
+                return fail("нет снимка экрана");
+            }
+            int moved = reader.add(img.argb, img.width(), img.height());
+            if (moved < 0) {
+                return fail("сбилась склейка кадров на кадре " + reader.frames());
+            }
+            still = moved == 0 ? still + 1 : 0;
+        }
+        List<CardReader.Card> cards = reader.result();
+        if (cards.isEmpty()) {
+            return fail("карты не распознаны");
+        }
+        return new Result(true, "прочитано " + cards.size() + " карт, кадров " + reader.frames(), cards, true);
+    }
+
+    private boolean restore() throws InterruptedException {
+        if (saved == null) {
+            return true;
+        }
+        for (int attempt = 0; attempt < 2; attempt++) {
+            Matcher.Image img = shot();
+            if (img == null) {
+                continue;
+            }
+            if (!cardsScreen(img) && !openCards(img)) {
+                continue;
+            }
+            img = optionsOpen();
+            if (img == null) {
+                continue;
+            }
+            if (setBoxes(img, saved) && closeOptions()) {
+                saved = null;
+                return true;
+            }
+        }
+        return false;
+    }
+
+    boolean cardsScreen(Matcher.Image img) {
+        return Matcher.find(img, t.cardOdds, 0, 0, Collector.BASE_WIDTH, 400).score >= THRESHOLD;
+    }
+
+    private boolean openCards(Matcher.Image img) throws InterruptedException {
+        Matcher.Hit options = Matcher.find(img, t.options);
+        if (options.score < THRESHOLD) {
+            Matcher.Hit menu = bottom(img, t.menuButton);
+            if (menu.score < THRESHOLD) {
+                Matcher.Hit close = bottom(img, t.close);
+                if (close.score < THRESHOLD) {
+                    return false;
+                }
+                tap(close.cx, close.cy);
+                d.sleep(AFTER_TAP_MS);
+                img = shot();
+                if (img == null) {
+                    return false;
+                }
+                if (cardsScreen(img)) {
+                    return true;
+                }
+                options = Matcher.find(img, t.options);
+                if (options.score < THRESHOLD) {
+                    menu = bottom(img, t.menuButton);
+                    if (menu.score < THRESHOLD) {
+                        return false;
+                    }
+                }
+            }
+            if (options.score < THRESHOLD) {
+                tap(menu.cx, menu.cy);
+                img = waitFor(t.options);
+                if (img == null) {
+                    return false;
+                }
+                options = Matcher.find(img, t.options);
+            }
+        }
+        tap(options.cx + CARDS_DX, options.cy + CARDS_DY);
+        for (int i = 0; i < ATTEMPTS; i++) {
+            d.sleep(AFTER_TAP_MS);
+            img = shot();
+            if (img != null && cardsScreen(img)) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    static boolean optionsShown(Matcher.Image img) {
+        int[] px = img.argb;
+        int w = img.width();
+        int n = 0;
+        for (int y = TITLE_Y0; y < TITLE_Y1; y++) {
+            for (int x = TITLE_X0; x < TITLE_X1; x++) {
+                int p = px[y * w + x];
+                if (((p >> 16) & 255) > 200 && ((p >> 8) & 255) > 200 && (p & 255) < 100) {
+                    n++;
+                }
+            }
+        }
+        return n >= TITLE_ON;
+    }
+
+    static boolean box(Matcher.Image img, int[] at) {
+        int[] px = img.argb;
+        int w = img.width();
+        int n = 0;
+        for (int y = at[1] - BOX; y < at[1] + BOX; y++) {
+            for (int x = at[0] - BOX - 2; x < at[0] + BOX; x++) {
+                int p = px[y * w + x];
+                if (Math.min((p >> 16) & 255, Math.min((p >> 8) & 255, p & 255)) > 215) {
+                    n++;
+                }
+            }
+        }
+        return n >= BOX_ON;
+    }
+
+    static boolean[] boxes(Matcher.Image img) {
+        return new boolean[] {box(img, HIDE_UNOWNED), box(img, HIDE_MAXED)};
+    }
+
+    private Matcher.Image optionsOpen() throws InterruptedException {
+        Matcher.Image img = shot();
+        if (img != null && optionsShown(img)) {
+            return img;
+        }
+        for (int i = 0; i < ATTEMPTS; i++) {
+            tap(OPTIONS_BUTTON[0], OPTIONS_BUTTON[1]);
+            d.sleep(AFTER_TAP_MS);
+            img = shot();
+            if (img != null && optionsShown(img)) {
+                return img;
+            }
+        }
+        return null;
+    }
+
+    private boolean closeOptions() throws InterruptedException {
+        for (int i = 0; i < ATTEMPTS; i++) {
+            tap(OPTIONS_BUTTON[0], OPTIONS_BUTTON[1]);
+            d.sleep(AFTER_TAP_MS);
+            Matcher.Image img = shot();
+            if (img != null && !optionsShown(img)) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    private boolean setBoxes(Matcher.Image img, boolean[] want) throws InterruptedException {
+        int[][] at = {HIDE_UNOWNED, HIDE_MAXED};
+        for (int attempt = 0; attempt < ATTEMPTS; attempt++) {
+            boolean[] now = boxes(img);
+            boolean changed = false;
+            for (int i = 0; i < at.length; i++) {
+                if (now[i] != want[i]) {
+                    tap(at[i][0], at[i][1]);
+                    d.sleep(AFTER_TAP_MS);
+                    changed = true;
+                }
+            }
+            if (!changed) {
+                return true;
+            }
+            img = shot();
+            if (img == null || !optionsShown(img)) {
+                return false;
+            }
+        }
+        boolean[] now = boxes(img);
+        return now[0] == want[0] && now[1] == want[1];
+    }
+
+    static boolean atTop(Matcher.Image img) {
+        for (int y : CardReader.headerRows(img.argb, img.width())) {
+            if (Math.abs(y - TOP_HEADER) <= TOP_TOLERANCE) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    private boolean toTop() throws InterruptedException {
+        for (int i = 0; i <= MAX_UP; i++) {
+            Matcher.Image img = shot();
+            if (img != null && atTop(img)) {
+                return true;
+            }
+            if (i < MAX_UP) {
+                drag(UP_FROM, UP_TO);
+            }
+        }
+        return false;
+    }
+
+    private void drag(int from, int to) throws InterruptedException {
+        d.drag(DRAG_X, from, DRAG_X, to, DRAG_MS, HOLD_MS);
+        d.sleep(AFTER_DRAG_MS);
+    }
+
+    private Matcher.Hit bottom(Matcher.Image img, Matcher.Image tpl) {
+        return Matcher.find(img, tpl, 0, img.height() - BOTTOM_BAR, Collector.BASE_WIDTH, img.height());
+    }
+
+    private Matcher.Image waitFor(Matcher.Image tpl) throws InterruptedException {
+        for (int i = 0; i < ATTEMPTS; i++) {
+            d.sleep(AFTER_TAP_MS);
+            Matcher.Image img = shot();
+            if (img != null && Matcher.find(img, tpl).score >= THRESHOLD) {
+                return img;
+            }
+        }
+        return null;
+    }
+
+    private Matcher.Image shot() throws InterruptedException {
+        int[] px = d.grab(buffer);
+        if (px == null) {
+            return null;
+        }
+        buffer = px;
+        return new Matcher.Image(px, Collector.BASE_WIDTH, px.length / Collector.BASE_WIDTH);
+    }
+
+    private void tap(int x, int y) throws InterruptedException {
+        d.gesture(x, y, x, y, TAP_MS);
+    }
+}

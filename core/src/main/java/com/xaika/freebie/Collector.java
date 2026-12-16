@@ -49,6 +49,10 @@ public final class Collector {
         default boolean copy(String text) {
             return false;
         }
+
+        default void drag(int x1, int y1, int x2, int y2, long moveMs, long holdMs) throws InterruptedException {
+            gesture(x1, y1, x2, y2, moveMs + holdMs);
+        }
     }
 
     public interface Memory {

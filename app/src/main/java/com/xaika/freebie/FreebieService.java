@@ -56,6 +56,7 @@ public class FreebieService extends AccessibilityService implements Collector.De
     private Collector collector;
     private Exporter exporter;
     private volatile boolean exporting;
+    private volatile boolean scanning;
     private WindowManager wm;
     private View panel;
     private TextView button;
@@ -132,8 +133,65 @@ public class FreebieService extends AccessibilityService implements Collector.De
         return exporting;
     }
 
+    boolean busy() {
+        return exporting || scanning;
+    }
+
+    boolean scanCards() {
+        if (busy()) {
+            return false;
+        }
+        scanning = true;
+        new Thread(() -> {
+            boolean wasRunning = collector.isRunning();
+            String json = null;
+            String message;
+            try {
+                if (wasRunning) {
+                    collector.halt();
+                }
+                Intent game = getPackageManager().getLaunchIntentForPackage(Collector.GAME);
+                if (game == null) {
+                    message = "игра не установлена";
+                } else {
+                    game.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+                    startActivity(game);
+                    sleep(4_000);
+                    status("карты: читаю…");
+                    CardReader.Atlas atlas;
+                    try (InputStream in = getAssets().open("cards.bin")) {
+                        atlas = CardReader.Atlas.read(in);
+                    }
+                    CardBot bot = new CardBot(this, new CardBot.Templates(asset("export_menu_button.png"),
+                            asset("export_close.png"), asset("export_options.png"), asset("cards_odds.png")), atlas);
+                    CardBot.Result r = bot.run();
+                    message = r.restored ? r.message : r.message + " (галочки Menu Options не вернулись — проверьте вручную)";
+                    if (r.ok) {
+                        json = CardBot.json(r.cards);
+                    }
+                }
+            } catch (InterruptedException e) {
+                Thread.currentThread().interrupt();
+                message = "прервано";
+            } catch (Throwable t) {
+                log("карты: ошибка " + t);
+                message = "ошибка " + t.getClass().getSimpleName();
+            } finally {
+                scanning = false;
+                if (wasRunning) {
+                    collector.start();
+                }
+            }
+            status(json != null ? "карты прочитаны" : "карты: " + message);
+            startActivity(new Intent(this, MainActivity.class).setAction(MainActivity.CARDS)
+                    .putExtra(MainActivity.CARDS_JSON, json).putExtra(MainActivity.CARDS_MESSAGE, message)
+                    .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK));
+        }, "cards").start();
+        return true;
+    }
+
     boolean exportStats(boolean openGame) {
-        if (exporting || exporter == null) {
+        if (busy() || exporter == null) {
             return false;
         }
         exporting = true;
@@ -572,13 +630,33 @@ public class FreebieService extends AccessibilityService implements Collector.De
         path.moveTo(x1 * scale, y1 * scale);
         int nudge = x1 == x2 && y1 == y2 ? 1 : 0;
         path.lineTo(x2 * scale + nudge, y2 * scale);
-        GestureDescription gesture = new GestureDescription.Builder()
+        dispatch(new GestureDescription.Builder()
                 .addStroke(new GestureDescription.StrokeDescription(path, 0, durationMs))
-                .build();
+                .build(), durationMs);
+    }
+
+    @Override
+    public void drag(int x1, int y1, int x2, int y2, long moveMs, long holdMs) throws InterruptedException {
+        Path move = new Path();
+        move.moveTo(x1 * scale, y1 * scale);
+        move.lineTo(x2 * scale, y2 * scale);
+        GestureDescription.StrokeDescription first = new GestureDescription.StrokeDescription(move, 0, moveMs, true);
+        if (!dispatch(new GestureDescription.Builder().addStroke(first).build(), moveMs)) {
+            return;
+        }
+        Path hold = new Path();
+        hold.moveTo(x2 * scale, y2 * scale);
+        hold.lineTo(x2 * scale + 1, y2 * scale);
+        dispatch(new GestureDescription.Builder().addStroke(first.continueStroke(hold, 0, holdMs, false)).build(), holdMs);
+    }
+
+    private boolean dispatch(GestureDescription gesture, long durationMs) throws InterruptedException {
         CountDownLatch done = new CountDownLatch(1);
-        dispatchGesture(gesture, new GestureResultCallback() {
+        boolean[] ok = {false};
+        boolean sent = dispatchGesture(gesture, new GestureResultCallback() {
             @Override
             public void onCompleted(GestureDescription g) {
+                ok[0] = true;
                 done.countDown();
             }
 
@@ -587,6 +665,10 @@ public class FreebieService extends AccessibilityService implements Collector.De
                 done.countDown();
             }
         }, ui);
+        if (!sent) {
+            return false;
+        }
         done.await(durationMs + 2000, TimeUnit.MILLISECONDS);
+        return ok[0];
     }
 }

@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
-import { cardList, counts, filterCards, setCard, parseText, toText, merge, maxRank, shardsFor, cardId, SHARDS, categories } from '../js/cards.js';
+import { cardList, counts, filterCards, setCard, parseText, toText, merge, maxRank, shardsFor, cardId, SHARDS, categories, fromScan, review, accept } from '../js/cards.js';
 
 const web = dirname(dirname(fileURLToPath(import.meta.url)));
 const game = JSON.parse(readFileSync(join(web, 'data', 'game.json'), 'utf8'));
@@ -120,4 +120,49 @@ test('auto results never overwrite manual values silently', () => {
   const m = merge(saved, [{ id: tin, rank: 4 }, { id: 'Ores/New', rank: 1 }], 'manual', 9);
   assert.equal(m.saved[tin].rank, 4);
   assert.equal(m.changes[1].from, null);
+});
+
+test('bot scan: unknown and fish skipped, ranks clamped, shards only where they exist', () => {
+  const r = fromScan(game, [
+    { category: 'Ores', name: 'Tin Ore', rank: 2, shards: 6, sure: true },
+    { category: 'Bombs', name: 'Basic Bomb', rank: 4, shards: 5, sure: true },
+    { category: 'Misc', name: null, rank: 3, shards: 0, sure: false },
+    { category: 'Ores', name: 'No Such Ore', rank: 1, shards: 0, sure: true },
+    { category: 'Fish', name: 'Guppy', rank: 2, shards: 0, sure: true },
+    { category: 'Misc', name: 'Super Star', rank: 1, shards: 0, sure: false },
+    null,
+  ]);
+  assert.equal(r.unknown, 2);
+  assert.deepEqual(r.incoming, [
+    { id: 'Ores/Tin Ore', rank: 2, shards: 6, sure: true },
+    { id: 'Bombs/Basic Bomb', rank: 3, shards: 0, sure: true },
+    { id: 'Misc/Super Star', rank: 1, shards: 0, sure: false },
+  ]);
+  assert.deepEqual(fromScan(game, null), { incoming: [], unknown: 0 });
+});
+
+test('bot review: sure changes applied, manual and unsure asked, new empty cards quiet', () => {
+  const tin = cardId('Ores', 'Tin Ore');
+  const cu = cardId('Ores', 'Copper Ore');
+  const star = cardId('Misc', 'Super Star');
+  const bar = cardId('Bars', 'Tin Bar');
+  const saved = { [tin]: { rank: 1, shards: 0, src: 'manual' } };
+  const r = review(saved, [
+    { id: tin, rank: 2, shards: 0, sure: true },
+    { id: cu, rank: 1, shards: 0, sure: true },
+    { id: bar, rank: 0, shards: 0, sure: true },
+    { id: star, rank: 3, shards: 2, sure: false },
+  ], 5);
+  assert.equal(r.saved[tin].rank, 1);
+  assert.deepEqual(r.saved[cu], { rank: 1, shards: 0, src: 'auto', at: 5 });
+  assert.equal(r.saved[bar].rank, 0);
+  assert.equal(r.saved[star], undefined);
+  assert.deepEqual(r.changes.map(c => c.id), [cu]);
+  assert.equal(r.quiet, 1);
+  assert.deepEqual(r.ask.map(c => [c.id, c.why]), [[tin, 'manual'], [star, 'unsure']]);
+  const next = accept(r.saved, r.ask, 'auto', 6);
+  assert.deepEqual(next[star], { rank: 3, shards: 2, src: 'auto', at: 6 });
+  assert.equal(next[tin].src, 'auto');
+  const again = review({ [star]: { rank: 1, src: 'manual' } }, [{ id: star, rank: 2, shards: 0, sure: false }], 7);
+  assert.deepEqual(again.ask.map(c => c.why), ['manual']);
 });

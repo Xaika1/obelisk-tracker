@@ -6,7 +6,7 @@ import { progress, diff, series, linePath, reference } from './progress.js';
 import { directions, tracker, formatValue } from './trackers.js';
 import { plan, manualKey } from './worlds.js';
 import { hints, goalOptions, MODES } from './hints.js';
-import { RANKS, SHARDS, KEY as CARDS_KEY, cardList, counts, filterCards, setCard, parseText, merge, shardsFor, categories } from './cards.js';
+import { RANKS, SHARDS, KEY as CARDS_KEY, cardList, counts, filterCards, setCard, parseText, merge, shardsFor, categories, fromScan, review, accept } from './cards.js';
 
 const TABS = [
   { id: 'summary', icon: 'menu-stats' },
@@ -18,7 +18,7 @@ const TABS = [
 
 const SUBSCREENS = { history: 'summary', reference: 'summary', cards: 'more' };
 
-const state = { store: null, game: null, schema: null, toastTimer: 0, open: new Set(), ref: { query: '', kind: 'cards', world: 0, cat: '', limit: 40 }, cards: { query: '', cat: '', hideDone: false, limit: 40, edit: '', paste: false } };
+const state = { store: null, game: null, schema: null, toastTimer: 0, open: new Set(), ref: { query: '', kind: 'cards', world: 0, cat: '', limit: 40 }, cards: { query: '', cat: '', hideDone: false, limit: 40, edit: '', paste: false, review: null } };
 
 const lang = () => state.store.settings.lang;
 const tr = (key, vars) => t(lang(), key, vars);
@@ -454,6 +454,72 @@ function pasteCards(text) {
   render();
 }
 
+function scanCards() {
+  const status = bridge.freebieStatus();
+  if (!status || !status.enabled) {
+    toast(tr('cards.auto.off'), 'warn');
+    return;
+  }
+  const res = bridge.scanCards();
+  if (res === 'started') toast(tr('cards.auto.started'));
+  else if (res === 'busy') toast(tr('cards.auto.busy'), 'warn');
+  else toast(tr('cards.auto.off'), 'warn');
+}
+
+function checkCards() {
+  if (!state.game) return;
+  const got = bridge.takeCards();
+  if (!got) return;
+  state.store.setSetting('tab', 'cards');
+  if (!Array.isArray(got.cards)) {
+    state.cards.review = null;
+    render();
+    toast(tr('cards.auto.fail', { why: got.message || '' }), 'error');
+    return;
+  }
+  const { incoming, unknown } = fromScan(state.game, got.cards);
+  const r = review(savedCards(), incoming);
+  state.cards.review = { ...r, unknown, message: got.message || '', pick: new Set() };
+  render();
+}
+
+function changeText(c) {
+  const name = c.id.split('/').slice(1).join('/');
+  const side = x => x ? rankName(x.rank) + (x.shards ? ` ${x.shards}/${SHARDS}` : '') : tr('cards.none');
+  return `${name}: ${side(c.from)} → ${side(c.to)}`;
+}
+
+function reviewCard() {
+  const r = state.cards.review;
+  if (!r) return null;
+  const save = () => {
+    saveCards(accept(r.saved, r.ask.filter(c => r.pick.has(c.id))));
+    const n = r.changes.length + r.pick.size;
+    state.cards.review = null;
+    toast(tr('cards.paste.ok', { n }));
+    render();
+  };
+  const cancel = () => { state.cards.review = null; render(); };
+  const askRow = c => {
+    const cb = h('input', { type: 'checkbox' });
+    cb.checked = r.pick.has(c.id);
+    cb.addEventListener('change', () => { if (cb.checked) r.pick.add(c.id); else r.pick.delete(c.id); });
+    return h('label', { class: 'row small' }, cb, h('span', { class: 'grow' }, changeText(c)), h('span', { class: 'badge' }, tr('cards.review.' + c.why)));
+  };
+  return card(
+    h('h2', {}, tr('cards.review.title')),
+    h('p', { class: 'muted small' }, tr('cards.review.sum', { n: r.changes.length, q: r.quiet, u: r.unknown })),
+    r.message ? h('p', { class: 'muted small' }, r.message) : null,
+    ...r.changes.slice(0, 60).map(c => h('div', { class: 'small' }, changeText(c))),
+    r.changes.length > 60 ? h('p', { class: 'muted small' }, tr('progress.more', { n: r.changes.length - 60 })) : null,
+    r.ask.length ? h('p', { class: 'small' }, tr('cards.review.ask')) : null,
+    ...r.ask.map(askRow),
+    h('div', { class: 'row gap' },
+      h('button', { class: 'btn primary', onclick: save }, tr('cards.review.save')),
+      h('button', { class: 'btn ghost', onclick: cancel }, tr('cards.review.cancel'))),
+  );
+}
+
 function screenCards() {
   const cats = categories(state.game);
   const pick = v => () => { state.cards.cat = v; state.cards.limit = 40; render(); };
@@ -461,11 +527,12 @@ function screenCards() {
   search.addEventListener('input', () => { state.cards.query = search.value; state.cards.limit = 40; drawCards(); });
   const area = h('textarea', { class: 'paste', rows: '5', placeholder: tr('cards.paste.hint') });
   return [
+    reviewCard(),
     card(h('div', { id: 'cards-count', class: 'stack' }, ...cardsCount()),
       h('div', { class: 'row gap' },
-        h('button', { class: 'btn', disabled: 'disabled' }, tr('cards.auto')),
+        h('button', { class: 'btn', onclick: scanCards }, tr('cards.auto')),
         h('button', { class: 'btn ghost', onclick: () => { state.cards.paste = !state.cards.paste; render(); } }, tr('cards.manual'))),
-      h('p', { class: 'muted small' }, tr('cards.auto.soon')),
+      h('p', { class: 'muted small' }, tr('cards.auto.note')),
       state.cards.paste ? h('div', { class: 'stack' },
         h('p', { class: 'small' }, tr('cards.paste.note')),
         area,
@@ -885,8 +952,9 @@ async function start() {
   applySettings();
   [state.game, state.schema] = await Promise.all([loadJson('data/game.json'), loadJson('data/exportstats.schema.json')]);
   render();
-  window.OT = { importText, refresh: render, checkPending };
+  window.OT = { importText, refresh: render, checkPending, checkCards };
   checkPending();
+  checkCards();
   document.addEventListener('visibilitychange', () => { if (!document.hidden) render(); });
 }
 
