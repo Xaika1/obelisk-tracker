@@ -24,7 +24,8 @@ export function check(schema, exp) {
       if (typeof value !== 'boolean') problems.push('type ' + key);
     } else if (spec.kind === 'levels') {
       if (!Array.isArray(value)) problems.push('type ' + key);
-      else if (value.length !== spec.length) problems.push(`length ${key} ${value.length}!=${spec.length}`);
+      else if (value.length > spec.length) problems.push(`grown ${key} ${value.length}>${spec.length}`);
+      else if (value.length < spec.length) problems.push(`length ${key} ${value.length}<${spec.length}`);
     } else if (typeof value !== 'number' || !isFinite(value)) {
       problems.push('type ' + key);
     }

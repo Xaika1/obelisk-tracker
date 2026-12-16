@@ -48,8 +48,10 @@ def check(schema, export):
         elif spec['kind'] == 'levels':
             if not isinstance(value, list):
                 problems.append('type ' + key)
-            elif len(value) != spec['length']:
-                problems.append('length %s %d!=%d' % (key, len(value), spec['length']))
+            elif len(value) > spec['length']:
+                problems.append('grown %s %d>%d' % (key, len(value), spec['length']))
+            elif len(value) < spec['length']:
+                problems.append('length %s %d<%d' % (key, len(value), spec['length']))
         elif spec['kind'] not in ('flag', 'levels') and (isinstance(value, bool) or not isinstance(value, (int, float))):
             problems.append('type ' + key)
     return problems

@@ -61,6 +61,14 @@ test('parse rejects junk', () => {
   assert.equal(parse(JSON.stringify(broken), schema).error, 'schema');
 });
 
+test('arrays grown by a game update are accepted with a note', () => {
+  const exp = load(join(fixtures, 'world3.json'));
+  exp.stats.item_uptime_array = [...exp.stats.item_uptime_array, 0];
+  const res = parse(JSON.stringify(exp), schema);
+  assert.equal(res.ok, true);
+  assert.deepEqual(res.problems, [`grown item_uptime_array ${exp.stats.item_uptime_array.length}>${exp.stats.item_uptime_array.length - 1}`]);
+});
+
 test('new game fields are reported but accepted', () => {
   const exp = load(join(fixtures, 'world3.json'));
   exp.stats.brand_new_field = 1;
