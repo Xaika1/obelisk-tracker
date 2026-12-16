@@ -18,7 +18,9 @@ function json(text, fallback) {
 
 export const bridge = {
   get platform() {
-    return native() ? 'android' : 'web';
+    const b = native();
+    if (!b) return 'web';
+    return typeof b.platform === 'function' ? b.platform() : 'android';
   },
   version() {
     return call('version') || 'web';

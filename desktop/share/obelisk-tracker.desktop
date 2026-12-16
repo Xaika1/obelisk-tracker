@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Obelisk Tracker
+Comment=One line on what it does
+Exec=obelisk-tracker %f
+Icon=obelisk-tracker
+Terminal=false
+Categories=Utility;
+StartupWMClass=obelisk-tracker

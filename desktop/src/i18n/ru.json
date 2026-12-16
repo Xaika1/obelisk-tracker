@@ -1,0 +1,19 @@
+{
+  "Can't save profiles to %1": "Не удалось сохранить профили в %1",
+  "Connect the phone first": "Сначала подключите телефон",
+  "Detect cards": "Определить карты",
+  "Detect cards on the phone": "Определить карты на телефоне",
+  "Export stats": "Выгрузить статистику",
+  "Export stats from the phone": "Выгрузить статистику с телефона",
+  "My phone": "Мой телефон",
+  "New profile": "Новый профиль",
+  "New profile (Ctrl+N)": "Новый профиль (Ctrl+N)",
+  "Phone connected": "Телефон подключён",
+  "Phone not connected": "Телефон не подключён",
+  "Player or phone name": "Имя игрока или телефона",
+  "Profile: each has its own data": "Профиль: у каждого свои данные",
+  "Quit": "Выйти",
+  "Reload the interface": "Перезагрузить интерфейс",
+  "Show or hide the shortcuts": "Показать или скрыть сочетания клавиш",
+  "The tracker's web interface was not found. Reinstall Obelisk Tracker.": "Не найден интерфейс трекера. Переустановите Obelisk Tracker."
+}
