@@ -43,6 +43,10 @@ class ExporterTest {
         boolean exported;
         boolean brokenKeyboard;
         boolean optionsMissing;
+        boolean canCopy = true;
+        boolean pasteWorks = true;
+        String clipboard = "";
+        int pastes;
         StringBuilder text = new StringBuilder();
         final List<int[]> taps = new ArrayList<>();
         final List<String> log = new ArrayList<>();
@@ -57,6 +61,7 @@ class ExporterTest {
         @Override public void sleep(long ms) { now += ms; }
         @Override public void status(String s) { }
         @Override public void log(String line) { log.add(line); }
+        @Override public boolean copy(String s) { if (canCopy) clipboard = s; return canCopy; }
 
         static boolean hit(int x, int y, int[] at, Matcher.Image tpl) {
             return Math.abs(x - at[0]) <= tpl.width() / 2 && Math.abs(y - at[1]) <= tpl.height() / 2;
@@ -94,6 +99,11 @@ class ExporterTest {
             if (brokenKeyboard) return;
             int dx = x - SUBMIT_AT[0];
             int dy = y - SUBMIT_AT[1];
+            if (Math.abs(dy) < 40 && Math.abs(dx - Exporter.PASTE_DX) < 60) {
+                pastes++;
+                if (pasteWorks) text.append(clipboard);
+                return;
+            }
             if (Math.abs(dy - Exporter.ROW3) < 40 && Math.abs(dx - Exporter.BACKSPACE_DX) < 40) {
                 if (text.length() > 0) text.setLength(text.length() - 1);
                 return;
@@ -158,6 +168,50 @@ class ExporterTest {
     }
 
     @Test
+    void pastesCodeInsteadOfTyping() throws Exception {
+        Game g = new Game();
+        Exporter e = new Exporter(g, templates());
+        assertTrue(e.run().ok);
+        assertTrue(g.exported);
+        assertEquals(1, g.pastes);
+        assertTrue(e.taps() <= 6, "taps " + e.taps());
+    }
+
+    @Test
+    void typesWhenPasteDoesNothing() throws Exception {
+        Game g = new Game();
+        g.pasteWorks = false;
+        assertTrue(new Exporter(g, templates()).run().ok);
+        assertTrue(g.exported);
+        assertEquals(1, g.pastes);
+    }
+
+    @Test
+    void clearsWrongPasteAndTypes() throws Exception {
+        Game g = new Game();
+        g.clipboard = "JUNK";
+        g.canCopy = false;
+        Exporter e = new Exporter(g, templates());
+        assertTrue(e.run().ok);
+        assertEquals(0, g.pastes);
+        g.exported = false;
+        g.canCopy = true;
+        g.text.append("AB");
+        assertTrue(new Exporter(g, templates()).run().ok);
+        assertTrue(g.exported);
+    }
+
+    @Test
+    void typesWhenClipboardUnavailable() throws Exception {
+        Game g = new Game();
+        g.canCopy = false;
+        Exporter e = new Exporter(g, templates());
+        assertTrue(e.run().ok);
+        assertEquals(0, g.pastes);
+        assertTrue(e.taps() >= Exporter.CODE.length());
+    }
+
+    @Test
     void secondRunUsesRememberedCodesTab() throws Exception {
         Game g = new Game();
         assertTrue(new Exporter(g, templates()).run().ok);
@@ -197,7 +251,7 @@ class ExporterTest {
         assertFalse(r.ok);
         assertFalse(g.exported);
         assertEquals(View.MAIN, g.view);
-        assertTrue(e.taps() < 2 * Exporter.CODE.length() + Exporter.BACKSPACES + 8, "taps " + e.taps());
+        assertTrue(e.taps() < 2 * Exporter.CODE.length() + 2 * Exporter.BACKSPACES + 9, "taps " + e.taps());
     }
 
     @Test

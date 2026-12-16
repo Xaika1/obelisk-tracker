@@ -45,6 +45,10 @@ public final class Collector {
         void sleep(long ms) throws InterruptedException;
 
         void status(String text);
+
+        default boolean copy(String text) {
+            return false;
+        }
     }
 
     public interface Memory {

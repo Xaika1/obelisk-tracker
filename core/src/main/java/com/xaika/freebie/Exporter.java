@@ -19,6 +19,7 @@ public final class Exporter {
     static final int[] ROW_DY = {ROW1, ROW2, ROW3};
     static final int[] ROW_X0 = {-438, -413, -381};
     static final int BACKSPACE_DX = 322;
+    static final int PASTE_DX = 305;
 
     public static final class Templates {
         final Matcher.Image menuButton;
@@ -150,8 +151,15 @@ public final class Exporter {
             }
         }
         boolean typed = false;
+        boolean dirty = false;
+        if (d.copy(CODE)) {
+            tap(submit.cx + PASTE_DX, submit.cy, TAP_MS);
+            d.sleep(AFTER_KEY_MS);
+            typed = typed(submit);
+            dirty = !typed;
+        }
         for (int attempt = 0; attempt < 2 && !typed; attempt++) {
-            if (attempt > 0) {
+            if (attempt > 0 || dirty) {
                 for (int i = 0; i < BACKSPACES; i++) {
                     key(submit, BACKSPACE_DX, ROW3);
                 }
@@ -161,8 +169,7 @@ public final class Exporter {
                 key(submit, k[0], k[1]);
             }
             d.sleep(AFTER_KEY_MS);
-            img = shot();
-            typed = img != null && Matcher.find(img, t.typed, 0, submit.cy - 600, Collector.BASE_WIDTH, submit.cy - 300).score >= TEXT_THRESHOLD;
+            typed = typed(submit);
         }
         if (!typed) {
             return fail("код не набрался");
@@ -178,6 +185,11 @@ public final class Exporter {
             d.sleep(AFTER_TAP_MS);
         }
         return new Result(true, "выгрузка в буфере");
+    }
+
+    private boolean typed(Matcher.Hit submit) throws InterruptedException {
+        Matcher.Image img = shot();
+        return img != null && Matcher.find(img, t.typed, 0, submit.cy - 600, Collector.BASE_WIDTH, submit.cy - 300).score >= TEXT_THRESHOLD;
     }
 
     static int[] offset(char c) {

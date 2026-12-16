@@ -2,6 +2,8 @@ package com.xaika.freebie;
 
 import android.accessibilityservice.AccessibilityService;
 import android.accessibilityservice.GestureDescription;
+import android.content.ClipData;
+import android.content.ClipboardManager;
 import android.content.Intent;
 import android.content.SharedPreferences;
 import android.graphics.Bitmap;
@@ -416,6 +418,31 @@ public class FreebieService extends AccessibilityService implements Collector.De
             }
         }
         return topPackage;
+    }
+
+    @Override
+    public boolean copy(String text) {
+        boolean[] ok = {false};
+        CountDownLatch done = new CountDownLatch(1);
+        ui.post(() -> {
+            try {
+                ClipboardManager cm = (ClipboardManager) getSystemService(CLIPBOARD_SERVICE);
+                if (cm != null) {
+                    cm.setPrimaryClip(ClipData.newPlainText("code", text));
+                    ok[0] = true;
+                }
+            } catch (RuntimeException e) {
+                log("буфер: " + e);
+            } finally {
+                done.countDown();
+            }
+        });
+        try {
+            return done.await(2, TimeUnit.SECONDS) && ok[0];
+        } catch (InterruptedException e) {
+            Thread.currentThread().interrupt();
+            return false;
+        }
     }
 
     @Override
