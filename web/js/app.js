@@ -844,13 +844,11 @@ function freebieCard() {
   if (!status.enabled) children.push(h('p', { class: 'warn small' }, tr('freebie.disabled')));
   const act = action => () => {
     const res = bridge.freebie(action);
-    if (res && res.error === 'background-soon') toast(tr('freebie.background.soon'), 'warn');
-    else if (res && res.error === 'disabled') toast(tr('freebie.disabled'), 'error');
+    if (res && res.error === 'disabled') toast(tr('freebie.disabled'), 'error');
     render();
   };
   children.push(h('div', { class: 'stack' },
     h('button', { class: 'btn primary', onclick: act('start') }, tr('freebie.start')),
-    h('button', { class: 'btn', onclick: act('background') }, tr('freebie.background')),
     h('button', { class: 'btn ghost', onclick: act('stop') }, tr('freebie.stop')),
   ));
   return card(...children);

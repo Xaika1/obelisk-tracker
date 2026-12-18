@@ -396,8 +396,6 @@ public class MainActivity extends Activity {
             switch (action) {
                 case "start":
                     return startCollecting();
-                case "background":
-                    return status("background-soon");
                 case "stop":
                     FreebieService service = FreebieService.instance;
                     if (service != null) {
