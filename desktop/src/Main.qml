@@ -52,12 +52,14 @@ ApplicationWindow {
                 anchors.fill: parent
                 anchors.leftMargin: 12
                 anchors.rightMargin: 12
-                spacing: 10
+                spacing: 6
 
                 ComboBox {
                     id: profileBox
                     objectName: "profileBox"
-                    Layout.preferredWidth: 220
+                    Layout.fillWidth: true
+                    Layout.minimumWidth: 90
+                    Layout.maximumWidth: 220
                     Material.roundedScale: theme.radius
                     model: profiles.list
                     textRole: "name"
@@ -90,6 +92,7 @@ ApplicationWindow {
                     text: backend.phoneText
                     elide: Text.ElideRight
                     Layout.fillWidth: true
+                    Layout.minimumWidth: implicitWidth
                 }
 
                 Label {

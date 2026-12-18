@@ -43,6 +43,7 @@ int main(int argc, char *argv[]) {
     WebProfiles webProfiles(&profiles, root, data + "/web");
 
     QObject::connect(&translator, &Translator::changed, &profiles, &Profiles::changed);
+    QObject::connect(&translator, &Translator::changed, &backend, &Backend::phoneChanged);
     QObject::connect(&backend, &Backend::languageRequested, &translator, &Translator::setOverride);
 
     QQmlApplicationEngine engine;
