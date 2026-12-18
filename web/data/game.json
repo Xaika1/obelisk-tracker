@@ -2011,22 +2011,6 @@
      "gilded": "2x",
      "infernal": "{{NA}}",
      "polychrome": "3x",
-     "standard": "On Recharge: 50% to Gain 2x Founders Bomb"
-    },
-    "gild": {
-     "gems": 375.0,
-     "gold": 25000000.0,
-     "pp": 250000.0
-    },
-    "name": "Founders Bomb",
-    "odds": {},
-    "world": null
-   },
-   {
-    "effects": {
-     "gilded": "2x",
-     "infernal": "{{NA}}",
-     "polychrome": "3x",
      "standard": "On Recharge: 50% to Gain 2x Veinmorpher Bomb"
     },
     "gild": {
@@ -2035,6 +2019,22 @@
      "pp": 250000.0
     },
     "name": "Veinmorpher Bomb",
+    "odds": {},
+    "world": null
+   },
+   {
+    "effects": {
+     "gilded": "2x",
+     "infernal": "{{NA}}",
+     "polychrome": "3x",
+     "standard": "On Recharge: 50% to Gain 2x Founders Bomb"
+    },
+    "gild": {
+     "gems": 375.0,
+     "gold": 25000000.0,
+     "pp": 250000.0
+    },
+    "name": "Founders Bomb",
     "odds": {},
     "world": null
    }

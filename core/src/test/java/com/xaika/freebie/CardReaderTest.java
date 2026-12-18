@@ -81,6 +81,8 @@ class CardReaderTest {
         assertEquals(3, m.get("Misc/Pet Pet").rank);
         assertEquals(3, m.get("Misc/Tap Tap").rank);
         assertEquals(0, m.get("Misc/Super Star").rank);
+        assertEquals(3, m.get("Bombs/Veinmorpher Bomb").rank);
+        assertEquals(0, m.get("Bombs/Founders Bomb").rank);
         File exports = new File(System.getProperty("exports", "../../exports"));
         File[] ex = exports.listFiles((d, n) -> n.startsWith("exportstats-") && n.endsWith(".json"));
         if (ex != null && ex.length > 0) {

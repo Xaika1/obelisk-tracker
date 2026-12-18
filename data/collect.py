@@ -220,6 +220,18 @@ def card_categories(root):
     return out
 
 
+IN_GAME_BEFORE = {'Bombs': [('Veinmorpher Bomb', 'Founders Bomb')]}
+
+
+def game_order(category, names):
+    names = list(names)
+    for card, before in IN_GAME_BEFORE.get(category, []):
+        if card in names and before in names:
+            names.remove(card)
+            names.insert(names.index(before), card)
+    return names
+
+
 def cards(root, ore_list, zone_list):
     ore_world = {o['name']: o['world'] for o in ore_list}
     zone_world = {z['name']: z['world'] for z in zone_list}
@@ -234,7 +246,7 @@ def cards(root, ore_list, zone_list):
             effects = card_effects(root, category)
         except FileNotFoundError:
             effects = {}
-        names = list(dict.fromkeys(list(costs) + list(effects)))
+        names = game_order(category, dict.fromkeys(list(costs) + list(effects)))
         out[category] = [{
             'name': n,
             'world': card_world(category, n, ore_world, zone_world),
