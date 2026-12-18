@@ -6,7 +6,7 @@ import java.util.List;
 public final class Matcher {
     public static final int SCALE = 4;
     static final int CANDIDATES = 6;
-    private static final int STEP = 2;
+    private static final int STEP = 1;
     private static final int FULL_RADIUS = 8;
 
     private Matcher() {

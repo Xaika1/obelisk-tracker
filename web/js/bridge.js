@@ -63,6 +63,12 @@ export const bridge = {
   takeCards() {
     return json(call('takeCards'), null);
   },
+  panel(text) {
+    return call('panel', text);
+  },
+  takeUnpinned() {
+    return json(call('takeUnpinned'), []);
+  },
   checkUpdate() {
     return call('checkUpdate');
   },

@@ -34,6 +34,7 @@ class MemoryTest {
     @Test
     void heapDoesNotGrowOverManyCycles() throws Exception {
         FakeGame g = new FakeGame();
+        g.cooldownMs = Collector.CHECK_EVERY_MS;
         g.collector();
         List<Long> heap = new ArrayList<>();
         long[] alloc = new long[2];
@@ -48,7 +49,7 @@ class MemoryTest {
                 alloc[1] = allocated(Thread.currentThread());
             }
         };
-        g.runFor(Collector.START_DELAY_MS + (CYCLES + 1) * (Collector.CHECK_EVERY_MS + 10_000));
+        g.runFor(Collector.START_DELAY_MS + (CYCLES + 1) * (Collector.CHECK_EVERY_MS + 20_000));
 
         assertTrue(g.cycles > CYCLES, "cycles " + g.cycles);
         assertEquals(2, heap.size());

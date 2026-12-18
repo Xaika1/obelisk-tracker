@@ -25,6 +25,7 @@ import android.view.WindowManager;
 import android.view.accessibility.AccessibilityEvent;
 import android.view.accessibility.AccessibilityNodeInfo;
 import android.widget.LinearLayout;
+import android.widget.ScrollView;
 import android.widget.TextView;
 import android.widget.Toast;
 import java.io.File;
@@ -41,6 +42,8 @@ import java.util.concurrent.CountDownLatch;
 import java.util.concurrent.Executor;
 import java.util.concurrent.Executors;
 import java.util.concurrent.TimeUnit;
+import org.json.JSONArray;
+import org.json.JSONObject;
 
 public class FreebieService extends AccessibilityService implements Collector.Device, Collector.Memory {
     static final long LOG_MAX_BYTES = 1024 * 1024;
@@ -66,6 +69,9 @@ public class FreebieService extends AccessibilityService implements Collector.De
     private View panel;
     private TextView button;
     private TextView status;
+    private TextView pinsButton;
+    private ScrollView pinsBox;
+    private LinearLayout pinsList;
     private long lastShot;
     private boolean wantPanel;
 
@@ -85,7 +91,7 @@ public class FreebieService extends AccessibilityService implements Collector.De
         });
         try {
             collector = new Collector(this, this, asset("store_button.png"), asset("store_screen.png"),
-                    asset("freebie_label.png"), asset("freebie_ready.png"));
+                    asset("freebie_label.png"), asset("freebie_ready.png"), asset("menu_close.png"));
             offline = new Offline(asset("offline_title.png"), asset("offline_summary.png"));
             exporter = new Exporter(this, new Exporter.Templates(asset("export_menu_button.png"), asset("export_close.png"),
                     asset("export_options.png"), asset("export_codes.png"), asset("export_submit.png"),
@@ -293,6 +299,9 @@ public class FreebieService extends AccessibilityService implements Collector.De
         panel = null;
         button = null;
         status = null;
+        pinsButton = null;
+        pinsBox = null;
+        pinsList = null;
     }
 
     @Override
@@ -385,6 +394,18 @@ public class FreebieService extends AccessibilityService implements Collector.De
         exportButton.setOnClickListener(v -> exportStats(false));
         root.addView(exportButton, new LinearLayout.LayoutParams(dp(34), dp(44)));
 
+        TextView pinsToggle = new TextView(this);
+        pinsToggle.setTextSize(14);
+        pinsToggle.setTextColor(0xFFFFFFFF);
+        pinsToggle.setGravity(Gravity.CENTER);
+        pinsToggle.setContentDescription("Закреплено");
+        pinsToggle.setPadding(dp(8), 0, 0, 0);
+        pinsToggle.setOnClickListener(v -> {
+            prefs.edit().putBoolean("pinsOpen", !prefs.getBoolean("pinsOpen", false)).apply();
+            fillPins();
+        });
+        root.addView(pinsToggle, new LinearLayout.LayoutParams(LinearLayout.LayoutParams.WRAP_CONTENT, dp(44)));
+
         TextView closeButton = new TextView(this);
         closeButton.setText("✕");
         closeButton.setTextSize(18);
@@ -393,6 +414,18 @@ public class FreebieService extends AccessibilityService implements Collector.De
         closeButton.setPadding(dp(10), 0, 0, 0);
         closeButton.setOnClickListener(v -> close());
         root.addView(closeButton, new LinearLayout.LayoutParams(dp(34), dp(44)));
+
+        LinearLayout outer = new LinearLayout(this);
+        outer.setOrientation(LinearLayout.VERTICAL);
+        outer.setBackground(bg);
+        root.setBackground(null);
+        outer.addView(root);
+        ScrollView box = new ScrollView(this);
+        LinearLayout list = new LinearLayout(this);
+        list.setOrientation(LinearLayout.VERTICAL);
+        list.setPadding(dp(10), 0, dp(10), dp(8));
+        box.addView(list);
+        outer.addView(box);
 
         WindowManager.LayoutParams lp = new WindowManager.LayoutParams(
                 WindowManager.LayoutParams.WRAP_CONTENT,
@@ -427,7 +460,7 @@ public class FreebieService extends AccessibilityService implements Collector.De
                         if (Math.abs(dx) + Math.abs(dy) > dp(8)) {
                             moved = true;
                         }
-                        if (moved && panel != null) {
+                        if (moved && panel != null && panel.isAttachedToWindow()) {
                             lp.x = originX + (int) dx;
                             lp.y = originY + (int) dy;
                             wm.updateViewLayout(panel, lp);
@@ -446,11 +479,128 @@ public class FreebieService extends AccessibilityService implements Collector.De
         toggle.setOnTouchListener(drag);
         text.setOnTouchListener(drag);
 
-        wm.addView(root, lp);
-        panel = root;
+        wm.addView(outer, lp);
+        panel = outer;
         button = toggle;
         status = text;
+        pinsButton = pinsToggle;
+        pinsBox = box;
+        pinsList = list;
         running(collector.isRunning());
+        fillPins();
+    }
+
+    private JSONObject panelData() {
+        try {
+            return new JSONObject(prefs.getString("panel", "{}"));
+        } catch (Exception e) {
+            return new JSONObject();
+        }
+    }
+
+    void updatePanel(String json) {
+        prefs.edit().putString("panel", json).apply();
+        ui.post(this::fillPins);
+    }
+
+    static String takeUnpinned(SharedPreferences prefs) {
+        String gone = prefs.getString("unpinned", "[]");
+        prefs.edit().remove("unpinned").apply();
+        return gone;
+    }
+
+    private void unpin(String ref) {
+        try {
+            JSONArray gone = new JSONArray(prefs.getString("unpinned", "[]"));
+            gone.put(ref);
+            JSONObject data = panelData();
+            JSONArray pins = data.optJSONArray("pins");
+            JSONArray left = new JSONArray();
+            for (int i = 0; pins != null && i < pins.length(); i++) {
+                JSONObject pin = pins.getJSONObject(i);
+                if (!ref.equals(pin.optString("ref"))) {
+                    left.put(pin);
+                }
+            }
+            data.put("pins", left);
+            prefs.edit().putString("unpinned", gone.toString()).putString("panel", data.toString()).apply();
+        } catch (Exception e) {
+            log("открепление: " + e);
+        }
+        Toast.makeText(this, "Откреплено", Toast.LENGTH_SHORT).show();
+        fillPins();
+    }
+
+    private TextView line(String text, float size, int color) {
+        TextView v = new TextView(this);
+        v.setText(text);
+        v.setTextSize(size);
+        v.setTextColor(color);
+        v.setMaxWidth(dp(250));
+        return v;
+    }
+
+    private void fillPins() {
+        if (pinsList == null) {
+            return;
+        }
+        JSONArray pins = panelData().optJSONArray("pins");
+        int count = pins == null ? 0 : pins.length();
+        boolean open = prefs.getBoolean("pinsOpen", false);
+        pinsButton.setText("📌" + (count > 0 ? count : "") + (open ? "▴" : "▾"));
+        pinsList.removeAllViews();
+        pinsBox.setVisibility(open ? View.VISIBLE : View.GONE);
+        if (!open) {
+            return;
+        }
+        for (int i = 0; i < count; i++) {
+            JSONObject pin = pins.optJSONObject(i);
+            if (pin == null) {
+                continue;
+            }
+            String value = pin.optString("value");
+            LinearLayout item = new LinearLayout(this);
+            item.setOrientation(LinearLayout.VERTICAL);
+            item.setPadding(0, dp(6), 0, dp(6));
+            TextView head = line(pin.optString("title") + (value.isEmpty() ? "" : "  ·  " + value) + (pin.optString("note").isEmpty() ? "" : "  ▾"), 12, 0xFFFFFFFF);
+            TextView note = line(pin.optString("note"), 11, 0xFFCFC8BD);
+            note.setVisibility(View.GONE);
+            item.addView(head);
+            item.addView(note);
+            String ref = pin.optString("ref");
+            item.setOnClickListener(v -> note.setVisibility(note.getVisibility() == View.VISIBLE || note.getText().length() == 0 ? View.GONE : View.VISIBLE));
+            item.setOnLongClickListener(v -> {
+                unpin(ref);
+                return true;
+            });
+            pinsList.addView(item);
+        }
+        TextView add = line(count == 0 ? "Закрепите карту, трекер, мир или подсказку в приложении  +" : "+ Закрепить · удержание — открепить", 11, 0xFFE8C25A);
+        add.setPadding(0, dp(6), 0, 0);
+        add.setOnClickListener(v -> {
+            Intent app = new Intent(this, MainActivity.class);
+            app.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+            startActivity(app);
+        });
+        pinsList.addView(add);
+        LinearLayout.LayoutParams boxSize = (LinearLayout.LayoutParams) pinsBox.getLayoutParams();
+        boxSize.height = count > 4 ? dp(230) : LinearLayout.LayoutParams.WRAP_CONTENT;
+        pinsBox.setLayoutParams(boxSize);
+    }
+
+    private JSONObject freebieData() {
+        JSONObject f = panelData().optJSONObject("freebie");
+        return f != null ? f : new JSONObject();
+    }
+
+    @Override
+    public long freebieCooldownMs() {
+        return freebieData().optLong("cooldown") * 1000;
+    }
+
+    @Override
+    public int freebieBankCap() {
+        return freebieData().optInt("cap");
     }
 
     private void toggle() {

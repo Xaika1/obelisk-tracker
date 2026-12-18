@@ -7,11 +7,13 @@ public final class Collector {
     static final int BASE_WIDTH = 1080;
     static final long START_DELAY_MS = 5_000;
     static final long CHECK_EVERY_MS = 60_000;
+    static final long DEFAULT_COOLDOWN_MS = 600_000;
+    static final long MAX_VISIT_EVERY_MS = 30 * 60_000;
     static final long HOUR = 3_600_000;
     static final double THRESHOLD = 0.85;
     static final double LABEL_THRESHOLD = 0.93;
-    static final int MAX_CLAIMS_PER_CYCLE = 12;
-    static final int MAX_TAPS_PER_HOUR = 60;
+    static final int MAX_CLAIMS_PER_CYCLE = 100;
+    static final int MAX_TAPS_PER_HOUR = 150;
     static final int MAX_SCROLLS = 30;
     static final int SHOT_SLOTS = 2;
     static final int ROW_CENTER_Y = 1100;
@@ -46,6 +48,14 @@ public final class Collector {
 
         void status(String text);
 
+        default long freebieCooldownMs() {
+            return 0;
+        }
+
+        default int freebieBankCap() {
+            return 0;
+        }
+
         default boolean copy(String text) {
             return false;
         }
@@ -74,6 +84,7 @@ public final class Collector {
     private final Matcher.Image storeScreen;
     private final Matcher.Image label;
     private final Matcher.Image ready;
+    private final Matcher.Image close;
     private final ArrayDeque<Long> taps = new ArrayDeque<>();
     private final int[][] shots = new int[SHOT_SLOTS][];
     private volatile Thread worker;
@@ -82,13 +93,14 @@ public final class Collector {
     private String lastStatus = "";
 
     public Collector(Device device, Memory memory, Matcher.Image storeButton, Matcher.Image storeScreen,
-                     Matcher.Image label, Matcher.Image ready) {
+                     Matcher.Image label, Matcher.Image ready, Matcher.Image close) {
         this.d = device;
         this.mem = memory;
         this.storeButton = storeButton;
         this.storeScreen = storeScreen;
         this.label = label;
         this.ready = ready;
+        this.close = close;
     }
 
     public synchronized void start() {
@@ -168,9 +180,10 @@ public final class Collector {
             d.sleep(START_DELAY_MS);
             lastReport = d.now();
             while (alive()) {
+                boolean visited = false;
                 try {
                     d.panelVisible(false);
-                    cycle();
+                    visited = cycle();
                 } catch (InterruptedException e) {
                     throw e;
                 } catch (Throwable t) {
@@ -182,10 +195,23 @@ public final class Collector {
                 }
                 report();
                 waitTapBudget();
-                d.sleep(CHECK_EVERY_MS);
+                d.sleep(visited ? visitEvery() : CHECK_EVERY_MS);
             }
         } catch (InterruptedException ignored) {
         }
+    }
+
+    long visitEvery() {
+        long cooldown = d.freebieCooldownMs();
+        if (cooldown <= 0) {
+            cooldown = DEFAULT_COOLDOWN_MS;
+        }
+        long every = cooldown * Math.max(1, d.freebieBankCap() / 2);
+        return Math.max(Math.min(cooldown, MAX_VISIT_EVERY_MS), Math.min(MAX_VISIT_EVERY_MS, every));
+    }
+
+    private String nextVisit() {
+        return "следующий заход через " + Math.max(1, Math.round(visitEvery() / 60_000.0)) + " мин";
     }
 
     private void report() {
@@ -198,62 +224,82 @@ public final class Collector {
         d.log("работаю: собрано " + mem.claimed() + ", память " + usedMb + " МБ");
     }
 
+    private int recentTaps() {
+        long now = d.now();
+        while (!taps.isEmpty() && now - taps.peekFirst() > HOUR) {
+            taps.pollFirst();
+        }
+        return taps.size();
+    }
+
     private void waitTapBudget() throws InterruptedException {
         while (true) {
-            long now = d.now();
-            while (!taps.isEmpty() && now - taps.peekFirst() > HOUR) {
-                taps.pollFirst();
-            }
-            if (taps.size() < MAX_TAPS_PER_HOUR) {
+            if (recentTaps() < MAX_TAPS_PER_HOUR) {
                 return;
             }
-            long wait = HOUR - (now - taps.peekFirst()) + 1000;
+            long wait = HOUR - (d.now() - taps.peekFirst()) + 1000;
             show("за час уже " + taps.size() + " нажатий — пауза " + wait / 60_000 + " мин");
             d.sleep(wait);
         }
     }
 
-    private void cycle() throws InterruptedException {
+    private boolean cycle() throws InterruptedException {
         if (!d.screenOn()) {
             show("экран выключен — жду");
-            return;
+            return false;
         }
         if (!GAME.equals(d.activePackage())) {
             show("откройте игру — жду");
-            return;
+            return false;
         }
         Matcher.Image img = shot();
         if (img == null) {
             show("нет снимка экрана — жду");
-            return;
+            return false;
         }
         if (inStore(img)) {
-            collect(img);
-            return;
+            return collect(img) != null;
         }
         Matcher.Hit button = Matcher.find(img, storeButton, 0, img.height() - 300, BASE_WIDTH, img.height());
         if (button.score < THRESHOLD) {
             show("незнакомый экран — жду");
-            return;
+            return false;
         }
         tap(button.cx, button.cy);
         d.sleep(AFTER_TAP_MS);
         img = shot();
         if (img == null || !inStore(img)) {
             show("магазин не открылся — жду");
-            return;
+            return false;
         }
         d.log("открыл магазин");
-        collect(img);
+        Matcher.Image last = collect(img);
+        closeStore(last != null ? last : shot());
+        return last != null;
     }
 
-    private void collect(Matcher.Image img) throws InterruptedException {
+    private void closeStore(Matcher.Image img) throws InterruptedException {
+        if (img == null || !inStore(img)) {
+            return;
+        }
+        Matcher.Hit x = Matcher.find(img, close, 0, img.height() - 300, BASE_WIDTH, img.height());
+        if (x.score < THRESHOLD) {
+            d.log("кнопка закрытия магазина не найдена");
+            return;
+        }
+        tap(x.cx, x.cy);
+        d.sleep(AFTER_TAP_MS);
+        Matcher.Image after = shot();
+        d.log(after != null && !inStore(after) ? "закрыл магазин" : "магазин не закрылся");
+    }
+
+    private Matcher.Image collect(Matcher.Image img) throws InterruptedException {
         Matcher.Hit row = Matcher.find(img, label);
         if (row.score < LABEL_THRESHOLD) {
             img = searchFreebie(img);
             if (img == null) {
                 show("ряд Freebie не найден — жду");
-                return;
+                return null;
             }
             row = Matcher.find(img, label);
         }
@@ -262,16 +308,16 @@ public final class Collector {
             d.sleep(AFTER_SWIPE_MS);
             img = shot();
             if (img == null || !inStore(img)) {
-                return;
+                return null;
             }
             row = Matcher.find(img, label);
             if (row.score < LABEL_THRESHOLD) {
                 show("ряд Freebie потерялся — жду");
-                return;
+                return null;
             }
         }
         int claims = 0;
-        while (claims < MAX_CLAIMS_PER_CYCLE && alive()) {
+        while (claims < MAX_CLAIMS_PER_CYCLE && recentTaps() < MAX_TAPS_PER_HOUR && alive()) {
             Matcher.Hit claim = findReady(img, row);
             if (claim.score < THRESHOLD) {
                 break;
@@ -280,26 +326,28 @@ public final class Collector {
             claims++;
             mem.claimed(mem.claimed() + 1);
             d.sleep(AFTER_TAP_MS);
-            img = shot();
-            if (img == null || !inStore(img)) {
+            Matcher.Image next = shot();
+            if (next == null || !inStore(next)) {
                 d.log("после Claim магазин не виден — проверю в следующий раз");
-                break;
+                return img;
             }
+            img = next;
             row = Matcher.find(img, label);
             if (row.score < LABEL_THRESHOLD) {
                 break;
             }
         }
         if (claims == 0) {
-            show("Freebie не готов\nсобрано: " + mem.claimed());
-            return;
+            show("Freebie не готов\nсобрано: " + mem.claimed() + "\n" + nextVisit());
+            return img;
         }
         d.log("нажал Claim " + claims + " раз, всего " + mem.claimed());
-        if (claims == MAX_CLAIMS_PER_CYCLE) {
+        if (claims == MAX_CLAIMS_PER_CYCLE || recentTaps() >= MAX_TAPS_PER_HOUR) {
             d.log("Claim всё ещё зелёная — продолжу в следующий раз");
         }
         lastStatus = "";
-        show("собрано!\nсобрано: " + mem.claimed());
+        show("собрано!\nсобрано: " + mem.claimed() + "\n" + nextVisit());
+        return img;
     }
 
     private boolean inStore(Matcher.Image img) {

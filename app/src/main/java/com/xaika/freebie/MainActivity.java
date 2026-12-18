@@ -433,6 +433,22 @@ public class MainActivity extends Activity {
         }
 
         @JavascriptInterface
+        public String panel(String json) {
+            FreebieService service = FreebieService.instance;
+            if (service != null) {
+                service.updatePanel(json);
+            } else {
+                getSharedPreferences("freebie", MODE_PRIVATE).edit().putString("panel", json).apply();
+            }
+            return "ok";
+        }
+
+        @JavascriptInterface
+        public String takeUnpinned() {
+            return FreebieService.takeUnpinned(getSharedPreferences("freebie", MODE_PRIVATE));
+        }
+
+        @JavascriptInterface
         public String accessibility() {
             ui.post(() -> startActivity(new Intent(Settings.ACTION_ACCESSIBILITY_SETTINGS)));
             return "ok";

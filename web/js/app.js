@@ -6,6 +6,7 @@ import { progress, diff, series, linePath, reference } from './progress.js';
 import { directions, tracker, formatValue } from './trackers.js';
 import { plan, manualKey } from './worlds.js';
 import { hints, goalOptions, MODES } from './hints.js';
+import { KEY as PINS_KEY, pinList, isPinned, togglePin, movePin, dropPins, resolvePins } from './pins.js';
 import { RANKS, SHARDS, KEY as CARDS_KEY, cardList, counts, filterCards, setCard, parseText, merge, shardsFor, categories, fromScan, review, accept } from './cards.js';
 
 const TABS = [
@@ -21,6 +22,7 @@ const SUBSCREENS = { history: 'summary', reference: 'summary', cards: 'more' };
 const state = { store: null, game: null, schema: null, toastTimer: 0, open: new Set(), ref: { query: '', kind: 'cards', world: 0, cat: '', limit: 40 }, cards: { query: '', cat: '', hideDone: false, limit: 40, edit: '', paste: false, review: null } };
 
 const lang = () => state.store.settings.lang;
+const panelOn = () => bridge.platform === 'android';
 const tr = (key, vars) => t(lang(), key, vars);
 
 function h(tag, attrs = {}, ...children) {
@@ -114,6 +116,17 @@ function pickFile(onText) {
     if (file) onText(await file.text());
   });
   input.click();
+}
+
+function pinBtn(ref) {
+  if (!panelOn()) return null;
+  const on = isPinned(state.store.manual(), ref);
+  return h('button', { class: 'link pin' + (on ? ' active' : ''), 'aria-pressed': on ? 'true' : 'false', onclick: () => {
+    const next = togglePin(state.store.manual(), ref);
+    state.store.setManual(PINS_KEY, next.length ? next : null);
+    toast(tr(on ? 'pin.removed' : 'pin.done'));
+    render();
+  } }, tr(on ? 'pin.remove' : 'pin.add'));
 }
 
 function card(...children) {
@@ -405,7 +418,8 @@ function cardEditor(c) {
       h('span', { class: 'grow small' }, tr('cards.shards.' + kind, { n: c.shards, m: SHARDS })),
       h('button', { class: 'btn tiny', 'aria-label': tr('cards.minus'), onclick: set(c.rank, Math.max(0, c.shards - 1)) }, '−'),
       h('button', { class: 'btn tiny', 'aria-label': tr('cards.plus'), onclick: set(c.rank, Math.min(SHARDS, c.shards + 1)) }, '+')) : null,
-    c.src === 'manual' ? h('button', { class: 'link', onclick: set(null) }, c.category in { Fish: 1, 'Legendary Fish': 1 } ? tr('cards.reset.export') : tr('cards.reset')) : null);
+    c.src === 'manual' ? h('button', { class: 'link', onclick: set(null) }, c.category in { Fish: 1, 'Legendary Fish': 1 } ? tr('cards.reset.export') : tr('cards.reset')) : null,
+    pinBtn('card:' + c.id));
 }
 
 function cardLine(c) {
@@ -571,7 +585,7 @@ function stepLine(st) {
     st.effects ? h('div', { class: 'small muted steps-pad' }, st.effects) : null);
 }
 
-function hintCard(x, n) {
+function hintCard(x, n, mode) {
   const key = 'hint:' + x.id;
   const open = state.open.has(key);
   const why = state.open.has(key + ':why');
@@ -581,7 +595,8 @@ function hintCard(x, n) {
     h('div', { class: 'steps' }, ...shown.map(stepLine)),
     x.steps.length > shown.length ? h('button', { class: 'link', onclick: toggle(key) }, tr('progress.more', { n: x.steps.length - shown.length })) : null,
     h('button', { class: 'link', onclick: toggle(key + ':why') }, tr('hint.why')),
-    why ? h('p', { class: 'muted small' }, tr(x.why)) : null);
+    why ? h('p', { class: 'muted small' }, tr(x.why)) : null,
+    pinBtn(`hint:${mode}:${x.id}`));
 }
 
 function goalPicker(stats, goals) {
@@ -613,7 +628,7 @@ function screenNext() {
   const out = [seg];
   if (mode === 'goals') out.push(goalPicker(stats, goals));
   if (mode === 'power') out.push(h('p', { class: 'muted small' }, tr('hint.power.note')));
-  list.forEach((x, i) => out.push(hintCard(x, i + 1)));
+  list.forEach((x, i) => out.push(hintCard(x, i + 1, mode)));
   if (!list.length) out.push(card(h('p', { class: 'muted' }, mode === 'goals' ? (goals.length ? tr('hint.goals.done') : tr('hint.goals.empty')) : tr('hint.none'))));
   out.push(h('p', { class: 'muted small' }, tr('hint.hidden')));
   return out;
@@ -669,7 +684,8 @@ function worldPlanCards(p) {
     h('div', { class: 'row' }, icon(`world-${p.world}`, 'icon big'), h('div', { class: 'grow' }, h('div', { class: 'card-title' }, `${tr('summary.world')} ${p.world}`), h('div', { class: 'muted small' }, tr('worlds.frontier')))),
     p.next ? h('div', { class: 'row small' }, h('span', { class: 'grow' }, tr('worlds.readiness', { next: p.next })), h('span', { class: 'accent' }, `${p.done} / ${p.total}`)) : null,
     p.next ? bar(p.total ? p.done / p.total : 0) : null,
-    h('p', { class: p.ready ? 'green' : 'small' }, verdict)));
+    h('p', { class: p.ready ? 'green' : 'small' }, verdict),
+    pinBtn('world')));
   const focusTodo = p.focus.filter(f => !f.done);
   const focusDone = p.focus.filter(f => f.done);
   out.push(card(h('div', { class: 'card-title' }, tr('worlds.focus')),
@@ -814,6 +830,7 @@ function screenTrackers() {
   if (!tk) return [chips];
   return [
     chips,
+    pinBtn('tracker:' + current),
     trackerNow(tk),
     tk.id === 'gems' ? trackerGemPath(tk) : null,
     tk.id === 'obelisk' ? trackerUnlocks(tk) : null,
@@ -851,7 +868,87 @@ function freebieCard() {
     h('button', { class: 'btn primary', onclick: act('start') }, tr('freebie.start')),
     h('button', { class: 'btn ghost', onclick: act('stop') }, tr('freebie.stop')),
   ));
+  const snap = state.store.latest();
+  const cd = snap ? snap.export.stats.freebie_cooldown_seconds : 0;
+  if (cd > 0) {
+    const cap = Math.round(snap.export.stats.freebie_bank_cap || 0);
+    const every = Math.max(Math.min(cd, 1800), Math.min(1800, cd * Math.max(1, Math.floor(cap / 2))));
+    children.push(h('p', { class: 'muted small' }, tr('freebie.timer', { m: Math.round(every / 60), cd: tr('unit.minsec', { m: Math.floor(cd / 60), s: Math.round(cd % 60) }), cap })));
+  }
+  children.push(h('p', { class: 'muted small' }, tr('freebie.tip')));
   return card(...children);
+}
+
+function panelContext() {
+  const snap = state.store.latest();
+  return { game: state.game, stats: snap ? snap.export.stats : {}, manual: state.store.manual(), tr, lang: lang(), hintTitle };
+}
+
+function savePins(list) {
+  state.store.setManual(PINS_KEY, list.length ? list : null);
+  render();
+}
+
+function pinRow(item, i, list) {
+  const row = h('div', { class: 'list-row pin-row', 'data-i': String(i) },
+    h('span', { class: 'drag', 'aria-hidden': 'true' }, '⠿'),
+    h('div', { class: 'grow' }, h('div', { class: 'small' }, item.title, item.value ? h('span', { class: 'accent' }, ' · ' + item.value) : null), item.note ? h('div', { class: 'muted small' }, item.note) : null),
+    h('button', { class: 'btn ghost tiny', 'aria-label': tr('pin.up'), disabled: i === 0 ? true : null, onclick: () => savePins(movePin(list, i, i - 1)) }, '↑'),
+    h('button', { class: 'btn ghost tiny', 'aria-label': tr('pin.down'), disabled: i === list.length - 1 ? true : null, onclick: () => savePins(movePin(list, i, i + 1)) }, '↓'),
+    h('button', { class: 'btn ghost tiny', 'aria-label': tr('pin.remove'), onclick: () => savePins(list.filter(x => x !== item.ref)) }, '✕'));
+  const handle = row.firstChild;
+  handle.addEventListener('pointerdown', e => {
+    e.preventDefault();
+    handle.setPointerCapture(e.pointerId);
+    row.classList.add('dragging');
+    const startY = e.clientY;
+    const move = ev => { row.style.transform = `translateY(${ev.clientY - startY}px)`; };
+    const up = ev => {
+      handle.removeEventListener('pointermove', move);
+      handle.removeEventListener('pointerup', up);
+      handle.removeEventListener('pointercancel', up);
+      row.classList.remove('dragging');
+      row.style.transform = '';
+      const rows = [...row.parentNode.querySelectorAll('.pin-row')];
+      let to = rows.filter(r => r !== row && r.getBoundingClientRect().top + r.offsetHeight / 2 < ev.clientY).length;
+      if (to !== i) savePins(movePin(list, i, to));
+    };
+    handle.addEventListener('pointermove', move);
+    handle.addEventListener('pointerup', up);
+    handle.addEventListener('pointercancel', up);
+  });
+  return row;
+}
+
+function pinsCard() {
+  if (!panelOn()) return null;
+  const refs = pinList(state.store.manual());
+  const items = resolvePins(panelContext(), refs);
+  const list = items.map(x => x.ref);
+  return card(h('div', { class: 'card-title' }, tr('pin.title')),
+    h('p', { class: 'muted small' }, tr(items.length ? 'pin.note' : 'pin.empty')),
+    h('div', { class: 'stack' }, ...items.map((x, i) => pinRow(x, i, list))));
+}
+
+let lastPanel = null;
+
+function syncPanel() {
+  if (!panelOn()) return;
+  const ctx = panelContext();
+  const pins = resolvePins(ctx, pinList(ctx.manual));
+  const freebie = { cooldown: Math.round(ctx.stats.freebie_cooldown_seconds || 0), cap: Math.round(ctx.stats.freebie_bank_cap || 0) };
+  const text = JSON.stringify({ pins, freebie });
+  if (text === lastPanel) return;
+  lastPanel = text;
+  bridge.panel(text);
+}
+
+function takeUnpinned() {
+  if (!panelOn()) return;
+  const gone = bridge.takeUnpinned();
+  if (!Array.isArray(gone) || !gone.length) return;
+  const next = dropPins(pinList(state.store.manual()), gone);
+  state.store.setManual(PINS_KEY, next.length ? next : null);
 }
 
 function dataCard() {
@@ -890,6 +987,7 @@ function screenMore() {
   };
   return [
     freebieCard(),
+    pinsCard(),
     h('div', { class: 'row gap' },
       h('button', { class: 'btn', onclick: go('cards') }, tr('cards.title')),
       h('button', { class: 'btn', onclick: go('history') }, tr('history.title')),
@@ -918,6 +1016,7 @@ function screenMore() {
 const SCREENS = { summary: screenSummary, next: screenNext, worlds: screenWorlds, trackers: screenTrackers, more: screenMore, history: screenHistory, reference: screenReference, cards: screenCards };
 
 function render() {
+  takeUnpinned();
   const tab = SCREENS[state.store.settings.tab] ? state.store.settings.tab : 'summary';
   document.title = tr('app.title');
   const header = document.getElementById('header');
@@ -938,6 +1037,7 @@ function render() {
     'aria-current': x.id === (parent || tab) ? 'page' : null,
     onclick: () => { state.store.setSetting('tab', x.id); render(); },
   }, icon(x.icon, 'nav-icon'), h('span', {}, tr('tab.' + x.id)))));
+  syncPanel();
 }
 
 async function loadJson(path) {

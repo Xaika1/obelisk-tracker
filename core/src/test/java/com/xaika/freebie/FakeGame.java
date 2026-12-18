@@ -8,6 +8,7 @@ final class FakeGame implements Collector.Device, Collector.Memory {
     static final Matcher.Image READY = Screens.asset("freebie_ready.png");
     static final Matcher.Image STORE = Screens.asset("store_screen.png");
     static final Matcher.Image BUTTON = Screens.asset("store_button.png");
+    static final Matcher.Image CLOSE = Screens.asset("menu_close.png");
 
     static final int BUTTON_X = 540;
     static final int BUTTON_Y = 2300;
@@ -16,6 +17,8 @@ final class FakeGame implements Collector.Device, Collector.Memory {
     static final int LIST_TOP = 450;
     static final int LIST_BOTTOM = 2250;
     static final int LABEL_X = 260;
+    static final int CLOSE_X = 670;
+    static final int CLOSE_Y = 2320;
 
     final List<String> log = new ArrayList<>();
     final List<int[]> taps = new ArrayList<>();
@@ -28,6 +31,10 @@ final class FakeGame implements Collector.Device, Collector.Memory {
     int maxScroll = 6000;
     int scroll;
     long now;
+    long cooldownMs;
+    int bankCap;
+    int storeOpens;
+    int storeCloses;
     long stopAt = Long.MAX_VALUE;
     Collector collector;
     Runnable everyCycle;
@@ -37,7 +44,7 @@ final class FakeGame implements Collector.Device, Collector.Memory {
     private int claimed;
 
     Collector collector() {
-        collector = new Collector(this, this, BUTTON, STORE, LABEL, READY);
+        collector = new Collector(this, this, BUTTON, STORE, LABEL, READY, CLOSE);
         return collector;
     }
 
@@ -72,6 +79,7 @@ final class FakeGame implements Collector.Device, Collector.Memory {
             return px;
         }
         Screens.paste(px, STORE, TITLE_X, TITLE_Y, false);
+        Screens.paste(px, CLOSE, CLOSE_X, CLOSE_Y, false);
         if (rowVisible()) {
             int y = rowOnScreen();
             Screens.paste(px, LABEL, LABEL_X, y, false);
@@ -94,6 +102,11 @@ final class FakeGame implements Collector.Device, Collector.Memory {
             taps.add(new int[]{x1, y1});
             if (!inStore && Math.abs(x1 - BUTTON_X) < 60 && Math.abs(y1 - BUTTON_Y) < 30) {
                 inStore = true;
+                storeOpens++;
+            } else if (inStore && Math.abs(x1 - CLOSE_X) < 40 && Math.abs(y1 - CLOSE_Y) < 40) {
+                inStore = false;
+                scroll = 0;
+                storeCloses++;
             } else if (inStore && readyVisible() && banked > 0
                     && Math.abs(x1 - (LABEL_X + 500)) < 80 && Math.abs(y1 - (rowOnScreen() + 100)) < 55) {
                 banked--;
@@ -115,6 +128,16 @@ final class FakeGame implements Collector.Device, Collector.Memory {
         if (now >= stopAt) {
             throw new InterruptedException();
         }
+    }
+
+    @Override
+    public long freebieCooldownMs() {
+        return cooldownMs;
+    }
+
+    @Override
+    public int freebieBankCap() {
+        return bankCap;
     }
 
     @Override

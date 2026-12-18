@@ -18,26 +18,77 @@ class CollectorTest {
         assertEquals(3, g.claimed());
         assertTrue(g.log.contains("открыл магазин"), g.log.toString());
         assertTrue(g.log.contains("нажал Claim 3 раз, всего 3"), g.log.toString());
+        assertTrue(g.log.contains("закрыл магазин"), g.log.toString());
+        assertTrue(!g.inStore);
     }
 
     @Test
-    void nothingToClaimTapsOnlyStoreButton() throws Exception {
+    void nothingToClaimOpensAndClosesStore() throws Exception {
         FakeGame g = new FakeGame();
         g.collector();
         g.runFor(ONE_CYCLE);
-        assertEquals(1, g.taps.size());
+        assertEquals(2, g.taps.size());
+        assertEquals(1, g.storeCloses);
         assertEquals(0, g.claimed());
         assertTrue(g.status.contains("Freebie не готов"), g.status);
     }
 
     @Test
-    void stopsAtTwelveClaimsPerCycle() throws Exception {
+    void claimsWholeBankInOneVisit() throws Exception {
         FakeGame g = new FakeGame();
-        g.banked = 15;
+        g.banked = 57;
         g.collector();
-        g.runFor(ONE_CYCLE + 20_000);
-        assertEquals(3, g.banked);
-        assertTrue(g.log.contains("Claim всё ещё зелёная — продолжу в следующий раз"), g.log.toString());
+        g.runFor(ONE_CYCLE + 200_000);
+        assertEquals(0, g.banked);
+        assertEquals(1, g.storeOpens);
+        assertTrue(g.log.contains("нажал Claim 57 раз, всего 57"), g.log.toString());
+    }
+
+    @Test
+    void visitsStoreByFreebieTimer() throws Exception {
+        FakeGame g = new FakeGame();
+        g.cooldownMs = 474_000;
+        g.bankCap = 57;
+        g.collector();
+        g.runFor(Collector.START_DELAY_MS + 65 * 60_000);
+        assertEquals(3, g.storeOpens);
+        assertEquals(3, g.storeCloses);
+        assertTrue(g.status.contains("следующий заход через 30 мин"), g.status);
+    }
+
+    @Test
+    void smallBankIsVisitedEveryCooldown() throws Exception {
+        FakeGame g = new FakeGame();
+        g.cooldownMs = 474_000;
+        g.bankCap = 2;
+        Collector c = g.collector();
+        assertEquals(474_000, c.visitEvery());
+        g.bankCap = 0;
+        g.cooldownMs = 0;
+        assertEquals(Collector.DEFAULT_COOLDOWN_MS, c.visitEvery());
+    }
+
+    @Test
+    void leavesStoreOpenWhenPlayerOpenedIt() throws Exception {
+        FakeGame g = new FakeGame();
+        g.inStore = true;
+        g.banked = 1;
+        g.collector();
+        g.runFor(ONE_CYCLE);
+        assertEquals(0, g.banked);
+        assertEquals(0, g.storeCloses);
+        assertTrue(g.inStore);
+    }
+
+    @Test
+    void unknownScreenIsRetriedEveryMinuteWithoutTaps() throws Exception {
+        FakeGame g = new FakeGame();
+        g.pkg = "com.android.launcher";
+        g.collector();
+        g.runFor(Collector.START_DELAY_MS + 5 * 60_000 + 1_000);
+        g.pkg = Collector.GAME;
+        assertTrue(g.cycles >= 5, "cycles " + g.cycles);
+        assertTrue(g.taps.isEmpty());
     }
 
     @Test
