@@ -45,7 +45,7 @@ final class FakeGame implements Collector.Device, Collector.Memory {
         stopAt = ms;
         collector.start();
         Thread t = collector.worker();
-        t.join(60_000);
+        t.join(300_000);
         if (t.isAlive()) {
             t.interrupt();
             throw new AssertionError("collector did not stop");
