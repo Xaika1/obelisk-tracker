@@ -9,6 +9,7 @@ export const DEFAULT_SETTINGS = {
   tab: 'summary',
   tracker: 'damage',
   hint: 'power',
+  hideMaxed: true,
 };
 
 export const SIZES = [85, 100, 115, 130];

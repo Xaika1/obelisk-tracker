@@ -19,7 +19,7 @@ const TABS = [
 
 const SUBSCREENS = { history: 'summary', reference: 'summary', cards: 'more' };
 
-const state = { store: null, game: null, schema: null, toastTimer: 0, open: new Set(), ref: { query: '', kind: 'cards', world: 0, cat: '', limit: 40 }, cards: { query: '', cat: '', hideDone: false, limit: 40, edit: '', paste: false, review: null } };
+const state = { store: null, game: null, schema: null, toastTimer: 0, open: new Set(), ref: { query: '', kind: 'cards', world: 0, cat: '', limit: 40 }, cards: { query: '', cat: '', limit: 40, edit: '', paste: false, review: null } };
 
 const lang = () => state.store.settings.lang;
 const panelOn = () => bridge.platform === 'android';
@@ -354,7 +354,13 @@ function refResults() {
   const r = reference(state.game, worlds, state.ref.query, state.ref.world, state.ref.kind === 'cards' ? state.ref.cat : '');
   const kind = state.ref.kind;
   let rows = [];
-  if (kind === 'cards') rows = r.cards.map(cardRow);
+  let maxed = 0;
+  if (kind === 'cards') {
+    const done = state.store.settings.hideMaxed ? new Set(allCards().filter(c => c.done).map(c => c.id)) : new Set();
+    const shown = r.cards.filter(c => !done.has(cardId(c.category, c.name)));
+    maxed = r.cards.length - shown.length;
+    rows = shown.map(cardRow);
+  }
   else if (kind === 'ores') {
     rows = [
       ...r.zones.map(z => h('div', { class: 'ref-row' }, h('div', { class: 'row' }, h('span', { class: 'grow' }, tr('ref.zone', { name: z.name })), h('span', { class: 'badge' }, `${tr('summary.world')} ${z.world}`)), h('div', { class: 'small muted' }, tr('worlds.floors', { from: z.floors[0], to: z.floors[1] })))),
@@ -365,7 +371,7 @@ function refResults() {
   }
   const shown = rows.slice(0, state.ref.limit);
   return [
-    h('div', { class: 'muted small' }, tr('ref.found', { n: rows.length }) + (r.hidden ? ' · ' + tr('ref.hidden', { n: r.hidden }) : '')),
+    h('div', { class: 'muted small' }, tr('ref.found', { n: rows.length }) + (r.hidden ? ' · ' + tr('ref.hidden', { n: r.hidden }) : '') + (maxed ? ' · ' + tr('ref.maxed', { n: maxed }) : '')),
     ...shown,
     rows.length > shown.length ? h('button', { class: 'btn ghost', onclick: () => { state.ref.limit += 40; drawRef(); } }, tr('progress.more', { n: rows.length - shown.length })) : null,
   ];
@@ -392,6 +398,7 @@ function screenReference() {
       seg('kind', [['cards', tr('ref.cards')], ['ores', tr('ref.ores')], ['skills', tr('ref.skills')]]),
       state.ref.kind !== 'skills' ? h('div', { class: 'field' }, h('div', { class: 'field-label' }, tr('ref.world')), seg('world', worldOptions)) : null,
       state.ref.kind === 'cards' ? h('div', { class: 'chips' }, ...[['', tr('ref.all')], ...reference(state.game, worlds).categories.map(c => [c, tr('cat.' + c)])].map(([v, label]) => h('button', { class: 'chip' + (state.ref.cat === v ? ' active' : ''), 'aria-pressed': state.ref.cat === v ? 'true' : 'false', onclick: pick('cat', v) }, label))) : null,
+      state.ref.kind === 'cards' ? h('label', { class: 'row small' }, (() => { const cb = h('input', { type: 'checkbox' }); cb.checked = state.store.settings.hideMaxed; cb.addEventListener('change', () => { state.store.setSetting('hideMaxed', cb.checked); state.ref.limit = 40; drawRef(); }); return cb; })(), h('span', {}, tr('cards.hidedone'))) : null,
       snap ? null : h('p', { class: 'muted small' }, tr('ref.nodata')),
     ),
     h('section', { class: 'card', id: 'ref-results' }, ...refResults().filter(Boolean)),
@@ -444,7 +451,7 @@ function cardLine(c) {
 }
 
 function cardsResults() {
-  const list = filterCards(allCards(), { query: state.cards.query, category: state.cards.cat, hideDone: state.cards.hideDone });
+  const list = filterCards(allCards(), { query: state.cards.query, category: state.cards.cat, hideDone: state.store.settings.hideMaxed });
   const shown = list.slice(0, state.cards.limit);
   return [
     h('div', { class: 'muted small' }, tr('ref.found', { n: list.length })),
@@ -566,7 +573,7 @@ function screenCards() {
           h('button', { class: 'btn ghost', onclick: () => pickFile(pasteCards) }, tr('cards.paste.file')))) : null),
     card(search,
       h('div', { class: 'chips' }, ...[['', tr('ref.all')], ...cats.map(c => [c, tr('cat.' + c)])].map(([v, label]) => h('button', { class: 'chip' + (state.cards.cat === v ? ' active' : ''), 'aria-pressed': state.cards.cat === v ? 'true' : 'false', onclick: pick(v) }, label))),
-      h('label', { class: 'row small' }, (() => { const cb = h('input', { type: 'checkbox' }); cb.checked = state.cards.hideDone; cb.addEventListener('change', () => { state.cards.hideDone = cb.checked; state.cards.limit = 40; drawCards(); }); return cb; })(), h('span', {}, tr('cards.hidedone'))),
+      h('label', { class: 'row small' }, (() => { const cb = h('input', { type: 'checkbox' }); cb.checked = state.store.settings.hideMaxed; cb.addEventListener('change', () => { state.store.setSetting('hideMaxed', cb.checked); state.cards.limit = 40; drawCards(); }); return cb; })(), h('span', {}, tr('cards.hidedone'))),
       h('p', { class: 'muted small' }, tr('cards.tap'))),
     h('section', { class: 'card', id: 'cards-list' }, ...cardsResults().filter(Boolean)),
   ];
