@@ -44,3 +44,13 @@ jobs:
         with:
           name: freebie_col-debug
           path: app/build/outputs/apk/debug/*.apk
+
+  desktop:
+    runs-on: ubuntu-latest
+    container: archlinux:latest
+    steps:
+      - name: Qt
+        run: pacman -Syu --noconfirm --needed base-devel cmake git qt6-base qt6-declarative qt6-webengine ttf-dejavu
+      - uses: actions/checkout@v7
+      - name: Desktop tests
+        run: desktop/bin/test
