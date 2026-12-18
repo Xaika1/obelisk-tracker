@@ -1,9 +1,11 @@
 [Desktop Entry]
 Type=Application
 Name=Obelisk Tracker
-Comment=One line on what it does
-Exec=obelisk-tracker %f
+Comment=Progress tracker for Idle Obelisk Miner
+Comment[ru]=Трекер прогресса Idle Obelisk Miner
+Exec=obelisk-tracker
 Icon=obelisk-tracker
 Terminal=false
-Categories=Utility;
+Categories=Game;
+Keywords=obelisk;miner;idle;tracker;
 StartupWMClass=obelisk-tracker
