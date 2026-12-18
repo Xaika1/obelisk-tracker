@@ -53,4 +53,6 @@ jobs:
         run: pacman -Syu --noconfirm --needed base-devel cmake git qt6-base qt6-declarative qt6-webengine qrencode ttf-dejavu
       - uses: actions/checkout@v7
       - name: Desktop tests
+        env:
+          QTWEBENGINE_DISABLE_SANDBOX: 1
         run: desktop/bin/test
