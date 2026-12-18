@@ -166,3 +166,14 @@ test('bot review: sure changes applied, manual and unsure asked, new empty cards
   const again = review({ [star]: { rank: 1, src: 'manual' } }, [{ id: star, rank: 2, shards: 0, sure: false }], 7);
   assert.deepEqual(again.ask.map(c => c.why), ['manual']);
 });
+
+test('almost every card has a picture from the wiki', async () => {
+  const { existsSync } = await import('node:fs');
+  const { cardSlug, cardList } = await import('../js/cards.js');
+  const { game } = await import('./real.js');
+  const dir = new URL('../img/cards/', import.meta.url);
+  const all = cardList(game, {}, {}, 99);
+  const missing = all.filter(c => !existsSync(new URL(cardSlug(c.id) + '.png', dir))).map(c => c.id);
+  assert.ok(missing.length <= 2, missing.join(', '));
+  assert.equal(cardSlug('Legendary Fish/Dune\'s Eelworm'), 'legendary-fish-dune-s-eelworm');
+});

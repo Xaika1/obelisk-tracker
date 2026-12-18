@@ -54,6 +54,7 @@ html { background: var(--head); } body { background: var(--bg); }
 
 .icon { width: 32px; height: 32px; image-rendering: pixelated; object-fit: contain; flex: none; }
 .icon.big { width: 44px; height: 44px; }
+.icon.sm { width: 22px; height: 22px; }
 .icon.missing { background: var(--line); border-radius: 6px; }
 
 .list-row { display: flex; align-items: center; gap: 10px; padding: 6px 0; border-top: 1px solid var(--line); }

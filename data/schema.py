@@ -31,8 +31,13 @@ def build(export):
     return {'version': export.get('version'), 'fields': fields}
 
 
+def _version(v):
+    return [int(x) if x.isdigit() else 0 for x in str(v or '').lstrip('v').split('.')]
+
+
 def check(schema, export):
     problems = []
+    older = bool(export.get('version') and schema.get('version') and _version(export['version']) < _version(schema['version']))
     stats = export.get('stats', {})
     fields = schema['fields']
     for key in fields:
@@ -51,7 +56,7 @@ def check(schema, export):
             elif len(value) > spec['length']:
                 problems.append('grown %s %d>%d' % (key, len(value), spec['length']))
             elif len(value) < spec['length']:
-                problems.append('length %s %d<%d' % (key, len(value), spec['length']))
+                problems.append('%s %s %d<%d' % ('older' if older else 'length', key, len(value), spec['length']))
         elif spec['kind'] not in ('flag', 'levels') and (isinstance(value, bool) or not isinstance(value, (int, float))):
             problems.append('type ' + key)
     return problems

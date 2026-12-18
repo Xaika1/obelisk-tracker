@@ -7,7 +7,7 @@ import { directions, tracker, formatValue } from './trackers.js';
 import { plan, manualKey } from './worlds.js';
 import { hints, goalOptions, MODES } from './hints.js';
 import { KEY as PINS_KEY, pinList, isPinned, togglePin, movePin, dropPins, resolvePins } from './pins.js';
-import { RANKS, SHARDS, KEY as CARDS_KEY, cardList, counts, filterCards, setCard, parseText, merge, shardsFor, categories, fromScan, review, accept } from './cards.js';
+import { RANKS, SHARDS, KEY as CARDS_KEY, cardSlug, cardId, cardList, counts, filterCards, setCard, parseText, merge, shardsFor, categories, fromScan, review, accept } from './cards.js';
 
 const TABS = [
   { id: 'summary', icon: 'menu-stats' },
@@ -70,7 +70,7 @@ function importText(text, source = 'manual') {
   }
   const { added } = state.store.addSnapshot(result.export, source);
   if (!added) toast(tr('data.same'));
-  else if (result.problems.length) toast(tr('data.warn.fields', { n: result.problems.length }), 'warn');
+  else if (result.problems.some(p => !p.startsWith('older '))) toast(tr('data.warn.fields', { n: result.problems.filter(p => !p.startsWith('older ')).length }), 'warn');
   else toast(tr('data.added'));
   render();
   return true;
@@ -127,6 +127,15 @@ function pinBtn(ref) {
     toast(tr(on ? 'pin.removed' : 'pin.done'));
     render();
   } }, tr(on ? 'pin.remove' : 'pin.add'));
+}
+
+function cardPic(id) {
+  return h('img', { class: 'icon', src: `img/cards/${cardSlug(id)}.png`, alt: '', loading: 'lazy', onerror: e => e.target.classList.add('missing') });
+}
+
+function itemPic(name) {
+  if (!name) return null;
+  return h('img', { class: 'icon sm', src: `img/items/${cardSlug(name)}.png`, alt: '', loading: 'lazy', onerror: e => e.target.remove() });
 }
 
 function card(...children) {
@@ -332,7 +341,7 @@ function cardRow(c) {
   const gild = [g.gold ? formatShort(lang(), g.gold) + ' ' + tr('ref.gold') : null, g.pp ? formatShort(lang(), g.pp) + ' PP' : null, g.gems ? formatShort(lang(), g.gems) + ' ' + tr('ref.gems') : null].filter(Boolean).join(' · ');
   const chances = [['standard', o.standard], ['polychrome', o.polychrome], ['infernal', o.infernal]].filter(x => x[1]).map(([r, n]) => tr('rank.' + r) + ' ' + odds(n)).join(' · ');
   return h('div', { class: 'ref-row' },
-    h('div', { class: 'row' }, h('span', { class: 'grow' }, c.name), h('span', { class: 'badge' }, tr('cat.' + c.category)), c.world ? h('span', { class: 'badge' }, `${tr('summary.world')} ${c.world}`) : null),
+    h('div', { class: 'row' }, cardPic(cardId(c.category, c.name)), h('span', { class: 'grow' }, c.name), h('span', { class: 'badge' }, tr('cat.' + c.category)), c.world ? h('span', { class: 'badge' }, `${tr('summary.world')} ${c.world}`) : null),
     eff.standard ? h('div', { class: 'small' }, eff.standard + (eff.gilded ? ` · ${tr('rank.gilded')} ${eff.gilded}` : '') + (eff.polychrome ? ` · ${tr('rank.polychrome')} ${eff.polychrome}` : '')) : null,
     c.how ? h('div', { class: 'small muted' }, tr('ref.how', { how: c.how })) : null,
     chances ? h('div', { class: 'small muted' }, chances) : null,
@@ -349,10 +358,10 @@ function refResults() {
   else if (kind === 'ores') {
     rows = [
       ...r.zones.map(z => h('div', { class: 'ref-row' }, h('div', { class: 'row' }, h('span', { class: 'grow' }, tr('ref.zone', { name: z.name })), h('span', { class: 'badge' }, `${tr('summary.world')} ${z.world}`)), h('div', { class: 'small muted' }, tr('worlds.floors', { from: z.floors[0], to: z.floors[1] })))),
-      ...r.ores.map(o => h('div', { class: 'ref-row' }, h('div', { class: 'row' }, h('span', { class: 'grow' }, o.name), h('span', { class: 'badge' }, `${tr('summary.world')} ${o.world}`)), h('div', { class: 'small muted' }, (o.floors ? tr('worlds.floors', { from: o.floors[0], to: o.floors[1] }) : '') + (o.effect ? ' · ' + o.effect : '')))),
+      ...r.ores.map(o => h('div', { class: 'ref-row' }, h('div', { class: 'row' }, cardPic(cardId('Ores', o.name + ' Ore')), h('span', { class: 'grow' }, o.name), h('span', { class: 'badge' }, `${tr('summary.world')} ${o.world}`)), h('div', { class: 'small muted' }, (o.floors ? tr('worlds.floors', { from: o.floors[0], to: o.floors[1] }) : '') + (o.effect ? ' · ' + o.effect : '')))),
     ];
   } else {
-    rows = r.skills.map(sk => h('div', { class: 'ref-row' }, h('div', { class: 'row' }, h('span', { class: 'grow' }, sk.name), sk.obelisk ? h('span', { class: 'badge' }, tr('ref.obelisk', { n: sk.obelisk })) : null), h('div', { class: 'small pre' }, sk.effect), h('div', { class: 'small muted' }, tr('ref.cap', { n: sk.cap }))));
+    rows = r.skills.map(sk => h('div', { class: 'ref-row' }, h('div', { class: 'row' }, itemPic(sk.name), h('span', { class: 'grow' }, sk.name), sk.obelisk ? h('span', { class: 'badge' }, tr('ref.obelisk', { n: sk.obelisk })) : null), h('div', { class: 'small pre' }, sk.effect), h('div', { class: 'small muted' }, tr('ref.cap', { n: sk.cap }))));
   }
   const shown = rows.slice(0, state.ref.limit);
   return [
@@ -427,6 +436,7 @@ function cardLine(c) {
   const kind = shardsFor(c.rank, c.top);
   return h('div', { class: 'ref-row' },
     h('button', { class: 'group-row', 'aria-expanded': open ? 'true' : 'false', onclick: () => { state.cards.edit = open ? '' : c.id; drawCards(); } },
+      cardPic(c.id),
       h('span', { class: 'grow' }, c.name, h('span', { class: 'muted small' }, ' · ' + tr('cat.' + c.category) + (c.world ? ` · ${tr('summary.world')} ${c.world}` : ''))),
       h('span', { class: c.rank ? (c.done ? 'ok' : '') : 'muted' }, rankName(c.rank) + (kind && c.shards ? ` · ${c.shards}/${SHARDS}` : '')),
       c.src ? h('span', { class: 'badge' }, tr('cards.src.' + c.src)) : null),
@@ -581,7 +591,7 @@ function stepLine(st) {
   const name = lang() === 'en' && st.en ? st.en : st.name;
   const lv = st.level !== null && st.cap !== null && st.level !== undefined ? `${formatNumber(lang(), st.level)}/${formatNumber(lang(), st.cap)}` : '';
   return h('div', { class: 'ref-row' },
-    h('div', { class: 'row small' }, h('span', { class: 'muted' }, '○'), h('span', { class: 'grow' }, name, st.section ? h('span', { class: 'muted' }, ' · ' + tr('sec.' + st.section)) : null), h('span', { class: st.level ? '' : 'muted' }, st.manual ? tr('hint.manual') : lv || '')),
+    h('div', { class: 'row small' }, h('span', { class: 'muted' }, '○'), itemPic(st.en || st.name), h('span', { class: 'grow' }, name, st.section ? h('span', { class: 'muted' }, ' · ' + tr('sec.' + st.section)) : null), h('span', { class: st.level ? '' : 'muted' }, st.manual ? tr('hint.manual') : lv || '')),
     st.effects ? h('div', { class: 'small muted steps-pad' }, st.effects) : null);
 }
 
@@ -779,7 +789,7 @@ function trackerNext(tk) {
   const key = 'tk:' + tk.id;
   const shown = state.open.has(key) ? tk.next : tk.next.slice(0, 8);
   const rows = shown.map(i => h('div', { class: 'ref-row' },
-    h('div', { class: 'row small' }, h('span', { class: 'grow' }, i.name, ' ', h('span', { class: 'muted' }, '· ' + tr('sec.' + i.section))), h('span', { class: i.level ? '' : 'muted' }, i.level ? itemLevel(i) : tr('progress.notstarted'))),
+    h('div', { class: 'row small' }, itemPic(i.name), h('span', { class: 'grow' }, i.name, ' ', h('span', { class: 'muted' }, '· ' + tr('sec.' + i.section))), h('span', { class: i.level ? '' : 'muted' }, i.level ? itemLevel(i) : tr('progress.notstarted'))),
     i.effects ? h('div', { class: 'small muted' }, i.effects) : null));
   return card(h('div', { class: 'card-title' }, tr('tk.next')),
     ...rows,

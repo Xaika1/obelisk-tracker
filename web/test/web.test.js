@@ -40,7 +40,7 @@ test('real exports parse and match schema', () => {
   for (const { file, text } of texts()) {
     const res = parse(text, schema);
     assert.equal(res.ok, true, file);
-    assert.deepEqual(res.problems.filter(p => !p.startsWith('grown ')), [], file);
+    assert.deepEqual(res.problems.filter(p => !p.startsWith('grown ') && !p.startsWith('older ')), [], file);
   }
 });
 
@@ -56,6 +56,23 @@ test('parse rejects junk', () => {
   const broken = latest();
   broken.stats.skill_tree_nodes_array = [1, 2];
   assert.equal(parse(JSON.stringify(broken), schema).error, 'schema');
+});
+
+test('the latest export matches the schema without notes', () => {
+  const res = parse(texts().at(-1).text, schema);
+  assert.equal(res.ok, true);
+  assert.deepEqual(res.problems, []);
+});
+
+test('shorter arrays from an older game version are accepted', () => {
+  const exp = latest();
+  exp.version = 'v2.2.1';
+  exp.stats.item_uptime_array = exp.stats.item_uptime_array.slice(0, -1);
+  const res = parse(JSON.stringify(exp), schema);
+  assert.equal(res.ok, true);
+  assert.ok(res.problems.every(p => p.startsWith('older ')), res.problems.join());
+  exp.version = schema.version;
+  assert.equal(parse(JSON.stringify(exp), schema).ok, false);
 });
 
 test('arrays grown by a game update are accepted with a note', () => {

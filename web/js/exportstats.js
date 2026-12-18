@@ -6,8 +6,22 @@ export function gameTimeToDate(days) {
   return new Date(Math.round((days - EPOCH_DAYS) * DAY_MS));
 }
 
+function versionParts(v) {
+  return String(v || '').replace(/^v/, '').split('.').map(n => parseInt(n, 10) || 0);
+}
+
+export function olderVersion(a, b) {
+  const x = versionParts(a);
+  const y = versionParts(b);
+  for (let i = 0; i < Math.max(x.length, y.length); i++) {
+    if ((x[i] || 0) !== (y[i] || 0)) return (x[i] || 0) < (y[i] || 0);
+  }
+  return false;
+}
+
 export function check(schema, exp) {
   const problems = [];
+  const older = !!(exp && exp.version && schema.version && olderVersion(exp.version, schema.version));
   const stats = exp && typeof exp === 'object' ? exp.stats : null;
   if (!stats || typeof stats !== 'object' || Array.isArray(stats)) return ['no-stats'];
   const fields = schema.fields;
@@ -25,7 +39,7 @@ export function check(schema, exp) {
     } else if (spec.kind === 'levels') {
       if (!Array.isArray(value)) problems.push('type ' + key);
       else if (value.length > spec.length) problems.push(`grown ${key} ${value.length}>${spec.length}`);
-      else if (value.length < spec.length) problems.push(`length ${key} ${value.length}<${spec.length}`);
+      else if (value.length < spec.length) problems.push(`${older ? 'older' : 'length'} ${key} ${value.length}<${spec.length}`);
     } else if (typeof value !== 'number' || !isFinite(value)) {
       problems.push('type ' + key);
     }

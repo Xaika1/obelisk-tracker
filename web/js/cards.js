@@ -9,6 +9,10 @@ export function cardId(category, name) {
   return category + '/' + name;
 }
 
+export function cardSlug(id) {
+  return id.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
+}
+
 export function maxRank(card) {
   const inf = card.effects?.infernal;
   return !inf || /\{\{NA/i.test(inf) ? 3 : 4;
