@@ -1,5 +1,7 @@
 cmake_minimum_required(VERSION 3.21)
-project(obelisk-tracker LANGUAGES CXX)
+file(STRINGS "${CMAKE_SOURCE_DIR}/../gradle.properties" OT_VERSION_LINE REGEX "^appVersionName=")
+string(REPLACE "appVersionName=" "" OT_VERSION "${OT_VERSION_LINE}")
+project(obelisk-tracker VERSION ${OT_VERSION} LANGUAGES CXX)
 
 set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
@@ -20,7 +22,7 @@ target_include_directories(obelisk-tracker_core PUBLIC src)
 target_link_libraries(obelisk-tracker_core PUBLIC
   Qt6::Core Qt6::Gui Qt6::Network Qt6::Qml Qt6::Quick Qt6::QuickControls2 Qt6::DBus
   Qt6::WebEngineCore Qt6::WebEngineQuick PkgConfig::QRENCODE)
-target_compile_definitions(obelisk-tracker_core PUBLIC OT_SOURCE_WEB="${CMAKE_SOURCE_DIR}/../web")
+target_compile_definitions(obelisk-tracker_core PUBLIC OT_SOURCE_WEB="${CMAKE_SOURCE_DIR}/../web" OT_VERSION="${OT_VERSION}")
 target_compile_options(obelisk-tracker_core PUBLIC -Wall -Wextra)
 
 add_executable(obelisk-tracker src/main.cpp src/resources.qrc)

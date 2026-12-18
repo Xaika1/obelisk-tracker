@@ -54,3 +54,29 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           gh release create "$GITHUB_REF_NAME" freebie_col.apk version.txt --title "$GITHUB_REF_NAME" --notes-file CHANGES.md
+
+  desktop:
+    needs: release
+    runs-on: ubuntu-latest
+    container: archlinux:latest
+    steps:
+      - name: Tools
+        run: |
+          pacman -Syu --noconfirm --needed base-devel cmake git github-cli qt6-base qt6-declarative qt6-webengine qrencode ttf-dejavu
+          useradd -m builder
+      - uses: actions/checkout@v7
+      - name: Package version matches tag
+        run: |
+          ver=$(grep '^pkgver=' desktop/pkg/PKGBUILD | cut -d= -f2)
+          test "v$ver" = "$GITHUB_REF_NAME" || { echo "tag $GITHUB_REF_NAME, PKGBUILD v$ver"; exit 1; }
+      - name: Package
+        run: |
+          mkdir /tmp/pkg && cp desktop/pkg/PKGBUILD /tmp/pkg/ && chown -R builder /tmp/pkg
+          su builder -c 'cd /tmp/pkg && makepkg --noconfirm'
+          ls /tmp/pkg/*.pkg.tar.zst
+      - name: Upload
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git config --global --add safe.directory "$GITHUB_WORKSPACE"
+          gh release upload "$GITHUB_REF_NAME" /tmp/pkg/obelisk-tracker-*.pkg.tar.zst

@@ -26,7 +26,7 @@ int main(int argc, char *argv[]) {
     QtWebEngineQuick::initialize();
     QGuiApplication app(argc, argv);
     app.setApplicationName("obelisk-tracker");
-    app.setApplicationVersion("0.1.0");
+    app.setApplicationVersion(OT_VERSION);
 
     app.setDesktopFileName("obelisk-tracker");
     app.setWindowIcon(QIcon::fromTheme("obelisk-tracker", QIcon(":/obelisk-tracker.svg")));

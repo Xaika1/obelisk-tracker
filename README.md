@@ -4,7 +4,9 @@
 
 ## Установка
 
-Скачать `freebie_col.apk` из [последнего релиза](https://github.com/Xaika1/freebie_col/releases/latest), установить, затем включить службу «Obelisk Tracker» в настройках специальных возможностей.
+Скачать `freebie_col.apk` из [последнего релиза](https://github.com/Xaika1/obelisk-tracker/releases/latest), установить, затем включить службу «Obelisk Tracker» в настройках специальных возможностей.
+
+Программа для Linux (Arch, Omarchy): скачать `obelisk-tracker-*.pkg.tar.zst` из того же релиза и поставить `sudo pacman -U obelisk-tracker-*.pkg.tar.zst`, или собрать по `desktop/pkg/PKGBUILD`. Телефон подключается по QR-коду (Android 11+, «Отладка по Wi-Fi»), нужен пакет `android-tools`.
 
 Новые версии приложение находит само: кнопка «Обновить до …» на главном экране.
 
