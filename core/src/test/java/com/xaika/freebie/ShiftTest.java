@@ -30,6 +30,31 @@ class ShiftTest {
     }
 
     @Test
+    void storeTemplatesMatchTheRealStore() throws IOException {
+        File f = new File(new File(System.getProperty("screens", "../screens/export")).getParentFile(), "store/open.png");
+        assumeTrue(f.isFile(), "нет локальных снимков");
+        int[] px = load(f);
+        Matcher.Image img = new Matcher.Image(px, Screens.W, px.length / Screens.W);
+        String[] names = {"store_screen.png", "freebie_label.png", "freebie_ready.png", "menu_close.png", "store_button.png"};
+        for (String name : names) {
+            Matcher.Hit hit = Matcher.find(img, Screens.asset(name));
+            System.out.println("магазин: " + name + " " + hit);
+            assertTrue(hit.score > 0.9, name + " " + hit);
+        }
+        Matcher.Hit close = Matcher.find(img, Screens.asset("menu_close.png"), 0, img.height() - 300, Screens.W, img.height());
+        assertTrue(Math.abs(close.cx - 670) < 20 && Math.abs(close.cy - 2320) < 20, close.toString());
+        int[] green = Matcher.meanColor(img, 924, 1035, 100, 60);
+        assertTrue(green[1] > green[0] + 50, "Claim до сбора зелёная");
+        File after = new File(f.getParentFile(), "claimed.png");
+        assumeTrue(after.isFile(), "нет снимка после сбора");
+        int[] px2 = load(after);
+        Matcher.Image img2 = new Matcher.Image(px2, Screens.W, px2.length / Screens.W);
+        Matcher.Hit ready = Matcher.find(img2, Screens.asset("freebie_ready.png"));
+        int[] gray = Matcher.meanColor(img2, ready.cx, ready.cy, 100, 60);
+        assertTrue(!(gray[1] > gray[0] + 50 && gray[1] > gray[2] + 30), "Claim после сбора серая " + ready);
+    }
+
+    @Test
     void templatesAreFoundAtAnyPixelShift() throws IOException {
         File root = new File(System.getProperty("screens", "../screens/export")).getParentFile();
         File notes = new File(System.getProperty("cards", "../../notes/screens/cards")).getParentFile();
