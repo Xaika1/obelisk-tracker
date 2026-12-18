@@ -12,12 +12,15 @@
 #include <QRegularExpression>
 #include <QTemporaryDir>
 #include <QtTest>
+#include <QQuickWebEngineProfile>
+#include <QtWebEngineQuick>
 
 #include "adb.h"
 #include "backend.h"
 #include "jobs.h"
 #include "phone.h"
 #include "profiles.h"
+#include "webprofiles.h"
 #include "webroot.h"
 #include "theme.h"
 #include "translator.h"
@@ -530,6 +533,19 @@ private slots:
         QCOMPARE(phone.text(), QString("Waiting for the phone on the network…"));
     }
 
+    void webProfilesKeepDataOnDisk() {
+        QTemporaryDir dir;
+        Profiles profiles(dir.path() + "/data");
+        WebProfiles web(&profiles, dir.path(), dir.path() + "/storage");
+        QQuickWebEngineProfile *main = web.profile("main");
+        QVERIFY(!main->isOffTheRecord());
+        QCOMPARE(main->storageName(), QString("p-main"));
+        QCOMPARE(main->persistentStoragePath(), dir.path() + "/storage/main");
+        QCOMPARE(web.profile("main"), main);
+        QVERIFY(web.profile("other") != main);
+        QCOMPARE(web.current(), static_cast<QObject *>(main));
+    }
+
     void themeFallsBack() {
         QTemporaryDir dir;
         Theme theme(dir.path());
@@ -792,5 +808,11 @@ private slots:
     }
 };
 
-QTEST_MAIN(ObeliskTrackerTests)
+int main(int argc, char *argv[]) {
+    QtWebEngineQuick::initialize();
+    QGuiApplication app(argc, argv);
+    ObeliskTrackerTests tests;
+    QTEST_SET_MAIN_SOURCE_PATH
+    return QTest::qExec(&tests, argc, argv);
+}
 #include "obelisk-tracker_tests.moc"

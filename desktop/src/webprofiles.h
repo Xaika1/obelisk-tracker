@@ -15,6 +15,7 @@ public:
     WebProfiles(Profiles *profiles, const QString &webRoot, const QString &storage, QObject *parent = nullptr);
 
     QObject *current();
+    QQuickWebEngineProfile *profile(const QString &id) { return make(id); }
 
 signals:
     void currentChanged();

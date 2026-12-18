@@ -25,6 +25,7 @@ QQuickWebEngineProfile *WebProfiles::make(const QString &id) {
         return p;
     auto *p = new QQuickWebEngineProfile(this);
     p->setStorageName("p-" + id);
+    p->setOffTheRecord(false);
     p->setPersistentStoragePath(m_storage + "/" + id);
     p->setCachePath(m_storage + "/" + id + "/cache");
     p->setHttpCacheType(QQuickWebEngineProfile::NoCache);

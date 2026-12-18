@@ -42,7 +42,7 @@ int main(int argc, char *argv[]) {
     Profiles profiles(data);
     Phone phone(&profiles);
     Backend backend(root, &phone);
-    WebProfiles webProfiles(&profiles, root, data + "/web");
+    WebProfiles webProfiles(&profiles, root, data + "/storage");
 
     QObject::connect(&translator, &Translator::changed, &profiles, &Profiles::changed);
     QObject::connect(&translator, &Translator::changed, &backend, &Backend::phoneChanged);
