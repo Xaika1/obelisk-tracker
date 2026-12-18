@@ -3,6 +3,7 @@
   const send = (name, value) => console.info('OTBRIDGE ' + JSON.stringify(value === undefined ? { name } : { name, value }));
   const busy = (name) => {
     if (!state.status || !state.status.enabled) return 'disabled';
+    if (state.status.running) return 'busy';
     send(name);
     return 'started';
   };

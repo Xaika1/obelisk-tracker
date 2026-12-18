@@ -15,6 +15,7 @@
 
 #include "adb.h"
 #include "backend.h"
+#include "jobs.h"
 #include "phone.h"
 #include "profiles.h"
 #include "webroot.h"
@@ -59,6 +60,25 @@ QString fakeAdb(const QString &directory) {
                    "pair) [ \"$3\" = \"$(cat \"$d/password\" 2>/dev/null)\" ] && echo \"Successfully paired to $2 [guid=adb-SER123-abcdef]\" || echo 'Failed: Wrong password' ;;\n"
                    "connect) if [ -f \"$d/refuse-$2\" ]; then echo \"failed to connect to $2\"; else echo \"connected to $2\"; printf '%s\\tdevice\\n' \"$2\" > \"$d/devices\"; fi ;;\n"
                    "devices) echo 'List of devices attached'; cat \"$d/devices\" 2>/dev/null ;;\n"
+                   "esac\n");
+    QFile::setPermissions(command, QFile::ReadOwner | QFile::WriteOwner | QFile::ExeOwner);
+    return command;
+}
+
+QString fakePhone(const QString &directory) {
+    const QString command = directory + "/adb";
+    const QByteArray d = directory.toUtf8();
+    write(command, "#!/bin/bash\nd='" + d + "'\necho \"$*\" >> \"$d/calls\"\n"
+                   "[ \"$1\" = -s ] && { [ -f \"$d/gone\" ] && { echo \"error: device '$2' not found\"; exit 1; }; shift 2; }\n"
+                   "[ \"$1\" = shell ] || exit 0\nshift\n"
+                   "case \"$1\" in\n"
+                   "cmd) cat \"$d/receivers\" 2>/dev/null ;;\n"
+                   "am) id=\"${@: -1}\"; pkg=\"${4%%/*}\"; dir=\"$d/sdcard/Android/data/$pkg/files/pc\"; mkdir -p \"$dir\";\n"
+                   "    printf '{\"state\":\"running\"}' > \"$dir/$id.json\";\n"
+                   "    [ -f \"$d/reply.json\" ] && ( sleep 0.2; cp \"$d/reply.data\" \"$dir/$id.data\" 2>/dev/null; cp \"$d/reply.json\" \"$dir/$id.json\" ) >/dev/null 2>&1 &\n"
+                   "    echo 'Broadcast completed: result=0' ;;\n"
+                   "cat) cat \"$d$2\" 2>/dev/null || { echo \"cat: $2: No such file or directory\"; exit 1; } ;;\n"
+                   "rm) shift 2; for f; do rm -f \"$d$f\"; done ;;\n"
                    "esac\n");
     QFile::setPermissions(command, QFile::ReadOwner | QFile::WriteOwner | QFile::ExeOwner);
     return command;
@@ -379,6 +399,119 @@ private slots:
         phone.startPairing();
         QVERIFY(phone.pairing());
         QVERIFY(phone.qr().size() >= 21);
+    }
+
+    void jobsPickTheReceiverAndReadReplies() {
+        QCOMPARE(Jobs::pickPackage("com.xaika.freebie.dev/com.xaika.freebie.PcReceiver\n"), QString("com.xaika.freebie.dev"));
+        QCOMPARE(Jobs::pickPackage("com.xaika.freebie.dev/com.xaika.freebie.PcReceiver\ncom.xaika.freebie/.PcReceiver\n"), QString("com.xaika.freebie"));
+        QVERIFY(Jobs::pickPackage("No receivers found").isEmpty());
+        QString message;
+        QCOMPARE(Jobs::replyState("{\"state\":\"fail\",\"message\":\"бот занят\"}", &message), QString("fail"));
+        QCOMPARE(message, QString("бот занят"));
+        QVERIFY(Jobs::replyState("cat: x: No such file", nullptr).isEmpty());
+    }
+
+    void jobsExportAndCardsComeBackFromThePhone() {
+        QTemporaryDir dir;
+        const QString adb = fakePhone(dir.path());
+        QVERIFY(write(dir.path() + "/receivers", "com.xaika.freebie.dev/com.xaika.freebie.PcReceiver\n"));
+        QVERIFY(write(dir.path() + "/reply.json", R"({"state":"ok","message":""})"));
+        QVERIFY(write(dir.path() + "/reply.data", R"({"stats":{"worlds_unlocked":3}})"));
+        Jobs jobs(adb);
+        jobs.setPollInterval(50);
+        QSignalSpy exported(&jobs, &Jobs::exportReady);
+        QSignalSpy cards(&jobs, &Jobs::cardsReady);
+        QSignalSpy failed(&jobs, &Jobs::failed);
+        QVERIFY(!jobs.start("other", "S1"));
+        QVERIFY(!jobs.start("export", ""));
+        QVERIFY(jobs.start("export", "S1"));
+        QVERIFY(jobs.running());
+        QVERIFY(!jobs.start("cards", "S1"));
+        QTRY_COMPARE(exported.size(), 1);
+        QCOMPARE(exported.at(0).at(0).toString(), QString(R"({"stats":{"worlds_unlocked":3}})"));
+        QTRY_VERIFY(!jobs.running());
+        QCOMPARE(failed.size(), 0);
+        QVERIFY(QDir(dir.path() + "/sdcard/Android/data/com.xaika.freebie.dev/files/pc").isEmpty());
+        QFile calls(dir.path() + "/calls");
+        QVERIFY(calls.open(QIODevice::ReadOnly));
+        const QString log = QString::fromUtf8(calls.readAll());
+        QVERIFY(log.contains("-s S1 shell am broadcast -n com.xaika.freebie.dev/com.xaika.freebie.PcReceiver -a com.xaika.freebie.PC_EXPORT --es id e"));
+
+        QVERIFY(write(dir.path() + "/reply.data", R"({"cards":[],"message":"ok"})"));
+        QVERIFY(jobs.start("cards", "S1"));
+        QTRY_COMPARE(cards.size(), 1);
+        QCOMPARE(cards.at(0).at(0).toString(), QString(R"({"cards":[],"message":"ok"})"));
+        QTRY_VERIFY(!jobs.running());
+    }
+
+    void jobsReportProblems() {
+        QTemporaryDir dir;
+        const QString adb = fakePhone(dir.path());
+        Jobs jobs(adb);
+        jobs.setPollInterval(30);
+        QSignalSpy failed(&jobs, &Jobs::failed);
+
+        QVERIFY(jobs.start("export", "S1"));
+        QTRY_COMPARE(failed.size(), 1);
+        QCOMPARE(failed.at(0).at(0).toString(), QString("Obelisk Tracker on the phone is too old or not installed: update it"));
+
+        QVERIFY(write(dir.path() + "/receivers", "com.xaika.freebie/.PcReceiver\n"));
+        QVERIFY(write(dir.path() + "/reply.json", R"({"state":"fail","message":"бот занят"})"));
+        QVERIFY(jobs.start("export", "S1"));
+        QTRY_COMPARE(failed.size(), 2);
+        QCOMPARE(failed.at(1).at(0).toString(), QString("бот занят"));
+
+        QVERIFY(QFile::remove(dir.path() + "/reply.json"));
+        jobs.setTimeout(300);
+        QVERIFY(jobs.start("cards", "S1"));
+        QTRY_COMPARE(failed.size(), 3);
+        QCOMPARE(failed.at(2).at(0).toString(), QString("The phone did not answer in time"));
+
+        QVERIFY(write(dir.path() + "/gone", ""));
+        QVERIFY(jobs.start("export", "S1"));
+        QTRY_COMPARE(failed.size(), 4);
+        QCOMPARE(failed.at(3).at(0).toString(), QString("The phone disconnected"));
+
+        Jobs none(dir.path() + "/nope");
+        QSignalSpy noAdb(&none, &Jobs::failed);
+        QVERIFY(none.start("export", "S1"));
+        QTRY_COMPARE(noAdb.size(), 1);
+        QVERIFY(!none.running());
+    }
+
+    void backendSendsResultsToTheWeb() {
+        QTemporaryDir dir;
+        const QString adb = fakeAdb(dir.path());
+        Profiles profiles(dir.path() + "/data");
+        QVERIFY(profiles.setDevice("main", "adb-SER123"));
+        QVERIFY(write(dir.path() + "/devices", "adb-SER123-abcdef._adb-tls-connect._tcp\tdevice\n"));
+        Phone phone(&profiles, adb);
+        phone.setInterval(30);
+        QTRY_VERIFY(phone.connected());
+        Backend backend("/web", &phone);
+        QSignalSpy scripts(&backend, &Backend::script);
+        QSignalSpy notices(&backend, &Backend::notice);
+        emit backend.jobs()->exportReady("{\"a\":\"x'y\"}");
+        QCOMPARE(scripts.size(), 1);
+        const QString js = scripts.at(0).at(0).toString();
+        QVERIFY(js.contains("s.pending=t"));
+        QVERIFY(js.contains("window.OT.checkPending()"));
+        QVERIFY(js.contains(QStringLiteral("[\"{\\\"a\\\":\\\"x\u0027y\\\"}\"][0]")));
+        emit backend.jobs()->cardsReady("{}");
+        QVERIFY(scripts.at(1).at(0).toString().contains("s.cards=t"));
+        emit backend.jobs()->failed("boom");
+        QCOMPARE(notices.last().at(0).toString(), QString("boom"));
+        QVERIFY(!backend.busy());
+        QVERIFY(backend.stateScript().contains("\"running\":false"));
+        backend.exportStats();
+        QCOMPARE(notices.last().at(0).toString(), QString("The bot enters EXPORTSTATS on the phone…"));
+        QVERIFY(backend.busy());
+        backend.scanCards();
+        QCOMPARE(notices.last().at(0).toString(), QString("The phone is busy with the previous command"));
+        QTRY_VERIFY(!backend.busy());
+        QCOMPARE(notices.last().at(0).toString(), QString("Obelisk Tracker on the phone is too old or not installed: update it"));
+        backend.scanCards();
+        QCOMPARE(notices.last().at(0).toString(), QString("The bot reads the cards on the phone, about a minute…"));
     }
 
     void phoneWithoutAdbSaysSo() {

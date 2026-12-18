@@ -125,7 +125,7 @@ ApplicationWindow {
                 Button {
                     objectName: "exportButton"
                     text: qsTr("Update")
-                    enabled: backend.connected
+                    enabled: backend.connected && !backend.busy
                     Material.roundedScale: theme.radius
                     onClicked: backend.exportStats()
                     ToolTip.visible: hovered
