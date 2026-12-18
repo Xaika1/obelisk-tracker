@@ -6,14 +6,14 @@ import { dirname, join } from 'node:path';
 import { directions, tracker, matcher, effects, formatValue, fieldValue } from '../js/trackers.js';
 import { context } from '../js/progress.js';
 import { STRINGS } from '../js/i18n.js';
+import { stats as real, early, allWorlds, exportsList } from './real.js';
 
 const here = dirname(fileURLToPath(import.meta.url));
 const web = dirname(here);
 const load = p => JSON.parse(readFileSync(p, 'utf8'));
 const game = load(join(web, 'data', 'game.json'));
 const schema = load(join(web, 'data', 'exportstats.schema.json'));
-const fixture = name => load(join(web, '..', 'data', 'fixtures', 'exports', name + '.json'));
-const PROFILES = ['start', 'world2', 'world2-late', 'world3', 'world4'];
+const STAGES = () => [early(), real(), allWorlds(), ...exportsList().map(e => e.stats)];
 const IDS = ['damage', 'gems', 'ore', 'modes', 'obelisk'];
 
 test('five directions with names, known fields and labels', () => {
@@ -32,7 +32,7 @@ test('five directions with names, known fields and labels', () => {
 });
 
 test('every direction has something to track', () => {
-  const stats = fixture('world4').stats;
+  const stats = allWorlds();
   for (const id of IDS) {
     const t = tracker(game, stats, id);
     assert.ok(t.now.length > 0, id);
@@ -42,8 +42,7 @@ test('every direction has something to track', () => {
 });
 
 test('next never lists done, locked or uncapped items', () => {
-  for (const name of PROFILES) {
-    const stats = fixture(name).stats;
+  for (const [name, stats] of STAGES().entries()) {
     const ctx = context(stats);
     for (const id of IDS) {
       const t = tracker(game, stats, id);
@@ -61,7 +60,7 @@ test('next never lists done, locked or uncapped items', () => {
 });
 
 test('start profile hides sections that are not open yet', () => {
-  const stats = fixture('start').stats;
+  const stats = early();
   const t = tracker(game, stats, 'modes');
   const ids = t.sources.map(s => s.section);
   assert.ok(!ids.includes('fishing'));
@@ -90,7 +89,7 @@ test('wiki stats are attached to skills and workshop', () => {
 });
 
 test('gems: freebies per hour and the guide path for the current obelisk', () => {
-  const stats = { ...fixture('world2').stats, freebie_cooldown_seconds: 600 };
+  const stats = { ...real(), freebie_cooldown_seconds: 600 };
   const t = tracker(game, stats, 'gems');
   assert.equal(t.freebiesPerHour, 6);
   const ob = Math.round(stats.obelisk_level);
@@ -105,7 +104,7 @@ test('gems: freebies per hour and the guide path for the current obelisk', () =>
 test('gems: skills from the guide are marked done from the export', () => {
   const step = game.trackers.gemPath.find(r => r.skill !== undefined && r.obelisk[0] === 0);
   const skills = game.progress.sections.find(s => s.id === 'skills');
-  const stats = { ...fixture('world2').stats, obelisk_level: 5 };
+  const stats = { ...real(), obelisk_level: 5 };
   const arr = new Array(stats.skill_tree_nodes_array.length).fill(0);
   stats.skill_tree_nodes_array = arr;
   let t = tracker(game, stats, 'gems');
@@ -120,14 +119,14 @@ test('gems: skills from the guide are marked done from the export', () => {
 
 test('gem path without guide data', () => {
   const g = { ...game, trackers: { ...game.trackers, gemPath: [] } };
-  const t = tracker(g, fixture('world2').stats, 'gems');
+  const t = tracker(g, real(), 'gems');
   assert.equal(t.path.range, null);
 });
 
 test('obelisk lists upcoming unlocks in order', () => {
-  const t = tracker(game, fixture('start').stats, 'obelisk');
+  const t = tracker(game, early(), 'obelisk');
   assert.ok(t.unlocks.length > 0 && t.unlocks.length <= 4);
-  const ob = Math.round(fixture('start').stats.obelisk_level);
+  const ob = Math.round(early().obelisk_level);
   for (let i = 0; i < t.unlocks.length; i++) {
     assert.ok(t.unlocks[i].level > ob);
     if (i) assert.ok(t.unlocks[i].level > t.unlocks[i - 1].level);
@@ -136,7 +135,7 @@ test('obelisk lists upcoming unlocks in order', () => {
 });
 
 test('modes shows groups of side modes', () => {
-  const t = tracker(game, fixture('world4').stats, 'modes');
+  const t = tracker(game, real(), 'modes');
   const ids = t.groups.map(g => g.id);
   assert.ok(ids.includes('fishing') && ids.includes('pets'));
   assert.ok(!ids.includes('skills'));

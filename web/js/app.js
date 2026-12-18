@@ -57,6 +57,7 @@ function applySettings() {
   root.dataset.theme = s.theme;
   root.dataset.font = s.font;
   root.style.setProperty('--scale', String(s.size / 100));
+  bridge.setLang(s.lang);
 }
 
 function importText(text, source = 'manual') {
@@ -126,7 +127,7 @@ function soon(textKey) {
 function emptyExport() {
   return card(
     h('div', { class: 'card-title' }, tr('summary.empty.title')),
-    h('p', { class: 'muted' }, tr('summary.empty.text')),
+    h('p', { class: 'muted' }, tr(bridge.platform === 'desktop' ? 'summary.empty.desktop' : 'summary.empty.text')),
     h('button', { class: 'btn primary', onclick: importClipboard }, tr('data.clipboard')),
   );
 }
@@ -923,12 +924,12 @@ function render() {
   document.title = tr('app.title');
   const header = document.getElementById('header');
   const parent = SUBSCREENS[tab];
-  header.replaceChildren(
+  header.replaceChildren(...[
     parent
       ? h('div', { class: 'row' }, h('button', { class: 'btn tiny back', 'aria-label': tr('action.back'), onclick: go(parent) }, '‹'), h('div', { class: 'brand' }, tr(tab + '.title')))
       : h('div', { class: 'brand' }, tr('app.title')),
-    h('button', { class: 'btn primary small-btn', onclick: exportStats, title: tr('action.import') }, 'EXPORTSTATS'),
-  );
+    bridge.platform === 'desktop' ? null : h('button', { class: 'btn primary small-btn', onclick: exportStats, title: tr('action.import') }, 'EXPORTSTATS'),
+  ].filter(Boolean));
   const main = document.getElementById('main');
   const top = main.scrollTop;
   main.replaceChildren(...SCREENS[tab]().filter(Boolean));

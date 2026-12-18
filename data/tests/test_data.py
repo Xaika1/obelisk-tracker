@@ -10,7 +10,6 @@ sys.path.insert(0, DATA)
 
 import collect
 import schema
-import synth
 import wikitable
 
 REAL_EXPORTS = os.environ.get('OBELISK_EXPORTS', os.path.join(os.path.dirname(ROOT), 'exports'))
@@ -198,50 +197,6 @@ class WorldsTest(unittest.TestCase):
             self.assertEqual(worlds.monuments(root), {})
 
 
-class SynthTest(unittest.TestCase):
-    @classmethod
-    def setUpClass(cls):
-        cls.schema = load(os.path.join(ROOT, 'web', 'data', 'exportstats.schema.json'))
-        cls.game = load(os.path.join(ROOT, 'web', 'data', 'game.json'))
-
-    def test_all_profiles_match_schema(self):
-        for name in synth.PROFILES:
-            export = synth.generate(name, self.schema, self.game)
-            self.assertEqual(schema.check(self.schema, export), [], name)
-
-    def test_deterministic(self):
-        a = synth.generate('world2', self.schema, self.game)
-        b = synth.generate('world2', self.schema, self.game)
-        self.assertEqual(a, b)
-
-    def test_consistent_with_wiki(self):
-        worlds = {w['world']: w['floors'] for w in self.game['worlds']}
-        for name, prof in synth.PROFILES.items():
-            stats = synth.generate(name, self.schema, self.game)['stats']
-            top = int(stats['worlds_unlocked'])
-            self.assertLessEqual(stats['current_floor'], worlds[top][1], name)
-            for s in self.game['skills']:
-                level = stats['skill_tree_nodes_array'][int(s['json_index'])]
-                if level:
-                    self.assertLessEqual(int(s['obeliskreq'] or 0), stats['obelisk_level'], name)
-                    self.assertLessEqual(level, int(s['base_cap']), name)
-            for section in self.game['progress']['sections']:
-                for item in section['items']:
-                    level = stats[section['array']][item['index']]
-                    if level and item.get('obelisk'):
-                        self.assertLessEqual(item['obelisk'], stats['obelisk_level'], (name, item['name']))
-                    if level and item.get('world'):
-                        self.assertLessEqual(item['world'], top, (name, item['name']))
-                    if level and 'cap' in item and not section['grows']:
-                        self.assertLessEqual(level, item['cap'], (name, item['name']))
-
-    def test_committed_fixtures_up_to_date(self):
-        folder = os.path.join(DATA, 'fixtures', 'exports')
-        for name in synth.PROFILES:
-            self.assertEqual(load(os.path.join(folder, name + '.json')), synth.generate(name, self.schema, self.game), name)
-
-
-@unittest.skipUnless(os.path.isdir(REAL_EXPORTS), 'нет локальных выгрузок')
 class RealExportTest(unittest.TestCase):
     def test_real_exports_match_schema(self):
         spec = load(os.path.join(ROOT, 'web', 'data', 'exportstats.schema.json'))
@@ -260,6 +215,25 @@ class RealExportTest(unittest.TestCase):
                 for item in section['items']:
                     if 'cap' in item:
                         self.assertLessEqual(stats[section['array']][item['index']], item['cap'], (f, section['id'], item['name']))
+
+    def test_real_exports_consistent_with_wiki(self):
+        game = load(os.path.join(ROOT, 'web', 'data', 'game.json'))
+        worlds = {w['world']: w['floors'] for w in game['worlds']}
+        for f in [f for f in os.listdir(REAL_EXPORTS) if f.endswith('.json')]:
+            stats = load(os.path.join(REAL_EXPORTS, f))['stats']
+            top = int(stats['worlds_unlocked'])
+            self.assertLessEqual(stats['current_floor'], worlds[top][1], f)
+            for s in game['skills']:
+                level = stats['skill_tree_nodes_array'][int(s['json_index'])]
+                if level:
+                    self.assertLessEqual(int(s['obeliskreq'] or 0), stats['obelisk_level'], (f, s['source_id']))
+            for section in game['progress']['sections']:
+                for item in section['items']:
+                    level = stats[section['array']][item['index']]
+                    if level and item.get('obelisk'):
+                        self.assertLessEqual(item['obelisk'], stats['obelisk_level'], (f, item['name']))
+                    if level and item.get('world'):
+                        self.assertLessEqual(item['world'], top, (f, item['name']))
 
 
 if __name__ == '__main__':

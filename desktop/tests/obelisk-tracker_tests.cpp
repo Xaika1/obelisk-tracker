@@ -168,6 +168,8 @@ private slots:
             Profiles p(dir.path());
             QCOMPARE(p.list().size(), 1);
             QCOMPARE(p.current(), QString("main"));
+            QVERIFY(p.entries().at(0).name.isEmpty());
+            QCOMPARE(p.list().at(0).toMap().value("name").toString(), QString("My phone"));
             QVERIFY(p.add("  ").isEmpty());
             added = p.add("Friend");
             QVERIFY(!added.isEmpty());
@@ -227,6 +229,10 @@ private slots:
         QVERIFY(backend.bridgeMessage("OTBRIDGE {\"name\":\"exportStats\"}"));
         QVERIFY(backend.bridgeMessage("OTBRIDGE {\"name\":\"scanCards\"}"));
         QCOMPARE(notices.size(), 2);
+        QSignalSpy languages(&backend, &Backend::languageRequested);
+        QVERIFY(backend.bridgeMessage("OTBRIDGE {\"name\":\"lang\",\"value\":\"ru\"}"));
+        QCOMPARE(languages.size(), 1);
+        QCOMPARE(languages.at(0).at(0).toString(), QString("ru"));
         QVERIFY(backend.stateScript().contains("\"enabled\":false"));
         QCOMPARE(backend.webUrl(), QString("ot://app/index.html"));
     }
@@ -316,6 +322,23 @@ private slots:
         QCOMPARE(translator.translate("Main", "Save"), QString("Salvar"));
         QCOMPARE(translator.translate("Main", "Open"), QString("Abrir"));
         QVERIFY(translator.translate("Main", "Quit").isNull());
+    }
+
+    void translatorFollowsTheTrackerLanguage() {
+        QTemporaryDir dir;
+        QVERIFY(write(dir.path() + "/language", "da\n"));
+        QVERIFY(write(dir.path() + "/da.json", R"({"Save": "Gem"})"));
+        QVERIFY(write(dir.path() + "/ru.json", R"({"Save": "Сохранить"})"));
+        Translator translator(dir.path() + "/language", dir.path());
+        QSignalSpy changed(&translator, &Translator::changed);
+        translator.setOverride("ru");
+        QCOMPARE(translator.language(), QString("ru"));
+        QCOMPARE(translator.translate("Main", "Save"), QString("Сохранить"));
+        translator.setOverride("ru");
+        QCOMPARE(changed.size(), 1);
+        translator.setOverride("../x");
+        QCOMPARE(translator.language(), QString("da"));
+        QCOMPARE(translator.translate("Main", "Save"), QString("Gem"));
     }
 
     void translatorSeesAFirstPick() {

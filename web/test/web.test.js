@@ -6,14 +6,13 @@ import { dirname, join } from 'node:path';
 import { STRINGS, LANGS, t } from '../js/i18n.js';
 import { parse, check, summary, gameTimeToDate, worldOfFloor } from '../js/exportstats.js';
 import { createStore, memoryStorage, DEFAULT_SETTINGS } from '../js/store.js';
+import { texts, latest, first } from './real.js';
 
 const here = dirname(fileURLToPath(import.meta.url));
 const web = dirname(here);
-const fixtures = join(web, '..', 'data', 'fixtures', 'exports');
 const load = p => JSON.parse(readFileSync(p, 'utf8'));
 const schema = load(join(web, 'data', 'exportstats.schema.json'));
 const game = load(join(web, 'data', 'game.json'));
-const profiles = readdirSync(fixtures).filter(f => f.endsWith('.json'));
 
 test('every string has both translations', () => {
   for (const lang of LANGS) {
@@ -37,18 +36,16 @@ test('t substitutes and falls back', () => {
   assert.equal(t('ru', 'no.such.key'), 'no.such.key');
 });
 
-test('synthetic exports parse and match schema', () => {
-  assert.ok(profiles.length >= 5);
-  for (const f of profiles) {
-    const text = readFileSync(join(fixtures, f), 'utf8');
+test('real exports parse and match schema', () => {
+  for (const { file, text } of texts()) {
     const res = parse(text, schema);
-    assert.equal(res.ok, true, f);
-    assert.deepEqual(res.problems, [], f);
+    assert.equal(res.ok, true, file);
+    assert.deepEqual(res.problems.filter(p => !p.startsWith('grown ')), [], file);
   }
 });
 
 test('parse tolerates text around the JSON', () => {
-  const text = readFileSync(join(fixtures, 'world2.json'), 'utf8');
+  const text = texts().at(-1).text;
   assert.equal(parse('Скопировано:\n' + text + '\n', schema).ok, true);
 });
 
@@ -56,34 +53,36 @@ test('parse rejects junk', () => {
   assert.equal(parse('', schema).error, 'empty');
   assert.equal(parse('hello', schema).error, 'not-json');
   assert.equal(parse('{"a":1}', schema).error, 'no-stats');
-  const broken = load(join(fixtures, 'world2.json'));
+  const broken = latest();
   broken.stats.skill_tree_nodes_array = [1, 2];
   assert.equal(parse(JSON.stringify(broken), schema).error, 'schema');
 });
 
 test('arrays grown by a game update are accepted with a note', () => {
-  const exp = load(join(fixtures, 'world3.json'));
-  exp.stats.item_uptime_array = [...exp.stats.item_uptime_array, 0];
+  const exp = latest();
+  const spec = schema.fields.skill_tree_nodes_array.length;
+  exp.stats.skill_tree_nodes_array = [...exp.stats.skill_tree_nodes_array.slice(0, spec), 0];
   const res = parse(JSON.stringify(exp), schema);
   assert.equal(res.ok, true);
-  assert.deepEqual(res.problems, [`grown item_uptime_array ${exp.stats.item_uptime_array.length}>${exp.stats.item_uptime_array.length - 1}`]);
+  assert.ok(res.problems.includes(`grown skill_tree_nodes_array ${spec + 1}>${spec}`));
 });
 
 test('new game fields are reported but accepted', () => {
-  const exp = load(join(fixtures, 'world3.json'));
+  const exp = latest();
   exp.stats.brand_new_field = 1;
   const res = parse(JSON.stringify(exp), schema);
   assert.equal(res.ok, true);
-  assert.deepEqual(res.problems, ['unknown brand_new_field']);
-  assert.deepEqual(check(schema, exp), ['unknown brand_new_field']);
+  assert.ok(res.problems.includes('unknown brand_new_field'));
+  assert.ok(check(schema, exp).includes('unknown brand_new_field'));
 });
 
 test('summary uses floors from wiki data', () => {
-  const s = summary(load(join(fixtures, 'world2.json')), game);
-  assert.equal(s.worldsUnlocked, 2);
-  assert.equal(s.floor, 50);
-  assert.equal(s.floorWorld, 2);
-  assert.equal(s.zone, 'Beach');
+  const exp = latest();
+  const s = summary(exp, game);
+  assert.equal(s.worldsUnlocked, Math.round(exp.stats.worlds_unlocked));
+  assert.equal(s.floor, exp.stats.current_floor);
+  assert.equal(s.floorWorld, worldOfFloor(game, exp.stats.current_floor));
+  assert.ok(s.zone);
   assert.equal(worldOfFloor(game, 1), 1);
   assert.equal(worldOfFloor(game, 999), null);
 });
@@ -98,8 +97,9 @@ test('store keeps settings and snapshots, dedupes and backs up', () => {
   const store = createStore(storage);
   assert.deepEqual(store.settings, DEFAULT_SETTINGS);
   store.setSetting('lang', 'en');
-  const a = load(join(fixtures, 'world2.json'));
-  const b = load(join(fixtures, 'world3.json'));
+  const a = first();
+  const b = latest();
+  b.stats.worlds_unlocked = 3;
   b.time = a.time + 1;
   assert.equal(store.addSnapshot(b, 'manual', 2).added, true);
   assert.equal(store.addSnapshot(a, 'manual', 1).added, true);

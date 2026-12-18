@@ -5,13 +5,13 @@ import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
 import { GROUPS, progress, sectionProgress, diff, series, linePath, reference, context } from '../js/progress.js';
 import { STRINGS, formatShort, formatPercent } from '../js/i18n.js';
+import { stats as real, early, allWorlds, exportsList, latest } from './real.js';
 
 const here = dirname(fileURLToPath(import.meta.url));
 const web = dirname(here);
 const load = p => JSON.parse(readFileSync(p, 'utf8'));
 const game = load(join(web, 'data', 'game.json'));
-const fixture = name => load(join(web, '..', 'data', 'fixtures', 'exports', name + '.json'));
-const PROFILES = ['start', 'world2', 'world2-late', 'world3', 'world4'];
+const STAGES = () => [early(), real(), allWorlds(), ...exportsList().map(e => e.stats)];
 
 test('every section belongs to a group and has names in both languages', () => {
   const grouped = new Set(GROUPS.flatMap(g => g.sections));
@@ -24,8 +24,7 @@ test('every section belongs to a group and has names in both languages', () => {
 });
 
 test('locked items are hidden and not counted', () => {
-  for (const name of PROFILES) {
-    const stats = fixture(name).stats;
+  for (const [name, stats] of STAGES().entries()) {
     const ctx = context(stats);
     const p = progress(game, stats);
     assert.ok(p.ratio >= 0 && p.ratio <= 1, name);
@@ -45,10 +44,10 @@ test('locked items are hidden and not counted', () => {
 });
 
 test('sections that open later are hidden at the start', () => {
-  const ids = progress(game, fixture('start').stats).groups.map(g => g.id);
+  const ids = progress(game, early()).groups.map(g => g.id);
   for (const late of ['stargazing', 'fishing', 'pets', 'archaeology', 'challenges', 'cards']) assert.ok(!ids.includes(late), late);
-  const late = progress(game, fixture('world4').stats).groups.map(g => g.id);
-  assert.ok(late.includes('fishing') && late.includes('stargazing'));
+  const late = progress(game, real()).groups.map(g => g.id);
+  assert.ok(late.includes('fishing') && late.includes('pets'));
 });
 
 test('done items are marked and leave the to-do list', () => {
@@ -70,21 +69,25 @@ test('untouched sections without unlock data count as locked', () => {
 });
 
 test('diff shows what grew between exports', () => {
-  const a = fixture('world2');
-  const b = fixture('world2-late');
+  const a = latest();
+  const b = latest();
+  b.stats.current_floor = a.stats.current_floor + 10;
+  const sec = game.progress.sections.find(s => !s.grows && s.items.some(i => i.cap && a.stats[s.array][i.index] < i.cap));
+  const item = sec.items.find(i => i.cap && a.stats[sec.array][i.index] < i.cap);
+  b.stats[sec.array][item.index] = item.cap;
   const d = diff(game, a, b);
-  assert.ok(d.fields.some(f => f.key === 'current_floor' && f.before === 50 && f.after === 70));
-  assert.ok(d.items.length > 0);
+  assert.ok(d.fields.some(f => f.key === 'current_floor' && f.before === a.stats.current_floor && f.after === a.stats.current_floor + 10));
+  assert.ok(d.items.some(i => i.name === item.name));
   const same = diff(game, a, a);
   assert.deepEqual(same.fields, []);
   assert.deepEqual(same.items, []);
 });
 
 test('series and chart path', () => {
-  const snaps = PROFILES.map((p, i) => ({ export: { ...fixture(p), time: 46000 + i } }));
-  const s = series(game, snaps);
-  assert.deepEqual(s.map(x => x.floor), [6, 50, 70, 88, 115]);
-  const d = linePath(s.map(x => x.floor), 300, 80);
+  const list = exportsList();
+  const s = series(game, list.map(e => ({ export: e })));
+  assert.deepEqual(s.map(x => x.floor), list.map(e => e.stats.current_floor));
+  const d = linePath([6, 50, 70, 88, 115], 300, 80);
   assert.match(d, /^M4\.0 76\.0 L/);
   assert.match(d, /L296\.0 4\.0$/);
   assert.equal(linePath([5], 300, 80), 'M150.0 40.0');

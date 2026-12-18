@@ -27,6 +27,15 @@ QString Translator::language() const {
     return m_language;
 }
 
+void Translator::setOverride(const QString &language) {
+    static const QRegularExpression valid("^[a-z]{2,3}(-[A-Za-z]{2})?$");
+    const QString code = valid.match(language).hasMatch() ? language : QString();
+    if (code == m_override)
+        return;
+    m_override = code;
+    reload();
+}
+
 bool Translator::isEmpty() const {
     QReadLocker locker(&m_lock);
     return m_strings.isEmpty();
@@ -115,7 +124,7 @@ void Translator::reload() {
     if (QFileInfo::exists(m_languageFile))
         m_watcher.addPath(m_languageFile);
 
-    const QString language = readLanguage(m_languageFile);
+    const QString language = m_override.isEmpty() ? readLanguage(m_languageFile) : m_override;
     if (language == this->language())
         return;
 

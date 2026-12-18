@@ -1,9 +1,7 @@
 {
   "Can't save profiles to %1": "Can't save profiles to %1",
   "Connect the phone first": "Connect the phone first",
-  "Detect cards": "Detect cards",
   "Detect cards on the phone": "Detect cards on the phone",
-  "Export stats": "Export stats",
   "Export stats from the phone": "Export stats from the phone",
   "My phone": "My phone",
   "New profile": "New profile",
@@ -15,5 +13,6 @@
   "Quit": "Quit",
   "Reload the interface": "Reload the interface",
   "Show or hide the shortcuts": "Show or hide the shortcuts",
-  "The tracker's web interface was not found. Reinstall Obelisk Tracker.": "The tracker's web interface was not found. Reinstall Obelisk Tracker."
+  "The tracker's web interface was not found. Reinstall Obelisk Tracker.": "The tracker's web interface was not found. Reinstall Obelisk Tracker.",
+  "Update": "Update"
 }

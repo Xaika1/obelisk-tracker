@@ -48,6 +48,9 @@ export const bridge = {
   takePending() {
     return call('takePending');
   },
+  setLang(lang) {
+    return call('setLang', lang);
+  },
   importDone(ok) {
     return call('importDone', !!ok);
   },

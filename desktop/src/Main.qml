@@ -103,18 +103,12 @@ ApplicationWindow {
 
                 Button {
                     objectName: "exportButton"
-                    text: qsTr("Export stats")
+                    text: qsTr("Update")
                     enabled: backend.connected
                     Material.roundedScale: theme.radius
                     onClicked: backend.exportStats()
-                }
-
-                Button {
-                    objectName: "cardsButton"
-                    text: qsTr("Detect cards")
-                    enabled: backend.connected
-                    Material.roundedScale: theme.radius
-                    onClicked: backend.scanCards()
+                    ToolTip.visible: hovered
+                    ToolTip.text: qsTr("Export stats from the phone") + " (Ctrl+E)"
                 }
             }
         }

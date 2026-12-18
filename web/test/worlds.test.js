@@ -4,17 +4,16 @@ import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
 import { plan, check, currentWorld, manualKey, STATUES } from '../js/worlds.js';
+import { early, stats as real, allWorlds, exportsList } from './real.js';
 
 const here = dirname(fileURLToPath(import.meta.url));
 const web = dirname(here);
 const load = p => JSON.parse(readFileSync(p, 'utf8'));
 const game = load(join(web, 'data', 'game.json'));
 const schema = load(join(web, 'data', 'exportstats.schema.json'));
-const fixture = name => load(join(web, '..', 'data', 'fixtures', 'exports', name + '.json'));
-
 function empty(worlds) {
-  const s = {};
-  for (const [k, v] of Object.entries(schema.fields)) s[k] = v.kind === 'levels' ? new Array(v.length).fill(0) : v.kind === 'flag' ? false : 0;
+  const s = early();
+  for (const [k, v] of Object.entries(schema.fields)) if (v.kind !== 'levels' && !Array.isArray(s[k])) s[k] = v.kind === 'flag' ? false : 0;
   s.worlds_unlocked = worlds;
   return s;
 }
@@ -91,12 +90,12 @@ test('checks read statues, levels and manual marks', () => {
   assert.equal(check({ id: 'f', kind: 'field', key: 'black_hole_level', min: 1 }, { black_hole_level: 'x' }).value, 0);
 });
 
-test('current world is clamped and synthetic profiles get a plan', () => {
+test('current world is clamped and real exports get a plan', () => {
   assert.equal(currentWorld(game, { worlds_unlocked: 9 }), 4);
   assert.equal(currentWorld(game, {}), 1);
   assert.equal(plan({ worldPlan: [] }, {}), null);
-  for (const name of ['start', 'world2', 'world3', 'world4']) {
-    const p = plan(game, fixture(name).stats);
+  for (const [name, stats] of [early(), real(), allWorlds(), ...exportsList().map(e => e.stats)].entries()) {
+    const p = plan(game, stats);
     assert.ok(p && p.done <= p.total, name);
   }
 });

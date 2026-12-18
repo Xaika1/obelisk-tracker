@@ -12,7 +12,7 @@ Profiles::Profiles(const QString &dir, QObject *parent) : QObject(parent), m_fil
     QDir().mkpath(dir);
     load();
     if (m_entries.isEmpty()) {
-        m_entries << Entry{"main", tr("My phone"), QString()};
+        m_entries << Entry{"main", QString(), QString()};
         m_current = "main";
         save();
     }
@@ -63,7 +63,7 @@ int Profiles::indexOf(const QString &id) const {
 QVariantList Profiles::list() const {
     QVariantList out;
     for (const Entry &e : m_entries)
-        out << QVariantMap{{"id", e.id}, {"name", e.name}, {"device", e.device}};
+        out << QVariantMap{{"id", e.id}, {"name", e.name.isEmpty() ? tr("My phone") : e.name}, {"device", e.device}};
     return out;
 }
 

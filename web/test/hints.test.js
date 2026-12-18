@@ -5,14 +5,13 @@ import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
 import { hints, goalOptions, completionHints, powerHints, goalHints, MODES, LIMIT } from '../js/hints.js';
 import { STRINGS } from '../js/i18n.js';
+import { stats as real, early, allWorlds, exportsList } from './real.js';
 
 const here = dirname(fileURLToPath(import.meta.url));
 const web = dirname(here);
 const load = p => JSON.parse(readFileSync(p, 'utf8'));
 const game = load(join(web, 'data', 'game.json'));
-const fixture = name => load(join(web, '..', 'data', 'fixtures', 'exports', name + '.json'));
-const PROFILES = ['start', 'world2', 'world2-late', 'world3', 'world4'];
-const clone = o => JSON.parse(JSON.stringify(o));
+const STAGES = () => [early(), real(), allWorlds(), ...exportsList().map(e => e.stats)];
 
 function itemIndex(sectionId, name) {
   const sec = game.progress.sections.find(s => s.id === sectionId);
@@ -20,8 +19,7 @@ function itemIndex(sectionId, name) {
 }
 
 test('every mode gives 1..LIMIT tips on every profile, with texts', () => {
-  for (const name of PROFILES) {
-    const stats = fixture(name).stats;
+  for (const [name, stats] of STAGES().entries()) {
     for (const mode of ['power', 'completion']) {
       const list = hints(game, stats, mode);
       assert.ok(list.length >= 1 && list.length <= LIMIT, `${name} ${mode} ${list.length}`);
@@ -35,7 +33,7 @@ test('every mode gives 1..LIMIT tips on every profile, with texts', () => {
 });
 
 test('locked worlds never appear in tips', () => {
-  const stats = clone(fixture('world2').stats);
+  const stats = real();
   stats.worlds_unlocked = 1;
   for (const mode of ['power', 'completion']) {
     for (const x of hints(game, stats, mode)) {
@@ -47,7 +45,7 @@ test('locked worlds never appear in tips', () => {
 });
 
 test('an item disappears after a new export where it is maxed', () => {
-  const stats = clone(fixture('world3').stats);
+  const stats = real();
   const first = completionHints(game, stats)[0];
   const step = first.steps[0];
   const { sec, item } = itemIndex(first.section, step.name);
@@ -58,7 +56,7 @@ test('an item disappears after a new export where it is maxed', () => {
 });
 
 test('completion ignores challenge rewards and counts idols only once', () => {
-  const stats = fixture('world4').stats;
+  const stats = allWorlds();
   const list = completionHints(game, stats);
   assert.ok(!list.some(x => x.section === 'challenges'));
   const idols = goalHints(game, stats, {}, ['sec:idols'])[0];
@@ -66,7 +64,7 @@ test('completion ignores challenge rewards and counts idols only once', () => {
 });
 
 test('statue tips count up to 3 points per statue', () => {
-  const stats = clone(fixture('world3').stats);
+  const stats = real();
   for (let i = 0; i < 9; i++) { stats[`statue_${i}_set1`] = 3; stats[`statue_${i}_set2`] = 0; }
   stats.statue_0_set2 = 2;
   const g = { ...game, progress: { sections: [] } };
@@ -77,16 +75,16 @@ test('statue tips count up to 3 points per statue', () => {
 });
 
 test('power puts the next world first and alternates damage and ore', () => {
-  const list = powerHints(game, fixture('world2').stats);
+  const list = powerHints(game, real());
   assert.equal(list[0].kind, 'world');
   const dirs = list.filter(x => x.kind === 'power').map(x => x.direction);
   assert.ok(dirs.includes('damage') && dirs.includes('ore'));
-  const last = powerHints(game, { ...fixture('world4').stats, worlds_unlocked: 4 });
+  const last = powerHints(game, allWorlds());
   assert.ok(!last.some(x => x.kind === 'world'));
 });
 
 test('goals: options, steps and done goals vanish', () => {
-  const stats = clone(fixture('world2').stats);
+  const stats = real();
   const ids = goalOptions(game, stats).map(o => o.id);
   assert.ok(ids.includes('world') && ids.includes('dir:damage'));
   assert.deepEqual(hints(game, stats, 'goals'), []);
@@ -99,14 +97,8 @@ test('goals: options, steps and done goals vanish', () => {
   assert.deepEqual(goalHints(game, { ...stats, worlds_unlocked: 4 }, {}, ['world']), []);
 });
 
-test('real exports (local only): tips skip locked worlds and done items', async t => {
-  const { readdirSync, existsSync } = await import('node:fs');
-  const dir = process.env.OBELISK_EXPORTS || join(web, '..', '..', 'exports');
-  if (!existsSync(dir)) return t.skip('no local exports');
-  const files = readdirSync(dir).filter(f => f.endsWith('.json'));
-  if (!files.length) return t.skip('no local exports');
-  for (const f of files) {
-    const stats = load(join(dir, f)).stats;
+test('real exports: tips skip locked worlds and done items', () => {
+  for (const [f, { stats }] of exportsList().entries()) {
     const worlds = Math.round(stats.worlds_unlocked || 1);
     for (const mode of ['power', 'completion']) {
       for (const x of hints(game, stats, mode)) {
@@ -120,7 +112,8 @@ test('real exports (local only): tips skip locked worlds and done items', async 
 });
 
 test('card ranks count only for categories with known cards and vanish when maxed', () => {
-  const stats = fixture('world2').stats;
+  const stats = real();
+  const top = Math.round(stats.worlds_unlocked);
   const g = { ...game, progress: { sections: [] } };
   for (let i = 0; i < 9; i++) for (const k of ['set1', 'set2', 'set3']) stats[`statue_${i}_${k}`] = 3;
   assert.ok(!completionHints(g, stats).some(x => x.kind === 'cards'));
@@ -128,7 +121,7 @@ test('card ranks count only for categories with known cards and vanish when maxe
   const list = hints(g, stats, 'completion', { manual: { cards } });
   const ores = list.find(x => x.id === 'c:cards:Ores');
   assert.ok(ores && ores.steps.some(s => s.name === 'Tin Ore' && s.level === 2));
-  assert.ok(ores.steps.every(s => !s.world || s.world <= 2));
+  assert.ok(ores.steps.every(s => !s.world || s.world <= top));
   assert.ok(!list.some(x => x.id === 'c:cards:Bars'));
   const maxed = completionHints(g, stats, { 'Ores/Tin Ore': { rank: 4, src: 'manual' } }).find(x => x.id === 'c:cards:Ores');
   assert.ok(!maxed.steps.some(s => s.name === 'Tin Ore'));

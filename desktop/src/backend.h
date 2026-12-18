@@ -27,6 +27,7 @@ signals:
     void phoneChanged();
     void script(const QString &js);
     void notice(const QString &text);
+    void languageRequested(const QString &language);
 
 private:
     QString m_webRoot;

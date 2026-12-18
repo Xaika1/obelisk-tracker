@@ -18,6 +18,14 @@ jobs:
       - uses: actions/setup-python@v6
         with:
           python-version: '3.12'
+      - name: Exports
+        env:
+          OT_EXPORTS: ${{ secrets.OT_EXPORTS }}
+        run: |
+          test -n "$OT_EXPORTS" || { echo "secret OT_EXPORTS missing"; exit 1; }
+          mkdir -p "$RUNNER_TEMP/exports"
+          printf '%s' "$OT_EXPORTS" | base64 -d | tar xz -C "$RUNNER_TEMP/exports"
+          echo "OBELISK_EXPORTS=$RUNNER_TEMP/exports" >> "$GITHUB_ENV"
       - name: Data tests
         run: python -m unittest discover -s data/tests -v
       - name: Web tests

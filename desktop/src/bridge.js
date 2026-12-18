@@ -1,6 +1,6 @@
 (function () {
   const state = window.__ot = window.__ot || { status: null, pending: null, cards: null, version: '' };
-  const send = (name) => console.info('OTBRIDGE ' + JSON.stringify({ name }));
+  const send = (name, value) => console.info('OTBRIDGE ' + JSON.stringify(value === undefined ? { name } : { name, value }));
   const busy = (name) => {
     if (!state.status || !state.status.enabled) return 'disabled';
     send(name);
@@ -15,5 +15,6 @@
     takePending: () => { const t = state.pending; state.pending = null; return t; },
     takeCards: () => { const t = state.cards; state.cards = null; return t; },
     importDone: () => 'ok',
+    setLang: (lang) => { send('lang', String(lang)); return 'ok'; },
   };
 })();

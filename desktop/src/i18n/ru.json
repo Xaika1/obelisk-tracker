@@ -1,9 +1,7 @@
 {
   "Can't save profiles to %1": "Не удалось сохранить профили в %1",
   "Connect the phone first": "Сначала подключите телефон",
-  "Detect cards": "Определить карты",
   "Detect cards on the phone": "Определить карты на телефоне",
-  "Export stats": "Выгрузить статистику",
   "Export stats from the phone": "Выгрузить статистику с телефона",
   "My phone": "Мой телефон",
   "New profile": "Новый профиль",
@@ -15,5 +13,6 @@
   "Quit": "Выйти",
   "Reload the interface": "Перезагрузить интерфейс",
   "Show or hide the shortcuts": "Показать или скрыть сочетания клавиш",
-  "The tracker's web interface was not found. Reinstall Obelisk Tracker.": "Не найден интерфейс трекера. Переустановите Obelisk Tracker."
+  "The tracker's web interface was not found. Reinstall Obelisk Tracker.": "Не найден интерфейс трекера. Переустановите Obelisk Tracker.",
+  "Update": "Обновить"
 }

@@ -14,8 +14,11 @@ bool Backend::bridgeMessage(const QString &message) {
     static const QString prefix = QStringLiteral("OTBRIDGE ");
     if (!message.startsWith(prefix))
         return false;
-    const QString name = QJsonDocument::fromJson(message.mid(prefix.size()).toUtf8()).object().value("name").toString();
-    if (name == "exportStats")
+    const QJsonObject object = QJsonDocument::fromJson(message.mid(prefix.size()).toUtf8()).object();
+    const QString name = object.value("name").toString();
+    if (name == "lang")
+        emit languageRequested(object.value("value").toString());
+    else if (name == "exportStats")
         exportStats();
     else if (name == "scanCards")
         scanCards();
