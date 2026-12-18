@@ -9,6 +9,8 @@ if(NOT CMAKE_BUILD_TYPE)
   set(CMAKE_BUILD_TYPE Release)
 endif()
 
+find_package(PkgConfig REQUIRED)
+pkg_check_modules(QRENCODE REQUIRED IMPORTED_TARGET libqrencode)
 find_package(Qt6 REQUIRED COMPONENTS Core Gui Network Qml Quick QuickControls2 DBus Test WebEngineCore WebEngineQuick)
 
 file(GLOB obelisk-tracker_sources CONFIGURE_DEPENDS src/*.cpp src/*.h)
@@ -17,7 +19,7 @@ add_library(obelisk-tracker_core STATIC ${obelisk-tracker_sources})
 target_include_directories(obelisk-tracker_core PUBLIC src)
 target_link_libraries(obelisk-tracker_core PUBLIC
   Qt6::Core Qt6::Gui Qt6::Network Qt6::Qml Qt6::Quick Qt6::QuickControls2 Qt6::DBus
-  Qt6::WebEngineCore Qt6::WebEngineQuick)
+  Qt6::WebEngineCore Qt6::WebEngineQuick PkgConfig::QRENCODE)
 target_compile_definitions(obelisk-tracker_core PUBLIC OT_SOURCE_WEB="${CMAKE_SOURCE_DIR}/../web")
 target_compile_options(obelisk-tracker_core PUBLIC -Wall -Wextra)
 

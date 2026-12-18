@@ -13,7 +13,9 @@
 #include <QTemporaryDir>
 #include <QtTest>
 
+#include "adb.h"
 #include "backend.h"
+#include "phone.h"
 #include "profiles.h"
 #include "webroot.h"
 #include "theme.h"
@@ -47,6 +49,26 @@ QString fakeHyprctl(const QString &directory) {
                        + "/response.json'\n");
     QFile::setPermissions(command, QFile::ReadOwner | QFile::WriteOwner | QFile::ExeOwner);
     return command;
+}
+
+QString fakeAdb(const QString &directory) {
+    const QString command = directory + "/adb";
+    const QByteArray d = directory.toUtf8();
+    write(command, "#!/bin/bash\nd='" + d + "'\necho \"$*\" >> \"$d/calls\"\ncase \"$1\" in\n"
+                   "mdns) echo 'List of discovered mdns services'; cat \"$d/mdns\" 2>/dev/null ;;\n"
+                   "pair) [ \"$3\" = \"$(cat \"$d/password\" 2>/dev/null)\" ] && echo \"Successfully paired to $2 [guid=adb-SER123-abcdef]\" || echo 'Failed: Wrong password' ;;\n"
+                   "connect) if [ -f \"$d/refuse-$2\" ]; then echo \"failed to connect to $2\"; else echo \"connected to $2\"; printf '%s\\tdevice\\n' \"$2\" > \"$d/devices\"; fi ;;\n"
+                   "devices) echo 'List of devices attached'; cat \"$d/devices\" 2>/dev/null ;;\n"
+                   "esac\n");
+    QFile::setPermissions(command, QFile::ReadOwner | QFile::WriteOwner | QFile::ExeOwner);
+    return command;
+}
+
+int count(const QString &path, const QString &line) {
+    QFile file(path);
+    if (!file.open(QIODevice::ReadOnly))
+        return 0;
+    return QString::fromUtf8(file.readAll()).split('\n').count(line);
 }
 
 QJsonObject readCatalog(const QString &path) {
@@ -235,6 +257,144 @@ private slots:
         QCOMPARE(languages.at(0).at(0).toString(), QString("ru"));
         QVERIFY(backend.stateScript().contains("\"enabled\":false"));
         QCOMPARE(backend.webUrl(), QString("ot://app/index.html"));
+    }
+
+    void adbOutputIsParsed() {
+        const auto services = Adb::parseMdns("List of discovered mdns services\n"
+                                             "adb-119022544U000231-q8V5qX\t_adb-tls-connect._tcp\t192.168.1.117:45495\n"
+                                             "adb-119022544U000231-q8V5qX (2)\t_adb-tls-connect._tcp\t192.168.1.117:32795\n"
+                                             "obelisk-abc\t_adb-tls-pairing._tcp.\t192.168.1.117:40001\n\n");
+        QCOMPARE(services.size(), 3);
+        QCOMPARE(services[1].address, QString("192.168.1.117:32795"));
+        QCOMPARE(services[2].type, QString("_adb-tls-pairing"));
+        QCOMPARE(Adb::deviceKey(services[0].name), QString("adb-119022544U000231"));
+        QCOMPARE(Adb::deviceKey(services[1].name), QString("adb-119022544U000231"));
+        QCOMPARE(Adb::deviceKey("adb-119022544U000231-q8V5qX._adb-tls-connect._tcp"), QString("adb-119022544U000231"));
+        QCOMPARE(Adb::deviceKey("192.168.1.5:5555"), QString("192"));
+
+        const auto devices = Adb::parseDevices("List of devices attached\n192.168.1.117:45495\tdevice\nx\toffline\n\n");
+        QCOMPARE(devices.size(), 2);
+        QCOMPARE(devices.value("x"), QString("offline"));
+
+        QCOMPARE(Adb::pairedGuid("Successfully paired to 1.2.3.4:5 [guid=adb-AB-cd]"), QString("adb-AB-cd"));
+        QVERIFY(Adb::pairedGuid("Failed: Wrong password or connection was dropped.").isEmpty());
+        QVERIFY(Adb::connectedOk("connected to 1.2.3.4:5"));
+        QVERIFY(Adb::connectedOk("already connected to 1.2.3.4:5"));
+        QVERIFY(!Adb::connectedOk("failed to connect to '1.2.3.4:5': Connection refused"));
+
+        QCOMPARE(Adb::pairingCode("obelisk-a", "PW"), QString("WIFI:T:ADB;S:obelisk-a;P:PW;;"));
+        const QStringList rows = Adb::qrRows(Adb::pairingCode("obelisk-a", "PW"));
+        QVERIFY(rows.size() >= 21);
+        for (const QString &row : rows)
+            QCOMPARE(row.size(), rows.size());
+        QCOMPARE(rows[0].left(7), QString("1111111"));
+    }
+
+    void phonePairsConnectsAndReconnects() {
+        QTemporaryDir dir;
+        const QString adb = fakeAdb(dir.path());
+        QVERIFY(write(dir.path() + "/password", "PW"));
+        Profiles profiles(dir.path() + "/data");
+        Phone phone(&profiles, adb);
+        phone.setInterval(30);
+        QTRY_COMPARE(phone.state(), QString("none"));
+        QVERIFY(!phone.connected());
+
+        QSignalSpy paired(&phone, &Phone::paired);
+        phone.startPairing("obelisk-test", "PW");
+        QCOMPARE(phone.state(), QString("pairing"));
+        QVERIFY(phone.pairing());
+        QVERIFY(phone.qr().size() >= 21);
+        QTest::qWait(150);
+        QVERIFY(!phone.connected());
+
+        QVERIFY(write(dir.path() + "/mdns", "obelisk-other\t_adb-tls-pairing._tcp\t10.0.0.5:40000\n"
+                                            "obelisk-test\t_adb-tls-pairing._tcp\t10.0.0.5:40001\n"
+                                            "adb-SER123-abcdef (2)\t_adb-tls-connect._tcp\t10.0.0.5:30000\n"
+                                            "adb-SER123-abcdef\t_adb-tls-connect._tcp\t10.0.0.5:40555\n"));
+        QVERIFY(write(dir.path() + "/refuse-10.0.0.5:30000", ""));
+        QTRY_COMPARE(paired.size(), 1);
+        QTRY_VERIFY(phone.connected());
+        QVERIFY(!phone.pairing());
+        QVERIFY(phone.qr().isEmpty());
+        QCOMPARE(phone.device(), QString("adb-SER123"));
+        QCOMPARE(profiles.entries().at(0).device, QString("adb-SER123"));
+        QCOMPARE(phone.serial(), QString("10.0.0.5:40555"));
+        QCOMPARE(phone.text(), QString("Phone connected"));
+        QCOMPARE(count(dir.path() + "/calls", "pair 10.0.0.5:40001 PW"), 1);
+        QCOMPARE(count(dir.path() + "/calls", "connect 10.0.0.5:30000"), 1);
+
+        QCOMPARE(profiles.entries().at(0).address, QString("10.0.0.5:40555"));
+        QFile::remove(dir.path() + "/devices");
+        QTRY_VERIFY(count(dir.path() + "/calls", "connect 10.0.0.5:40555") >= 2);
+        QTRY_VERIFY(phone.connected());
+
+        QFile::remove(dir.path() + "/mdns");
+        QFile::remove(dir.path() + "/devices");
+        QTRY_VERIFY(count(dir.path() + "/calls", "connect 10.0.0.5:40555") >= 3);
+        QTRY_VERIFY(phone.connected());
+        QCOMPARE(phone.serial(), QString("10.0.0.5:40555"));
+
+        QVERIFY(profiles.setAddress("main", QString()));
+        QVERIFY(write(dir.path() + "/devices", "adb-SER123-abcdef._adb-tls-connect._tcp\tdevice\n"));
+        QVERIFY(write(dir.path() + "/mdns", "adb-SER123-abcdef\t_adb-tls-connect._tcp\t10.0.0.5:40777\n"));
+        QTRY_COMPARE(phone.serial(), QString("adb-SER123-abcdef._adb-tls-connect._tcp"));
+        QTRY_COMPARE(profiles.entries().at(0).address, QString("10.0.0.5:40777"));
+        QVERIFY(write(dir.path() + "/devices", "10.0.0.5:40555\tdevice\n"));
+        QTRY_COMPARE(phone.serial(), QString("10.0.0.5:40777"));
+        QVERIFY(phone.connected());
+
+        Backend backend("/web", &phone);
+        QVERIFY(backend.connected());
+        QCOMPARE(backend.serial(), phone.serial());
+        QVERIFY(backend.stateScript().contains("\"enabled\":true"));
+
+        const QString friendId = profiles.add("Friend");
+        QTRY_COMPARE(phone.state(), QString("none"));
+        QVERIFY(phone.serial().isEmpty());
+        QVERIFY(profiles.select("main"));
+        QTRY_VERIFY(phone.connected());
+
+        phone.forget();
+        QCOMPARE(phone.state(), QString("none"));
+        QVERIFY(profiles.entries().at(0).device.isEmpty());
+        QVERIFY(!friendId.isEmpty());
+    }
+
+    void phonePairingCanBeCancelledAndRetried() {
+        QTemporaryDir dir;
+        const QString adb = fakeAdb(dir.path());
+        QVERIFY(write(dir.path() + "/password", "RIGHT"));
+        QVERIFY(write(dir.path() + "/mdns", "obelisk-x\t_adb-tls-pairing._tcp\t10.0.0.9:40001\n"));
+        Profiles profiles(dir.path() + "/data");
+        Phone phone(&profiles, adb);
+        phone.setInterval(30);
+        phone.startPairing("obelisk-x", "WRONG");
+        QTRY_VERIFY(count(dir.path() + "/calls", "pair 10.0.0.9:40001 WRONG") >= 2);
+        QVERIFY(phone.pairing());
+        phone.cancelPairing();
+        QVERIFY(!phone.pairing());
+        QCOMPARE(phone.state(), QString("none"));
+        phone.cancelPairing();
+        phone.startPairing();
+        QVERIFY(phone.pairing());
+        QVERIFY(phone.qr().size() >= 21);
+    }
+
+    void phoneWithoutAdbSaysSo() {
+        QTemporaryDir dir;
+        Profiles profiles(dir.path() + "/data");
+        Phone phone(&profiles, dir.path() + "/missing-adb");
+        phone.setInterval(30);
+        QTRY_COMPARE(phone.state(), QString("noadb"));
+        QCOMPARE(phone.text(), QString("adb not found: install android-tools"));
+        phone.startPairing("obelisk-y", "PW");
+        QCOMPARE(phone.state(), QString("noadb"));
+        QVERIFY(phone.qr().size() >= 21);
+        const QString adb = fakeAdb(dir.path());
+        QVERIFY(QFile::rename(adb, dir.path() + "/missing-adb"));
+        QTRY_COMPARE(phone.state(), QString("pairing"));
+        QCOMPARE(phone.text(), QString("Waiting for the phone on the network…"));
     }
 
     void themeFallsBack() {
@@ -432,8 +592,9 @@ private slots:
         Translator translator(dir.path() + "/language");
         QCoreApplication::installTranslator(&translator);
         Theme theme(dir.path());
-        Backend backend{QString()};
         Profiles profiles(dir.path() + "/data");
+        Phone phone(&profiles, fakeAdb(dir.path()));
+        Backend backend(QString(), &phone);
 
         QQmlApplicationEngine engine;
         QStringList warnings;
@@ -445,6 +606,7 @@ private slots:
         engine.rootContext()->setContextProperty("theme", &theme);
         engine.rootContext()->setContextProperty("backend", &backend);
         engine.rootContext()->setContextProperty("profiles", &profiles);
+        engine.rootContext()->setContextProperty("phone", &phone);
         engine.rootContext()->setContextProperty("webProfiles", nullptr);
         engine.rootContext()->setContextProperty("webEnabled", false);
         engine.load(QUrl("qrc:/Main.qml"));
@@ -455,9 +617,9 @@ private slots:
         window->requestActivate();
         QVERIFY(QTest::qWaitForWindowActive(window));
 
-        auto *phone = item(window->contentItem(), "phone");
-        QVERIFY(phone);
-        QCOMPARE(phone->property("text").toString(), QString("Phone not connected"));
+        auto *phoneLabel = item(window->contentItem(), "phone");
+        QVERIFY(phoneLabel);
+        QTRY_COMPARE(phoneLabel->property("text").toString(), QString("Phone not connected"));
         QVERIFY(!item(window->contentItem(), "exportButton")->property("enabled").toBool());
         QVERIFY(item(window->contentItem(), "noWeb")->property("visible").toBool());
 
@@ -475,6 +637,16 @@ private slots:
         QTRY_VERIFY(!dialog->property("visible").toBool());
         QCOMPARE(profiles.entries().at(1).name, QString("Friend"));
         QCOMPARE(item(window->contentItem(), "profileBox")->property("currentIndex").toInt(), 1);
+
+        auto *pair = window->findChild<QObject *>("pairDialog");
+        QVERIFY(item(window->contentItem(), "connectButton")->property("visible").toBool());
+        QTest::keyClick(window, Qt::Key_L, Qt::ControlModifier);
+        QTRY_VERIFY(pair->property("opened").toBool());
+        QVERIFY(phone.pairing());
+        QTRY_COMPARE(item(window->contentItem(), "phone")->property("text").toString(), QString("Waiting for the phone on the network…"));
+        QTest::keyClick(window, Qt::Key_Escape);
+        QTRY_VERIFY(!pair->property("visible").toBool());
+        QVERIFY(!phone.pairing());
 
         auto *help = window->findChild<QObject *>("help");
         QTest::keyClick(window, Qt::Key_F1);

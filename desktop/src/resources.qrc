@@ -5,6 +5,7 @@
         <file alias="i18n/en.json">i18n/en.json</file>
         <file alias="i18n/ru.json">i18n/ru.json</file>
         <file alias="WebArea.qml">WebArea.qml</file>
+        <file alias="PairDialog.qml">PairDialog.qml</file>
         <file alias="bridge.js">bridge.js</file>
     </qresource>
 </RCC>

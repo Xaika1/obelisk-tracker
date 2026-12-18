@@ -50,7 +50,7 @@ jobs:
     container: archlinux:latest
     steps:
       - name: Qt
-        run: pacman -Syu --noconfirm --needed base-devel cmake git qt6-base qt6-declarative qt6-webengine ttf-dejavu
+        run: pacman -Syu --noconfirm --needed base-devel cmake git qt6-base qt6-declarative qt6-webengine qrencode ttf-dejavu
       - uses: actions/checkout@v7
       - name: Desktop tests
         run: desktop/bin/test

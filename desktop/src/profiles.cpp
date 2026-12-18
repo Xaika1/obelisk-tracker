@@ -12,7 +12,7 @@ Profiles::Profiles(const QString &dir, QObject *parent) : QObject(parent), m_fil
     QDir().mkpath(dir);
     load();
     if (m_entries.isEmpty()) {
-        m_entries << Entry{"main", QString(), QString()};
+        m_entries << Entry{"main", QString(), QString(), QString()};
         m_current = "main";
         save();
     }
@@ -30,7 +30,7 @@ void Profiles::load() {
         const QString id = o.value("id").toString();
         if (id.isEmpty() || indexOf(id) >= 0)
             continue;
-        m_entries << Entry{id, o.value("name").toString(id), o.value("device").toString()};
+        m_entries << Entry{id, o.value("name").toString(id), o.value("device").toString(), o.value("address").toString()};
     }
     m_current = root.value("current").toString();
 }
@@ -38,7 +38,7 @@ void Profiles::load() {
 bool Profiles::save() {
     QJsonArray arr;
     for (const Entry &e : m_entries)
-        arr.append(QJsonObject{{"id", e.id}, {"name", e.name}, {"device", e.device}});
+        arr.append(QJsonObject{{"id", e.id}, {"name", e.name}, {"device", e.device}, {"address", e.address}});
     QSaveFile file(m_file);
     file.setDirectWriteFallback(false);
     if (!file.open(QIODevice::WriteOnly)
@@ -76,7 +76,7 @@ QString Profiles::add(const QString &name) {
     if (clean.isEmpty())
         return {};
     const QString id = QUuid::createUuid().toString(QUuid::Id128).left(10);
-    m_entries << Entry{id, clean, QString()};
+    m_entries << Entry{id, clean, QString(), QString()};
     m_current = id;
     save();
     emit changed();
@@ -122,8 +122,20 @@ bool Profiles::setDevice(const QString &id, const QString &device) {
         return false;
     if (m_entries[i].device != device) {
         m_entries[i].device = device;
+        m_entries[i].address.clear();
         save();
         emit changed();
+    }
+    return true;
+}
+
+bool Profiles::setAddress(const QString &id, const QString &address) {
+    const int i = indexOf(id);
+    if (i < 0)
+        return false;
+    if (m_entries[i].address != address) {
+        m_entries[i].address = address;
+        save();
     }
     return true;
 }

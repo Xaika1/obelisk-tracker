@@ -4,10 +4,23 @@
 #include <QJsonDocument>
 #include <QJsonObject>
 
-Backend::Backend(const QString &webRoot, QObject *parent) : QObject(parent), m_webRoot(webRoot) {}
+#include "phone.h"
+
+Backend::Backend(const QString &webRoot, Phone *phone, QObject *parent) : QObject(parent), m_webRoot(webRoot), m_phone(phone) {
+    if (m_phone)
+        connect(m_phone, &Phone::changed, this, &Backend::phoneChanged);
+}
+
+bool Backend::connected() const {
+    return m_phone && m_phone->connected();
+}
+
+QString Backend::serial() const {
+    return m_phone ? m_phone->serial() : QString();
+}
 
 QString Backend::phoneText() const {
-    return m_connected ? tr("Phone connected") : tr("Phone not connected");
+    return m_phone ? m_phone->text() : tr("Phone not connected");
 }
 
 bool Backend::bridgeMessage(const QString &message) {
@@ -28,18 +41,18 @@ bool Backend::bridgeMessage(const QString &message) {
 }
 
 QString Backend::stateScript() const {
-    const QJsonObject status{{"enabled", m_connected}, {"running", false}};
+    const QJsonObject status{{"enabled", connected()}, {"running", false}};
     return QStringLiteral("(function(s){if(!s)return;s.status=%1;s.version=%2;})(window.__ot);")
         .arg(QString::fromUtf8(QJsonDocument(status).toJson(QJsonDocument::Compact)),
              QString::fromUtf8(QJsonDocument(QJsonObject{{"v", QCoreApplication::applicationVersion()}}).toJson(QJsonDocument::Compact)) + ".v");
 }
 
 void Backend::exportStats() {
-    if (!m_connected)
+    if (!connected())
         emit notice(tr("Connect the phone first"));
 }
 
 void Backend::scanCards() {
-    if (!m_connected)
+    if (!connected())
         emit notice(tr("Connect the phone first"));
 }

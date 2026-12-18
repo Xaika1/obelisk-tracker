@@ -13,6 +13,7 @@
 #include <QtWebEngineQuick>
 
 #include "backend.h"
+#include "phone.h"
 #include "profiles.h"
 #include "schemehandler.h"
 #include "webprofiles.h"
@@ -38,8 +39,9 @@ int main(int argc, char *argv[]) {
     Theme theme;
     const QString root = WebRoot::find(QCoreApplication::applicationDirPath());
     const QString data = QStandardPaths::writableLocation(QStandardPaths::AppDataLocation);
-    Backend backend(root);
     Profiles profiles(data);
+    Phone phone(&profiles);
+    Backend backend(root, &phone);
     WebProfiles webProfiles(&profiles, root, data + "/web");
 
     QObject::connect(&translator, &Translator::changed, &profiles, &Profiles::changed);
@@ -52,6 +54,7 @@ int main(int argc, char *argv[]) {
     engine.rootContext()->setContextProperty("theme", &theme);
     engine.rootContext()->setContextProperty("backend", &backend);
     engine.rootContext()->setContextProperty("profiles", &profiles);
+    engine.rootContext()->setContextProperty("phone", &phone);
     engine.rootContext()->setContextProperty("webProfiles", &webProfiles);
     engine.rootContext()->setContextProperty("webEnabled", !root.isEmpty());
     engine.load(QUrl("qrc:/Main.qml"));

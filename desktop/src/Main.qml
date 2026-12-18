@@ -28,6 +28,7 @@ ApplicationWindow {
     Shortcut { sequence: "Ctrl+E"; onActivated: backend.exportStats() }
     Shortcut { sequence: "Ctrl+K"; onActivated: backend.scanCards() }
     Shortcut { sequence: "Ctrl+N"; onActivated: addProfile.open() }
+    Shortcut { sequence: "Ctrl+L"; onActivated: pair.open() }
 
     Connections {
         target: backend
@@ -92,7 +93,24 @@ ApplicationWindow {
                     text: backend.phoneText
                     elide: Text.ElideRight
                     Layout.fillWidth: true
-                    Layout.minimumWidth: implicitWidth
+                    Layout.minimumWidth: Math.min(implicitWidth, 160)
+
+                    MouseArea {
+                        anchors.fill: parent
+                        cursorShape: Qt.PointingHandCursor
+                        onClicked: pair.open()
+                    }
+                }
+
+                Button {
+                    objectName: "connectButton"
+                    visible: !backend.connected
+                    text: qsTr("Connect")
+                    flat: true
+                    Material.roundedScale: theme.radius
+                    onClicked: pair.open()
+                    ToolTip.visible: hovered
+                    ToolTip.text: qsTr("Connect a phone") + " (Ctrl+L)"
                 }
 
                 Label {
@@ -163,6 +181,11 @@ ApplicationWindow {
         }
     }
 
+    PairDialog {
+        id: pair
+        anchors.centerIn: Overlay.overlay
+    }
+
     Popup {
         id: help
         objectName: "help"
@@ -185,6 +208,7 @@ ApplicationWindow {
                 model: [
                     { keys: "Ctrl+E", action: qsTr("Export stats from the phone") },
                     { keys: "Ctrl+K", action: qsTr("Detect cards on the phone") },
+                    { keys: "Ctrl+L", action: qsTr("Connect a phone") },
                     { keys: "Ctrl+N", action: qsTr("New profile") },
                     { keys: "Ctrl+R", action: qsTr("Reload the interface") },
                     { keys: "F1", action: qsTr("Show or hide the shortcuts") },

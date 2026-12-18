@@ -16,6 +16,7 @@ public:
         QString id;
         QString name;
         QString device;
+        QString address;
     };
 
     explicit Profiles(const QString &dir, QObject *parent = nullptr);
@@ -31,6 +32,7 @@ public:
     Q_INVOKABLE bool rename(const QString &id, const QString &name);
     Q_INVOKABLE bool remove(const QString &id);
     bool setDevice(const QString &id, const QString &device);
+    bool setAddress(const QString &id, const QString &address);
 
 signals:
     void changed();

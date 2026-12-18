@@ -3,6 +3,8 @@
 #include <QObject>
 #include <QString>
 
+class Phone;
+
 class Backend : public QObject {
     Q_OBJECT
     Q_PROPERTY(QString webUrl READ webUrl CONSTANT)
@@ -11,11 +13,12 @@ class Backend : public QObject {
     Q_PROPERTY(QString phoneText READ phoneText NOTIFY phoneChanged)
 
 public:
-    explicit Backend(const QString &webRoot, QObject *parent = nullptr);
+    explicit Backend(const QString &webRoot, Phone *phone = nullptr, QObject *parent = nullptr);
 
     QString webUrl() const { return QStringLiteral("ot://app/index.html"); }
     QString webRoot() const { return m_webRoot; }
-    bool connected() const { return m_connected; }
+    bool connected() const;
+    QString serial() const;
     QString phoneText() const;
 
     Q_INVOKABLE bool bridgeMessage(const QString &message);
@@ -31,5 +34,5 @@ signals:
 
 private:
     QString m_webRoot;
-    bool m_connected = false;
+    Phone *m_phone = nullptr;
 };
