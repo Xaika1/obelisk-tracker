@@ -47,6 +47,10 @@ class ExporterTest {
         boolean pasteWorks = true;
         String clipboard = "";
         int pastes;
+        int ignoreSubmits;
+        long doneDelayMs;
+        long submittedAt = -1;
+        final List<String> dumps = new ArrayList<>();
         StringBuilder text = new StringBuilder();
         final List<int[]> taps = new ArrayList<>();
         final List<String> log = new ArrayList<>();
@@ -62,6 +66,7 @@ class ExporterTest {
         @Override public void status(String s) { }
         @Override public void log(String line) { log.add(line); }
         @Override public boolean copy(String s) { if (canCopy) clipboard = s; return canCopy; }
+        @Override public void dump(String name, int[] argb, int w, int h) { dumps.add(name); }
 
         static boolean hit(int x, int y, int[] at, Matcher.Image tpl) {
             return Math.abs(x - at[0]) <= tpl.width() / 2 && Math.abs(y - at[1]) <= tpl.height() / 2;
@@ -87,7 +92,10 @@ class ExporterTest {
                     break;
                 case CODES:
                     if (hit(x1, y1, CLOSE_AT, CLOSE)) { view = View.MAIN; text.setLength(0); }
-                    else if (hit(x1, y1, SUBMIT_AT, SUBMIT)) exported = text.toString().equals(Exporter.CODE);
+                    else if (hit(x1, y1, SUBMIT_AT, SUBMIT)) {
+                        if (ignoreSubmits > 0) ignoreSubmits--;
+                        else if (text.toString().equals(Exporter.CODE)) { exported = true; submittedAt = now; }
+                    }
                     else typeAt(x1, y1);
                     break;
                 default:
@@ -140,7 +148,8 @@ class ExporterTest {
                 case CODES:
                     Screens.paste(px, CLOSE, CLOSE_AT[0], CLOSE_AT[1], false);
                     Screens.paste(px, SUBMIT, SUBMIT_AT[0], SUBMIT_AT[1], false);
-                    if (exported) Screens.paste(px, DONE, TEXT_AT[0], TEXT_AT[1], false);
+                    if (exported && now - submittedAt >= doneDelayMs) Screens.paste(px, DONE, TEXT_AT[0], TEXT_AT[1], false);
+                    else if (exported) Screens.paste(px, TYPED, TEXT_AT[0], TEXT_AT[1], false);
                     else if (text.toString().equals(Exporter.CODE)) Screens.paste(px, TYPED, TEXT_AT[0], TEXT_AT[1], false);
                     break;
                 default:
@@ -164,6 +173,32 @@ class ExporterTest {
         Exporter.Result r = new Exporter(g, templates()).run();
         assertTrue(r.ok, r.toString());
         assertTrue(g.exported);
+        assertEquals(View.MAIN, g.view);
+    }
+
+    @Test
+    void waitsForSlowConfirmation() throws Exception {
+        Game g = new Game();
+        g.doneDelayMs = 8_000;
+        assertTrue(new Exporter(g, templates()).run().ok);
+        assertEquals(View.MAIN, g.view);
+    }
+
+    @Test
+    void pressesSubmitAgainWhenFirstTapIsLost() throws Exception {
+        Game g = new Game();
+        g.ignoreSubmits = 1;
+        assertTrue(new Exporter(g, templates()).run().ok);
+        assertTrue(g.log.contains("EXPORTSTATS: Submit не сработал — нажимаю ещё раз"), g.log.toString());
+    }
+
+    @Test
+    void savesScreenWhenGameNeverConfirms() throws Exception {
+        Game g = new Game();
+        g.ignoreSubmits = 5;
+        Exporter.Result r = new Exporter(g, templates()).run();
+        assertTrue(!r.ok);
+        assertEquals(List.of("export-unconfirmed"), g.dumps);
         assertEquals(View.MAIN, g.view);
     }
 

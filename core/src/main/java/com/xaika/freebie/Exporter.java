@@ -9,6 +9,7 @@ public final class Exporter {
     static final long AFTER_TAP_MS = 1_800;
     static final long AFTER_KEY_MS = 350;
     static final int ATTEMPTS = 3;
+    static final int DONE_ATTEMPTS = 6;
     static final int BACKSPACES = 16;
     static final int BOTTOM_BAR = 600;
     static final int ROW1 = -358;
@@ -185,8 +186,17 @@ public final class Exporter {
             return fail("код не набрался");
         }
         tap(submit.cx, submit.cy, TAP_MS);
-        img = waitFor(t.done, true);
+        img = waitFor(t.done, true, DONE_ATTEMPTS);
+        if (img == null && typed(submit)) {
+            d.log("EXPORTSTATS: Submit не сработал — нажимаю ещё раз");
+            tap(submit.cx, submit.cy, TAP_MS);
+            img = waitFor(t.done, true, DONE_ATTEMPTS);
+        }
         if (img == null) {
+            Matcher.Image last = shot();
+            if (last != null) {
+                d.dump("export-unconfirmed", last.argb, last.width(), last.height());
+            }
             return fail("игра не подтвердила выгрузку");
         }
         Matcher.Hit close = bottom(img, t.close);
@@ -222,8 +232,12 @@ public final class Exporter {
     }
 
     private Matcher.Image waitFor(Matcher.Image tpl, boolean text) throws InterruptedException {
+        return waitFor(tpl, text, ATTEMPTS);
+    }
+
+    private Matcher.Image waitFor(Matcher.Image tpl, boolean text, int attempts) throws InterruptedException {
         double need = text ? TEXT_THRESHOLD : THRESHOLD;
-        for (int i = 0; i < ATTEMPTS; i++) {
+        for (int i = 0; i < attempts; i++) {
             d.sleep(AFTER_TAP_MS);
             Matcher.Image img = shot();
             if (img != null && Matcher.find(img, tpl).score >= need) {
