@@ -33,8 +33,43 @@ export function categories(game) {
   return Object.keys(game.cards || {}).sort((a, b) => (CARD_ORDER.indexOf(a) + 1 || 99) - (CARD_ORDER.indexOf(b) + 1 || 99));
 }
 
+export const INFERNAL_UNLOCK = {
+  Ores: ['tributes', 'Laviathan', 1],
+  Bars: ['tributes', 'Laviathan', 1],
+  Fish: ['tributes', 'Laviathan', 2],
+  'Legendary Fish': ['tributes', 'Laviathan', 2],
+  Veins: ['skills', 'Flaming Veins', 1],
+  Stars: ['skills', 'Astral Forge', 1],
+  Pets: ['petskins', 'Scorchwing', 1],
+  Misc: ['idols', 'Hestia', 1],
+  Archaeology: ['idols', 'Hades', 1],
+  Drones: null,
+};
+
+export function unlockItem(game, category) {
+  const rule = INFERNAL_UNLOCK[category];
+  if (!rule) return null;
+  const sec = (game.progress?.sections || []).find(x => x.id === rule[0]);
+  const item = sec ? sec.items.find(i => i.name === rule[1]) : null;
+  return item ? { array: sec.array, index: item.index, need: rule[2], section: rule[0], name: rule[1] } : null;
+}
+
+export function infernalHow(game, category, tr) {
+  if (category === 'Drones') return tr('infernal.drones');
+  const u = unlockItem(game, category);
+  return u ? tr('infernal.' + u.section, { name: u.name, n: u.need }) : '';
+}
+
+export function infernalOpen(game, stats, category) {
+  const u = unlockItem(game, category);
+  if (!u) return false;
+  const arr = stats[u.array];
+  return Array.isArray(arr) && Number(arr[u.index]) >= u.need;
+}
+
 export function cardList(game, stats = {}, saved = {}, worlds = 1) {
   const out = [];
+  const raw = [];
   for (const category of categories(game)) {
     const list = game.cards[category];
     const arr = FROM_EXPORT[category] ? stats[FROM_EXPORT[category]] : null;
@@ -54,9 +89,18 @@ export function cardList(game, stats = {}, saved = {}, worlds = 1) {
         src = s.src || 'manual';
         at = s.at || null;
       }
-      if (!shardsFor(rank, top)) shards = 0;
-      out.push({ id, category, name: c.name, world: c.world || null, rank, top, shards, src, at, done: rank >= top });
+      raw.push({ id, category, name: c.name, world: c.world || null, rank, top, shards, src, at });
     });
+  }
+  const open = new Map();
+  for (const c of raw) {
+    if (c.top < 4 || open.has(c.category)) continue;
+    open.set(c.category, infernalOpen(game, stats, c.category) || raw.some(x => x.category === c.category && x.rank >= 4));
+  }
+  for (const c of raw) {
+    const top = c.top === 4 && !open.get(c.category) ? 3 : c.top;
+    const shards = shardsFor(c.rank, top) ? c.shards : 0;
+    out.push({ ...c, top, full: c.top, shards, done: c.rank >= top });
   }
   return out;
 }
@@ -152,8 +196,8 @@ export function fromScan(game, list) {
     if (!x || FROM_EXPORT[x.category]) continue;
     const card = x.name ? known.get(cardId(x.category, x.name)) : null;
     if (!card) { unknown++; continue; }
-    const rank = clampRank(x.rank, card.top);
-    const shards = shardsFor(rank, card.top) ? Math.max(0, Math.min(SHARDS, Math.round(Number(x.shards) || 0))) : 0;
+    const rank = clampRank(x.rank, card.full);
+    const shards = shardsFor(rank, card.full) ? Math.max(0, Math.min(SHARDS, Math.round(Number(x.shards) || 0))) : 0;
     incoming.push({ id: card.id, rank, shards, sure: x.sure !== false });
   }
   return { incoming, unknown };

@@ -7,7 +7,7 @@ import { directions, tracker, formatValue } from './trackers.js';
 import { plan, manualKey } from './worlds.js';
 import { hints, goalOptions, MODES } from './hints.js';
 import { KEY as PINS_KEY, pinList, isPinned, togglePin, movePin, dropPins, resolvePins } from './pins.js';
-import { RANKS, SHARDS, KEY as CARDS_KEY, cardSlug, cardId, cardList, counts, filterCards, setCard, parseText, merge, shardsFor, categories, fromScan, review, accept } from './cards.js';
+import { RANKS, SHARDS, KEY as CARDS_KEY, infernalHow, cardSlug, cardId, cardList, counts, filterCards, setCard, parseText, merge, shardsFor, categories, fromScan, review, accept } from './cards.js';
 
 const TABS = [
   { id: 'summary', icon: 'menu-stats' },
@@ -435,6 +435,7 @@ function cardEditor(c) {
       h('button', { class: 'btn tiny', 'aria-label': tr('cards.minus'), onclick: set(c.rank, Math.max(0, c.shards - 1)) }, '−'),
       h('button', { class: 'btn tiny', 'aria-label': tr('cards.plus'), onclick: set(c.rank, Math.min(SHARDS, c.shards + 1)) }, '+')) : null,
     c.src === 'manual' ? h('button', { class: 'link', onclick: set(null) }, c.category in { Fish: 1, 'Legendary Fish': 1 } ? tr('cards.reset.export') : tr('cards.reset')) : null,
+    c.full > c.top ? h('p', { class: 'muted small' }, tr('infernal.locked', { how: infernalHow(state.game, c.category, tr) })) : null,
     pinBtn('card:' + c.id));
 }
 

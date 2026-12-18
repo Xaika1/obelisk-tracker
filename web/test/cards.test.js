@@ -67,7 +67,10 @@ test('set, clamp and shards', () => {
   saved = setCard(saved, id, null);
   assert.equal(saved[id], undefined);
   assert.equal(byId(cardList(game, {}, { [id]: { rank: 'x', shards: 'y' } }), id).rank, 0);
-  assert.equal(byId(cardList(game, {}, { [id]: { rank: 3, shards: 50 } }), id).shards, SHARDS);
+  assert.equal(byId(cardList(game, {}, { [id]: { rank: 3, shards: 50 } }), id).shards, 0);
+  const tributes = Array(12).fill(0);
+  tributes[game.progress.sections.find(x => x.id === 'tributes').items.find(i => i.name === 'Laviathan').index] = 1;
+  assert.equal(byId(cardList(game, { fishing_legendary_tribute_levels_array: tributes }, { [id]: { rank: 3, shards: 50 } }), id).shards, SHARDS);
 });
 
 test('counts and filters', () => {
@@ -176,4 +179,36 @@ test('almost every card has a picture from the wiki', async () => {
   const missing = all.filter(c => !existsSync(new URL(cardSlug(c.id) + '.png', dir))).map(c => c.id);
   assert.ok(missing.length <= 2, missing.join(', '));
   assert.equal(cardSlug('Legendary Fish/Dune\'s Eelworm'), 'legendary-fish-dune-s-eelworm');
+});
+
+test('polychrome is the top rank until the set unlocks infernal', async () => {
+  const { cardList, unlockItem, infernalOpen, INFERNAL_UNLOCK } = await import('../js/cards.js');
+  const { game, latest } = await import('./real.js');
+  for (const cat of Object.keys(INFERNAL_UNLOCK)) {
+    if (INFERNAL_UNLOCK[cat]) assert.ok(unlockItem(game, cat), cat);
+  }
+  const stats = latest().stats;
+  const id = 'Ores/Tin Ore';
+  const saved = { [id]: { rank: 3, shards: 0, src: 'manual' } };
+  const closed = cardList(game, stats, saved, 99).find(c => c.id === id);
+  assert.equal(closed.top, infernalOpen(game, stats, 'Ores') ? 4 : 3);
+  assert.equal(closed.done, !infernalOpen(game, stats, 'Ores'));
+  const u = unlockItem(game, 'Ores');
+  const opened = { ...stats, [u.array]: stats[u.array].map((v, i) => (i === u.index ? 1 : v)) };
+  const c2 = cardList(game, opened, saved, 99).find(c => c.id === id);
+  assert.equal(c2.top, 4);
+  assert.equal(c2.done, false);
+  const drone = cardList(game, stats, {}, 99).find(c => c.category === 'Drones' && c.top >= 3);
+  const withInfernal = cardList(game, stats, { [drone.id]: { rank: 4, src: 'manual' } }, 99).find(c => c.id === drone.id);
+  assert.equal(withInfernal.rank, 4);
+  assert.equal(withInfernal.done, true);
+  const bomb = cardList(game, stats, {}, 99).find(c => c.category === 'Bombs');
+  assert.equal(bomb.top, 3);
+});
+
+test('scanned infernal cards keep their rank while the set is closed', async () => {
+  const { fromScan } = await import('../js/cards.js');
+  const { game } = await import('./real.js');
+  const { incoming } = fromScan(game, [{ category: 'Ores', name: 'Tin Ore', rank: 4, shards: 0 }]);
+  assert.equal(incoming[0].rank, 4);
 });

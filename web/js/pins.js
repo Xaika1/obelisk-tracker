@@ -1,5 +1,5 @@
 import { formatShort, formatNumber } from './i18n.js';
-import { cardList, RANKS, SHARDS } from './cards.js';
+import { cardList, infernalHow, RANKS, SHARDS } from './cards.js';
 import { tracker, formatValue } from './trackers.js';
 import { plan } from './worlds.js';
 import { hints } from './hints.js';
@@ -47,7 +47,7 @@ function cardPin(ctx, id) {
   const rank = c.rank ? tr('rank.' + RANKS[c.rank]) : tr('cards.none');
   const value = rank + (c.shards ? ` · ${c.shards}/${SHARDS}` : '');
   let note;
-  if (c.done) note = tr('pin.card.done');
+  if (c.done) note = c.full > c.top ? tr('infernal.locked', { how: infernalHow(game, c.category, tr) }) : tr('pin.card.done');
   else if (c.rank === 0) note = [odds.how ? tr('ref.how', { how: odds.how }) : null, odds.standard ? tr('pin.card.chance', { n: formatShort(lang, odds.standard) }) : null].filter(Boolean).join('. ');
   else if (c.rank === 1) {
     const g = info.gild || {};
