@@ -24,6 +24,10 @@ import android.view.View;
 import android.view.WindowManager;
 import android.view.accessibility.AccessibilityEvent;
 import android.view.accessibility.AccessibilityNodeInfo;
+import android.view.accessibility.AccessibilityWindowInfo;
+import android.graphics.Rect;
+import android.os.Build;
+import java.util.List;
 import android.widget.LinearLayout;
 import android.widget.ScrollView;
 import android.widget.TextView;
@@ -743,6 +747,72 @@ public class FreebieService extends AccessibilityService implements Collector.De
             }
         } catch (Exception ignored) {
         }
+    }
+
+    AccessibilityWindowInfo gameWindow() {
+        List<AccessibilityWindowInfo> list = getWindows();
+        if (list == null) {
+            return null;
+        }
+        for (AccessibilityWindowInfo w : list) {
+            AccessibilityNodeInfo root = w.getRoot();
+            CharSequence pkg = root != null ? root.getPackageName() : null;
+            if (root != null) {
+                root.recycle();
+            }
+            if (Collector.GAME.contentEquals(pkg == null ? "" : pkg) || "Obelisk Miner".contentEquals(w.getTitle() == null ? "" : w.getTitle())) {
+                return w;
+            }
+        }
+        return null;
+    }
+
+    void probeWindow() {
+        new Thread(() -> {
+            AccessibilityWindowInfo w = gameWindow();
+            if (w == null) {
+                log("проба окна: окно игры не найдено");
+                return;
+            }
+            Rect r = new Rect();
+            w.getBoundsInScreen(r);
+            log("проба окна: id " + w.getId() + ", экран " + r.toShortString() + ", размер " + r.width() + "x" + r.height()
+                    + ", активно " + w.isActive() + ", тип " + w.getType());
+            if (Build.VERSION.SDK_INT < 34) {
+                log("проба окна: снимок окна требует Android 14+");
+                return;
+            }
+            CountDownLatch done = new CountDownLatch(1);
+            takeScreenshotOfWindow(w.getId(), shotExecutor, new TakeScreenshotCallback() {
+                @Override
+                public void onSuccess(ScreenshotResult shot) {
+                    HardwareBuffer buffer = shot.getHardwareBuffer();
+                    Bitmap wrapped = Bitmap.wrapHardwareBuffer(buffer, shot.getColorSpace());
+                    if (wrapped != null) {
+                        Bitmap copy = wrapped.copy(Bitmap.Config.ARGB_8888, false);
+                        wrapped.recycle();
+                        log("проба окна: снимок окна " + copy.getWidth() + "x" + copy.getHeight());
+                        int[] px = new int[copy.getWidth() * copy.getHeight()];
+                        copy.getPixels(px, 0, copy.getWidth(), 0, 0, copy.getWidth(), copy.getHeight());
+                        dump("window", px, copy.getWidth(), copy.getHeight());
+                        copy.recycle();
+                    }
+                    buffer.close();
+                    done.countDown();
+                }
+
+                @Override
+                public void onFailure(int errorCode) {
+                    log("проба окна: снимок окна не вышел, код " + errorCode);
+                    done.countDown();
+                }
+            });
+            try {
+                done.await(5, TimeUnit.SECONDS);
+            } catch (InterruptedException e) {
+                Thread.currentThread().interrupt();
+            }
+        }, "probe").start();
     }
 
     @Override

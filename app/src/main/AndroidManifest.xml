@@ -45,6 +45,7 @@
             <intent-filter>
                 <action android:name="com.xaika.freebie.PC_EXPORT" />
                 <action android:name="com.xaika.freebie.PC_CARDS" />
+                <action android:name="com.xaika.freebie.PC_PROBE" />
             </intent-filter>
         </receiver>
 
