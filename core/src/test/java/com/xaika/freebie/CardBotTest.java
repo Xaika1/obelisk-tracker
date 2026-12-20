@@ -37,6 +37,8 @@ class CardBotTest {
         boolean hideUnowned;
         boolean hideMaxed = true;
         boolean stuckBoxes;
+        int bannerAfterTap;
+        int banner;
         boolean jumpy;
         int flingAt = -1;
         int dumps;
@@ -87,8 +89,8 @@ class CardBotTest {
                 case CARDS:
                     if (near(x1, y1, CLOSE_AT, 50)) { view = View.MAIN; optionsOpen = false; }
                     else if (near(x1, y1, CardBot.OPTIONS_BUTTON, 20)) optionsOpen = !optionsOpen;
-                    else if (optionsOpen && !stuckBoxes && near(x1, y1, CardBot.HIDE_UNOWNED, 25)) hideUnowned = !hideUnowned;
-                    else if (optionsOpen && !stuckBoxes && near(x1, y1, CardBot.HIDE_MAXED, 25)) hideMaxed = !hideMaxed;
+                    else if (optionsOpen && !stuckBoxes && near(x1, y1, CardBot.HIDE_UNOWNED, 25)) { hideUnowned = !hideUnowned; banner = bannerAfterTap; }
+                    else if (optionsOpen && !stuckBoxes && near(x1, y1, CardBot.HIDE_MAXED, 25)) { hideMaxed = !hideMaxed; banner = bannerAfterTap; }
                     break;
                 default:
                     break;
@@ -124,6 +126,10 @@ class CardBotTest {
                     Screens.paste(px, ODDS, ODDS_AT[0], ODDS_AT[1], false);
                     Screens.paste(px, CLOSE, CLOSE_AT[0], CLOSE_AT[1], false);
                     if (optionsOpen) drawOptions(px);
+                    if (banner != 0) {
+                        drawBanner(px);
+                        if (banner > 0) banner--;
+                    }
                     return px;
                 case MAIN:
                     px = Screens.background(7, reuse);
@@ -156,10 +162,18 @@ class CardBotTest {
             drawBox(px, CardBot.HIDE_MAXED, hideMaxed);
         }
 
+        private static void drawBanner(int[] px) {
+            for (int y = 270; y < 450; y++) {
+                for (int x = 30; x < 400; x++) {
+                    px[y * Screens.W + x] = y < 350 ? 0xffe6b43c : 0xff3a3030;
+                }
+            }
+        }
+
         private static void drawBox(int[] px, int[] at, boolean on) {
             for (int y = at[1] - 25; y < at[1] + 25; y++) {
                 for (int x = at[0] - 27; x < at[0] + 27; x++) {
-                    boolean edge = Math.abs(y - at[1]) > 20 || Math.abs(x - at[0]) > 22;
+                    boolean edge = Math.abs(y - at[1]) > 17 || Math.abs(x - at[0]) > 19;
                     int c = edge ? 0xffe08020 : 0xff283040;
                     if (on && !edge && Math.abs((x - at[0]) + (y - at[1]) / 2) < 8) c = 0xfff0f0f0;
                     px[y * Screens.W + x] = c;
@@ -269,6 +283,30 @@ class CardBotTest {
     }
 
     @Test
+    void waitsOutFloorBannerOverOptions() throws Exception {
+        Game g = game();
+        g.bannerAfterTap = 3;
+        g.banner = 2;
+        CardBot.Result r = new CardBot(g, templates(), g.cards.readAtlas()).run();
+        assertTrue(r.ok, r.message);
+        assertTrue(g.log.contains("карты: было Hide Unowned выкл, Hide Maxed вкл"), g.log.toString());
+        assertTrue(g.hideMaxed);
+        assertFalse(g.hideUnowned);
+        assertTrue(r.cards.size() > 0);
+    }
+
+    @Test
+    void giveUpWhenBannerNeverLeaves() throws Exception {
+        Game g = game();
+        g.banner = -1;
+        CardBot.Result r = new CardBot(g, templates(), g.cards.readAtlas()).run();
+        assertFalse(r.ok);
+        assertTrue(r.message.contains("Menu Options"), r.message);
+        assertTrue(g.hideMaxed);
+        assertFalse(g.hideUnowned);
+    }
+
+    @Test
     void restoresBoxesWhenGameLeavesCardsMidway() throws Exception {
         Game g = game();
         g.breakAfterDrags = 4;
@@ -318,6 +356,17 @@ class CardBotTest {
         boolean[] b = CardBot.boxes(o);
         assertFalse(b[0]);
         assertTrue(b[1]);
+        assertTrue(CardBot.boxesVisible(o));
+        File banner = new File(dir, "cards/options-banner.png");
+        if (banner.exists()) {
+            assertFalse(CardBot.boxesVisible(image(banner)));
+        }
+        for (String name : new String[] {"cards/options-both-off.png", "cards/options-unowned-on.png"}) {
+            File f = new File(dir, name);
+            if (f.exists()) {
+                assertTrue(CardBot.boxesVisible(image(f)), name);
+            }
+        }
         CardBot bot = new CardBot(game(), templates(), null);
         assertTrue(bot.cardsScreen(o));
         assertTrue(bot.cardsScreen(m));

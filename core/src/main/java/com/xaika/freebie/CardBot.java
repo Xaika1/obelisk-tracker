@@ -17,6 +17,11 @@ public final class CardBot {
     static final int[] HIDE_MAXED = {80, 498};
     static final int BOX = 26;
     static final int BOX_ON = 200;
+    static final int FRAME = 38;
+    static final int FRAME_ON = 900;
+    static final int CLEAR_TRIES = 10;
+    static final long CLEAR_GAP_MS = 500;
+    static final int OPEN_POLLS = 4;
     static final int TITLE_X0 = 55;
     static final int TITLE_X1 = 240;
     static final int TITLE_Y0 = 335;
@@ -180,6 +185,10 @@ public final class CardBot {
         if (img == null) {
             return fail("не открылось окно Menu Options");
         }
+        img = clearOptions(img);
+        if (img == null) {
+            return fail("окно Menu Options закрыто баннером этажа");
+        }
         boolean[] was = boxes(img);
         saved = was;
         d.log("карты: было " + describe(was));
@@ -248,7 +257,7 @@ public final class CardBot {
             if (!cardsScreen(img) && !openCards(img)) {
                 continue;
             }
-            img = optionsOpen();
+            img = clearOptions(optionsOpen());
             if (img == null) {
                 continue;
             }
@@ -352,6 +361,42 @@ public final class CardBot {
         return n >= BOX_ON;
     }
 
+    static int frame(Matcher.Image img, int[] at) {
+        int[] px = img.argb;
+        int w = img.width();
+        int n = 0;
+        for (int y = at[1] - FRAME; y < at[1] + FRAME; y++) {
+            for (int x = at[0] - FRAME; x < at[0] + FRAME; x++) {
+                int p = px[y * w + x];
+                int r = (p >> 16) & 255;
+                int g = (p >> 8) & 255;
+                int b = p & 255;
+                if (r > 190 && g > 90 && g < 190 && b < 90) {
+                    n++;
+                }
+            }
+        }
+        return n;
+    }
+
+    static boolean boxesVisible(Matcher.Image img) {
+        return frame(img, HIDE_UNOWNED) >= FRAME_ON && frame(img, HIDE_MAXED) >= FRAME_ON;
+    }
+
+    private Matcher.Image clearOptions(Matcher.Image img) throws InterruptedException {
+        for (int i = 0; i < CLEAR_TRIES; i++) {
+            if (img != null && optionsShown(img) && boxesVisible(img)) {
+                return img;
+            }
+            d.sleep(CLEAR_GAP_MS);
+            img = shot();
+        }
+        if (img != null) {
+            d.dump("cards-options", img.argb, img.width(), img.height());
+        }
+        return null;
+    }
+
     static boolean[] boxes(Matcher.Image img) {
         return new boolean[] {box(img, HIDE_UNOWNED), box(img, HIDE_MAXED)};
     }
@@ -364,9 +409,12 @@ public final class CardBot {
         for (int i = 0; i < ATTEMPTS; i++) {
             tap(OPTIONS_BUTTON[0], OPTIONS_BUTTON[1]);
             d.sleep(AFTER_TAP_MS);
-            img = shot();
-            if (img != null && optionsShown(img)) {
-                return img;
+            for (int k = 0; k < OPEN_POLLS; k++) {
+                img = shot();
+                if (img != null && optionsShown(img)) {
+                    return img;
+                }
+                d.sleep(CLEAR_GAP_MS);
             }
         }
         return null;
@@ -399,13 +447,17 @@ public final class CardBot {
             if (!changed) {
                 return true;
             }
-            img = shot();
-            if (img == null || !optionsShown(img)) {
+            img = clearOptions(shot());
+            if (img == null) {
                 return false;
             }
         }
         boolean[] now = boxes(img);
-        return now[0] == want[0] && now[1] == want[1];
+        if (now[0] != want[0] || now[1] != want[1]) {
+            d.dump("cards-options", img.argb, img.width(), img.height());
+            return false;
+        }
+        return true;
     }
 
     static boolean atTop(Matcher.Image img) {
