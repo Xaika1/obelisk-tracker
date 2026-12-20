@@ -24,10 +24,6 @@ import android.view.View;
 import android.view.WindowManager;
 import android.view.accessibility.AccessibilityEvent;
 import android.view.accessibility.AccessibilityNodeInfo;
-import android.view.accessibility.AccessibilityWindowInfo;
-import android.graphics.Rect;
-import android.os.Build;
-import java.util.List;
 import android.widget.LinearLayout;
 import android.widget.ScrollView;
 import android.widget.TextView;
@@ -57,6 +53,7 @@ public class FreebieService extends AccessibilityService implements Collector.De
     static final int RED = 0xFFC62828;
     static volatile FreebieService instance;
     private static volatile String cardsResult;
+    static volatile String pendingExport;
 
     private final Handler ui = new Handler(Looper.getMainLooper());
     private final Executor shotExecutor = Executors.newSingleThreadExecutor();
@@ -65,7 +62,11 @@ public class FreebieService extends AccessibilityService implements Collector.De
     private SharedPreferences prefs;
     private File logFile;
     private Collector collector;
-    private Exporter exporter;
+    private Exporter.Templates exportTemplates;
+    private Matcher.Image[] freebieTemplates;
+    private Back back;
+    private Collector backCollector;
+    private volatile boolean backStarting;
     private Offline offline;
     private volatile boolean exporting;
     private volatile boolean scanning;
@@ -93,23 +94,129 @@ public class FreebieService extends AccessibilityService implements Collector.De
             }
         });
         try {
-            collector = new Collector(this, this, asset("store_button.png"), asset("store_screen.png"),
-                    asset("freebie_label.png"), asset("freebie_ready.png"), asset("menu_close.png"));
+            freebieTemplates = new Matcher.Image[] {asset("store_button.png"), asset("store_screen.png"),
+                    asset("freebie_label.png"), asset("freebie_ready.png"), asset("menu_close.png")};
+            collector = collector(this, this);
             offline = new Offline(asset("offline_title.png"), asset("offline_summary.png"));
-            exporter = new Exporter(this, new Exporter.Templates(asset("export_menu_button.png"), asset("export_close.png"),
+            exportTemplates = new Exporter.Templates(asset("export_menu_button.png"), asset("export_close.png"),
                     asset("export_options.png"), asset("export_codes.png"), asset("export_submit.png"),
-                    asset("export_typed.png"), asset("export_done.png"))).offline(offline);
+                    asset("export_typed.png"), asset("export_done.png"));
         } catch (Exception e) {
             throw new IllegalStateException(e);
         }
         wm = (WindowManager) getSystemService(WINDOW_SERVICE);
         instance = this;
         log("служба подключена, версия " + BuildInfo.versionName(this));
+        back = new Back(this);
+        backCollector = collector(back, new BackMemory());
         if (on()) {
             ui.post(() -> {
                 ensurePanel(0);
                 collector.resume();
             });
+        } else if (prefs.getBoolean("backOn", false)) {
+            startBack();
+        }
+    }
+
+    private Collector collector(Collector.Device device, Collector.Memory memory) {
+        Matcher.Image[] t = freebieTemplates;
+        return new Collector(device, memory, t[0], t[1], t[2], t[3], t[4]);
+    }
+
+    final class BackMemory implements Collector.Memory {
+        @Override
+        public int claimed() {
+            return prefs.getInt("backClaimed", 0);
+        }
+
+        @Override
+        public void claimed(int count) {
+            prefs.edit().putInt("backClaimed", count).apply();
+        }
+
+        @Override
+        public boolean on() {
+            return prefs.getBoolean("backOn", false);
+        }
+
+        @Override
+        public void on(boolean on) {
+            prefs.edit().putBoolean("backOn", on).commit();
+        }
+    }
+
+    boolean backMode() {
+        return "back".equals(prefs.getString("mode", "main"));
+    }
+
+    void mode(boolean background) {
+        prefs.edit().putString("mode", background ? "back" : "main").apply();
+    }
+
+    boolean backCollecting() {
+        return backCollector != null && (backCollector.isRunning() || backStarting);
+    }
+
+    String backStatus() {
+        if (back == null) {
+            return "";
+        }
+        if (backStarting) {
+            return "открываю второй экран…";
+        }
+        return backCollector.isRunning() ? back.lastStatus() + "\nсобрано: " + backCollector.claimed() : back.error();
+    }
+
+    boolean startBack() {
+        if (backStarting || backCollector.isRunning() || busy()) {
+            return false;
+        }
+        backStarting = true;
+        new Thread(() -> {
+            try {
+                if (collecting()) {
+                    ui.post(this::close);
+                }
+                if (back.open()) {
+                    backCollector.start();
+                } else {
+                    log("фон: не запустился — " + back.error());
+                    prefs.edit().putBoolean("backOn", false).apply();
+                }
+            } catch (InterruptedException e) {
+                Thread.currentThread().interrupt();
+            } finally {
+                backStarting = false;
+            }
+        }, "back-start").start();
+        return true;
+    }
+
+    void stopBack() {
+        new Thread(() -> {
+            backCollector.stop("остановлено");
+            if (!busy()) {
+                back.close();
+                log("фон: второй экран закрыт, игра вернулась на основной");
+            }
+        }, "back-stop").start();
+    }
+
+    private Collector.Device botDevice() throws InterruptedException {
+        if (!backMode()) {
+            return this;
+        }
+        if (back.open()) {
+            return back;
+        }
+        log("фон: " + back.error() + " — работаю на основном экране");
+        return this;
+    }
+
+    private void afterBot(Collector.Device dev) {
+        if (dev == back && !backCollector.isRunning() && !backStarting) {
+            back.close();
         }
     }
 
@@ -169,25 +276,33 @@ public class FreebieService extends AccessibilityService implements Collector.De
         scanning = true;
         new Thread(() -> {
             boolean wasRunning = collector.isRunning();
+            boolean backWasRunning = backCollector.isRunning();
+            Collector.Device dev = this;
             String json = null;
             String message;
             try {
                 if (wasRunning) {
                     collector.halt();
                 }
+                if (backWasRunning) {
+                    backCollector.halt();
+                }
+                dev = botDevice();
                 Intent game = getPackageManager().getLaunchIntentForPackage(Collector.GAME);
                 if (game == null) {
                     message = "игра не установлена";
                 } else {
-                    game.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
-                    startActivity(game);
+                    if (dev == this) {
+                        game.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+                        startActivity(game);
+                    }
                     sleep(4_000);
                     status("карты: читаю…");
                     CardReader.Atlas atlas;
                     try (InputStream in = Data.open(this, "cards.bin")) {
                         atlas = CardReader.Atlas.read(in);
                     }
-                    CardBot bot = new CardBot(this, new CardBot.Templates(asset("export_menu_button.png"),
+                    CardBot bot = new CardBot(dev, new CardBot.Templates(asset("export_menu_button.png"),
                             asset("export_close.png"), asset("export_options.png"), asset("cards_odds.png")), atlas).offline(offline);
                     CardBot.Result r = bot.run();
                     message = r.restored ? r.message : r.message + " (галочки Menu Options не вернулись — проверьте вручную)";
@@ -206,6 +321,10 @@ public class FreebieService extends AccessibilityService implements Collector.De
                 if (wasRunning) {
                     collector.start();
                 }
+                if (backWasRunning) {
+                    backCollector.start();
+                }
+                afterBot(dev);
             }
             String text = json != null ? "Карты прочитаны — откройте Obelisk Tracker, чтобы сохранить" : "Карты не прочитаны: " + message;
             cardsResult = "{\"cards\":" + (json == null ? "null" : json) + ",\"message\":" + CardBot.quote(message) + "}";
@@ -223,15 +342,47 @@ public class FreebieService extends AccessibilityService implements Collector.De
     }
 
     boolean exportStats(boolean openGame, String pcId) {
-        if (busy() || exporter == null) {
+        if (busy() || exportTemplates == null) {
             return false;
         }
         exporting = true;
         new Thread(() -> {
             boolean wasRunning = collector.isRunning();
+            boolean backWasRunning = backCollector.isRunning();
+            Collector.Device dev = this;
             try {
                 if (wasRunning) {
                     collector.halt();
+                }
+                if (backWasRunning) {
+                    backCollector.halt();
+                }
+                dev = botDevice();
+                if (dev == back) {
+                    sleep(4_000);
+                    status("EXPORTSTATS в фоне…");
+                    Exporter.Result r = new Exporter(back, exportTemplates).offline(offline).run();
+                    String text = r.ok ? back.clip() : null;
+                    if (r.ok && text != null && !text.trim().isEmpty()) {
+                        pendingExport = text;
+                        status("выгрузка готова — откройте Obelisk Tracker");
+                        log("EXPORTSTATS в фоне: выгрузка получена");
+                        if (pcId != null) {
+                            Pc.reply(this, pcId, PcReply.EXPORT, PcReply.OK, "", text);
+                        }
+                        MainActivity m = MainActivity.instance;
+                        if (m != null) {
+                            m.pendingReady();
+                        }
+                    } else {
+                        String why = r.ok ? "буфер обмена не прочитан" : r.message;
+                        status("выгрузка не удалась: " + why);
+                        log("EXPORTSTATS в фоне: " + why);
+                        if (pcId != null) {
+                            Pc.reply(this, pcId, PcReply.EXPORT, PcReply.FAIL, why, null);
+                        }
+                    }
+                    return;
                 }
                 if (openGame || !Collector.GAME.equals(activePackage())) {
                     Intent game = getPackageManager().getLaunchIntentForPackage(Collector.GAME);
@@ -247,7 +398,7 @@ public class FreebieService extends AccessibilityService implements Collector.De
                     sleep(4_000);
                 }
                 status("EXPORTSTATS…");
-                Exporter.Result r = exporter.run();
+                Exporter.Result r = new Exporter(this, exportTemplates).offline(offline).run();
                 status(r.ok ? "выгрузка: читаю буфер" : "выгрузка не удалась: " + r.message);
                 if (r.ok) {
                     Intent open = new Intent(this, MainActivity.class).setAction(MainActivity.IMPORT)
@@ -272,6 +423,10 @@ public class FreebieService extends AccessibilityService implements Collector.De
                 if (wasRunning) {
                     collector.start();
                 }
+                if (backWasRunning) {
+                    backCollector.start();
+                }
+                afterBot(dev);
             }
         }, "export").start();
         return true;
@@ -337,6 +492,12 @@ public class FreebieService extends AccessibilityService implements Collector.De
         log("служба остановлена системой");
         if (collector != null) {
             collector.halt();
+        }
+        if (backCollector != null) {
+            backCollector.halt();
+        }
+        if (back != null) {
+            back.close();
         }
         removePanel();
         super.onDestroy();
@@ -747,72 +908,6 @@ public class FreebieService extends AccessibilityService implements Collector.De
             }
         } catch (Exception ignored) {
         }
-    }
-
-    AccessibilityWindowInfo gameWindow() {
-        List<AccessibilityWindowInfo> list = getWindows();
-        if (list == null) {
-            return null;
-        }
-        for (AccessibilityWindowInfo w : list) {
-            AccessibilityNodeInfo root = w.getRoot();
-            CharSequence pkg = root != null ? root.getPackageName() : null;
-            if (root != null) {
-                root.recycle();
-            }
-            if (Collector.GAME.contentEquals(pkg == null ? "" : pkg) || "Obelisk Miner".contentEquals(w.getTitle() == null ? "" : w.getTitle())) {
-                return w;
-            }
-        }
-        return null;
-    }
-
-    void probeWindow() {
-        new Thread(() -> {
-            AccessibilityWindowInfo w = gameWindow();
-            if (w == null) {
-                log("проба окна: окно игры не найдено");
-                return;
-            }
-            Rect r = new Rect();
-            w.getBoundsInScreen(r);
-            log("проба окна: id " + w.getId() + ", экран " + r.toShortString() + ", размер " + r.width() + "x" + r.height()
-                    + ", активно " + w.isActive() + ", тип " + w.getType());
-            if (Build.VERSION.SDK_INT < 34) {
-                log("проба окна: снимок окна требует Android 14+");
-                return;
-            }
-            CountDownLatch done = new CountDownLatch(1);
-            takeScreenshotOfWindow(w.getId(), shotExecutor, new TakeScreenshotCallback() {
-                @Override
-                public void onSuccess(ScreenshotResult shot) {
-                    HardwareBuffer buffer = shot.getHardwareBuffer();
-                    Bitmap wrapped = Bitmap.wrapHardwareBuffer(buffer, shot.getColorSpace());
-                    if (wrapped != null) {
-                        Bitmap copy = wrapped.copy(Bitmap.Config.ARGB_8888, false);
-                        wrapped.recycle();
-                        log("проба окна: снимок окна " + copy.getWidth() + "x" + copy.getHeight());
-                        int[] px = new int[copy.getWidth() * copy.getHeight()];
-                        copy.getPixels(px, 0, copy.getWidth(), 0, 0, copy.getWidth(), copy.getHeight());
-                        dump("window", px, copy.getWidth(), copy.getHeight());
-                        copy.recycle();
-                    }
-                    buffer.close();
-                    done.countDown();
-                }
-
-                @Override
-                public void onFailure(int errorCode) {
-                    log("проба окна: снимок окна не вышел, код " + errorCode);
-                    done.countDown();
-                }
-            });
-            try {
-                done.await(5, TimeUnit.SECONDS);
-            } catch (InterruptedException e) {
-                Thread.currentThread().interrupt();
-            }
-        }, "probe").start();
     }
 
     @Override

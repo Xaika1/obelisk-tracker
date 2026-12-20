@@ -51,10 +51,12 @@ public class MainActivity extends Activity {
     private boolean returnToGame;
     private String pcId;
     private volatile String pendingImport;
+    static volatile MainActivity instance;
 
     @Override
     protected void onCreate(Bundle saved) {
         super.onCreate(saved);
+        instance = this;
         web = new WebView(this);
         web.setBackgroundColor(0xFF17181E);
         web.setOnApplyWindowInsetsListener((v, insets) -> {
@@ -226,6 +228,7 @@ public class MainActivity extends Activity {
         web.evaluateJavascript("window.OT && window.OT.checkCards && window.OT.checkCards()", null);
         checkUpdate(false);
         checkData(false);
+        takePendingExport();
     }
 
     @Override
@@ -251,6 +254,9 @@ public class MainActivity extends Activity {
 
     @Override
     protected void onDestroy() {
+        if (instance == this) {
+            instance = null;
+        }
         web.destroy();
         super.onDestroy();
     }
@@ -268,8 +274,27 @@ public class MainActivity extends Activity {
         FreebieService service = FreebieService.instance;
         boolean enabled = serviceEnabled() && service != null;
         boolean running = enabled && service.collecting();
+        boolean back = enabled && service.backMode();
+        boolean backRunning = enabled && service.backCollecting();
+        String backStatus = enabled ? service.backStatus() : "";
         return "{\"enabled\":" + enabled + ",\"running\":" + running
+                + ",\"mode\":\"" + (back ? "back" : "main") + "\",\"access\":\"" + Back.access() + "\""
+                + ",\"backRunning\":" + backRunning + ",\"backStatus\":" + CardBot.quote(backStatus == null ? "" : backStatus)
                 + (error == null ? "" : ",\"error\":\"" + error + "\"") + "}";
+    }
+
+    void pendingReady() {
+        ui.post(this::takePendingExport);
+    }
+
+    private void takePendingExport() {
+        String text = FreebieService.pendingExport;
+        if (text == null || web == null) {
+            return;
+        }
+        FreebieService.pendingExport = null;
+        pendingImport = text;
+        web.evaluateJavascript("window.OT && window.OT.checkPending()", null);
     }
 
     private String startCollecting() {
@@ -437,11 +462,45 @@ public class MainActivity extends Activity {
             switch (action) {
                 case "start":
                     return startCollecting();
-                case "stop":
+                case "stop": {
                     FreebieService service = FreebieService.instance;
                     if (service != null) {
                         service.shutdown();
                     }
+                    return status(null);
+                }
+                case "back.start": {
+                    FreebieService service = FreebieService.instance;
+                    if (!serviceEnabled() || service == null) {
+                        return status("disabled");
+                    }
+                    if (!"ok".equals(Back.access())) {
+                        Back.ask();
+                        return status("access");
+                    }
+                    return status(service.startBack() ? null : "busy");
+                }
+                case "back.stop": {
+                    FreebieService service = FreebieService.instance;
+                    if (service != null) {
+                        service.stopBack();
+                    }
+                    return status(null);
+                }
+                case "mode.main":
+                case "mode.back": {
+                    FreebieService service = FreebieService.instance;
+                    if (service == null) {
+                        return status("disabled");
+                    }
+                    service.mode(action.equals("mode.back"));
+                    if (action.equals("mode.back") && !"ok".equals(Back.access())) {
+                        Back.ask();
+                    }
+                    return status(null);
+                }
+                case "shizuku":
+                    Back.ask();
                     return status(null);
                 default:
                     return status("unknown");
