@@ -58,3 +58,14 @@ test('a maxed item disappears and a fresh one costs level 1', () => {
   const rod = u.items.find(i => i.index === 1);
   assert.deepEqual(rod.next, unpack(game.costs.sections.fishing['1'][0], game.costs.currencies));
 });
+
+test('a star that is not caught yet has no price for level 1', () => {
+  const s = clone(allWorlds());
+  const sec = game.progress.sections.find(x => x.id === 'stars');
+  s.obelisk_level = 200;
+  s[sec.array] = s[sec.array].map(() => 0);
+  const u = upgrades(game, s, 'stars');
+  const draco = u.items.find(i => i.name === 'Draco');
+  assert.deepEqual(draco.next, []);
+  assert.ok(draco.toMax.length && draco.toMax[0].currency === 'Draco');
+});

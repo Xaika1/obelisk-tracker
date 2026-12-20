@@ -979,7 +979,7 @@ function screenUpgrades() {
       h('div', { class: 'row' }, h('span', { class: 'card-title grow' }, tr('sec.' + id)), h('span', { class: 'muted small' }, tr('up.count', { n: u.items.length, done: u.done }))),
       ...shown.map(it => h('div', { class: 'ref-row' },
         h('div', { class: 'row small' }, itemPic(it.name), h('span', { class: 'grow' }, it.name), it.advice ? h('span', { class: 'badge gold' }, tr('up.advice')) : null, h('span', {}, `${it.level}/${it.cap}`)),
-        h('div', { class: 'small' }, tr('up.next', { cost: costText(it.next) || '—' })),
+        h('div', { class: 'small' }, it.next.length ? tr('up.next', { cost: costText(it.next) }) : tr(id === 'stars' ? 'up.first.star' : 'up.first')),
         it.effects ? h('div', { class: 'small muted' }, it.effects) : null,
         it.cap - it.level > 1 ? h('div', { class: 'small muted' }, tr('up.tomax', { cost: costText(it.toMax) })) : null)),
       u.items.length > shown.length ? h('button', { class: 'link', onclick: () => { st.limit += 50; render(); } }, tr('progress.more', { n: u.items.length - shown.length })) : null,
@@ -1011,7 +1011,7 @@ function screenJournal() {
         'aria-pressed': js.shot === sh.name ? 'true' : 'false',
         onclick: set('shot', js.shot === sh.name ? '' : sh.name),
       }, h('img', { src: `/debug/${encodeURIComponent(sh.name)}?t=${sh.time}`, alt: sh.name, loading: 'lazy' }),
-        h('span', { class: 'small' }, `${sh.name.replace(/\.png$/, '')} · ${formatDate(lang(), new Date(sh.time))} ${new Date(sh.time).toLocaleTimeString(lang(), { hour: '2-digit', minute: '2-digit' })}`)))) : h('p', { class: 'muted small' }, tr('journal.shots.none')),
+        h('span', { class: 'small' }, `${sh.name.replace(/\.png$/, '')} · ${formatDate(lang(), new Date(sh.time))}`)))) : h('p', { class: 'muted small' }, tr('journal.shots.none')),
       j.shots.length ? h('button', { class: 'btn ghost', onclick: () => { toast(tr('journal.shots.cleared', { n: bridge.clearShots() })); js.shot = ''; render(); } }, tr('journal.shots.clear')) : null,
     ),
     card(

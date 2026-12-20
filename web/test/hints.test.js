@@ -35,6 +35,9 @@ test('every mode gives 1..LIMIT tips on every profile, with texts', () => {
 test('locked worlds never appear in tips', () => {
   const stats = real();
   stats.worlds_unlocked = 1;
+  for (const sec of game.progress.sections) {
+    for (const it of sec.items) if ((it.world || 1) > 1 && Array.isArray(stats[sec.array])) stats[sec.array][it.index] = 0;
+  }
   for (const mode of ['power', 'completion']) {
     for (const x of hints(game, stats, mode)) {
       if (x.kind === 'statues') assert.equal(x.world, 1);
