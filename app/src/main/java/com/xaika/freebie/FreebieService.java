@@ -178,12 +178,10 @@ public class FreebieService extends AccessibilityService implements Collector.De
                 if (collecting()) {
                     ui.post(this::close);
                 }
-                if (back.open()) {
-                    backCollector.start();
-                } else {
-                    log("фон: не запустился — " + back.error());
-                    prefs.edit().putBoolean("backOn", false).apply();
+                if (!back.open()) {
+                    log("фон: второй экран пока не открыт (" + back.error() + ") — повторяю раз в минуту");
                 }
+                backCollector.start();
             } catch (InterruptedException e) {
                 Thread.currentThread().interrupt();
             } finally {

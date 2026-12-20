@@ -23,6 +23,7 @@ final class Back implements Collector.Device {
     static final long MOVE_STEP_MS = 16;
     static final long MIN_SHOT_GAP_MS = 250;
     static final long GAME_WAIT_MS = 20_000;
+    static final long RETRY_MS = 60_000;
     static final String GAME_ACTIVITY = Collector.GAME + "/.RunnerActivity";
 
     private final FreebieService s;
@@ -35,6 +36,7 @@ final class Back implements Collector.Device {
     private int[] frame;
     private long lastShot;
     private long shownAt;
+    private long lastTry;
     private boolean shown;
     private volatile String status = "";
     private volatile String error = "";
@@ -204,6 +206,16 @@ final class Back implements Collector.Device {
 
     @Override
     public String activePackage() {
+        if (!isOpen() && s.now() - lastTry > RETRY_MS) {
+            lastTry = s.now();
+            try {
+                if (open()) {
+                    s.log("фон: Shizuku доступен — игра на втором экране");
+                }
+            } catch (InterruptedException e) {
+                Thread.currentThread().interrupt();
+            }
+        }
         IBack b = svc;
         if (b == null || displayId < 0) {
             return "";
@@ -350,7 +362,7 @@ final class Back implements Collector.Device {
 
     @Override
     public void status(String text) {
-        status = text;
+        status = isOpen() ? text : s.clock() + " жду Shizuku: " + error;
     }
 
     @Override
