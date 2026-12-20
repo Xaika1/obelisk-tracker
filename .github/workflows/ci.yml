@@ -45,6 +45,29 @@ jobs:
           name: freebie_col-debug
           path: app/build/outputs/apk/debug/*.apk
 
+  data:
+    needs: build
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - name: Manifest is fresh
+        run: python data/manifest.py --check
+      - name: Publish data
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          remote=$(curl -sfL https://github.com/${{ github.repository }}/releases/download/data/manifest.json || true)
+          if [ "$remote" = "$(cat web/data/manifest.json)" ]; then echo "data unchanged"; exit 0; fi
+          gh release view data >/dev/null 2>&1 || gh release create data --title data --notes "game.json, exportstats.schema.json, cards.bin" --prerelease --latest=false
+          gh release upload data web/data/game.json web/data/exportstats.schema.json app/src/main/assets/cards.bin --clobber
+          gh release upload data web/data/manifest.json --clobber
+
   desktop:
     runs-on: ubuntu-latest
     container: archlinux:latest

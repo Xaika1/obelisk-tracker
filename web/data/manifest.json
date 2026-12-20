@@ -1,0 +1,10 @@
+{
+ "files": {
+  "cards.bin": "3e663246d352fdd3c8c5d673a022af49992b14e93ef328f38d40860a14cc9716",
+  "exportstats.schema.json": "1f89d0d75d8539a24e6c72b66312f98a7ac14b1f2668a53c3f887ecf851e43b6",
+  "game.json": "65f1cc96cd9ff35d228a18290658b8ae7f8c9eec206aa8bf1ac8c34831979f77"
+ },
+ "format": 1,
+ "game": "v2.2.64",
+ "updated": "2026-12-20T07:51:28Z"
+}

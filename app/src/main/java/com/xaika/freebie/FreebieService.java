@@ -181,7 +181,7 @@ public class FreebieService extends AccessibilityService implements Collector.De
                     sleep(4_000);
                     status("карты: читаю…");
                     CardReader.Atlas atlas;
-                    try (InputStream in = getAssets().open("cards.bin")) {
+                    try (InputStream in = Data.open(this, "cards.bin")) {
                         atlas = CardReader.Atlas.read(in);
                     }
                     CardBot bot = new CardBot(this, new CardBot.Templates(asset("export_menu_button.png"),

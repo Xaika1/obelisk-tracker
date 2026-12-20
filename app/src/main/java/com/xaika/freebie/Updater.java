@@ -19,7 +19,7 @@ final class Updater {
     private Updater() {
     }
 
-    private static HttpURLConnection open(String url) throws IOException {
+    static HttpURLConnection open(String url) throws IOException {
         HttpURLConnection c = (HttpURLConnection) new URL(url).openConnection();
         c.setConnectTimeout(TIMEOUT_MS);
         c.setReadTimeout(TIMEOUT_MS);
@@ -33,19 +33,26 @@ final class Updater {
         return c;
     }
 
-    static Release latest() throws IOException {
-        HttpURLConnection c = open(Release.VERSION_URL);
+    static byte[] read(String url, int max) throws IOException {
+        HttpURLConnection c = open(url);
         try (InputStream in = c.getInputStream()) {
             ByteArrayOutputStream out = new ByteArrayOutputStream();
-            byte[] buf = new byte[256];
+            byte[] buf = new byte[64 * 1024];
             int n;
-            while ((n = in.read(buf)) > 0 && out.size() < MAX_VERSION_BYTES) {
+            while ((n = in.read(buf)) > 0) {
+                if (out.size() + n > max) {
+                    throw new IOException("файл больше " + max + " байт");
+                }
                 out.write(buf, 0, n);
             }
-            return Release.parse(out.toString(StandardCharsets.UTF_8.name()));
+            return out.toByteArray();
         } finally {
             c.disconnect();
         }
+    }
+
+    static Release latest() throws IOException {
+        return Release.parse(new String(read(Release.VERSION_URL, MAX_VERSION_BYTES), StandardCharsets.UTF_8));
     }
 
     static void install(Context ctx) throws IOException {

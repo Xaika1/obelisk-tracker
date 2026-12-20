@@ -19,6 +19,13 @@ export function olderVersion(a, b) {
   return false;
 }
 
+export function dataLag(schema, exp) {
+  const game = exp && exp.version;
+  const data = schema && schema.version;
+  if (!game || !data || !olderVersion(data, game)) return null;
+  return { game: String(game), data: String(data) };
+}
+
 export function check(schema, exp) {
   const problems = [];
   const older = !!(exp && exp.version && schema.version && olderVersion(exp.version, schema.version));

@@ -1,6 +1,6 @@
 import { t, formatNumber, formatDate, formatShort, formatPercent, LANGS } from './i18n.js';
 import { createStore, SIZES } from './store.js';
-import { parse, summary } from './exportstats.js';
+import { parse, summary, dataLag } from './exportstats.js';
 import { bridge } from './bridge.js';
 import { progress, diff, series, linePath, reference } from './progress.js';
 import { directions, tracker, formatValue } from './trackers.js';
@@ -19,7 +19,7 @@ const TABS = [
 
 const SUBSCREENS = { history: 'summary', reference: 'summary', cards: 'more' };
 
-const state = { store: null, game: null, schema: null, toastTimer: 0, open: new Set(), ref: { query: '', kind: 'cards', world: 0, cat: '', limit: 40 }, cards: { query: '', cat: '', limit: 40, edit: '', paste: false, review: null } };
+const state = { store: null, game: null, schema: null, manifest: null, toastTimer: 0, open: new Set(), ref: { query: '', kind: 'cards', world: 0, cat: '', limit: 40 }, cards: { query: '', cat: '', limit: 40, edit: '', paste: false, review: null } };
 
 const lang = () => state.store.settings.lang;
 const panelOn = () => bridge.platform === 'android';
@@ -69,7 +69,9 @@ function importText(text, source = 'manual') {
     return false;
   }
   const { added } = state.store.addSnapshot(result.export, source);
+  const lag = dataLag(state.schema, result.export);
   if (!added) toast(tr('data.same'));
+  else if (lag) toast(tr('data.warn.newer', lag), 'warn');
   else if (result.problems.some(p => !p.startsWith('older '))) toast(tr('data.warn.fields', { n: result.problems.filter(p => !p.startsWith('older ')).length }), 'warn');
   else toast(tr('data.added'));
   render();
@@ -244,6 +246,18 @@ function go(tab) {
   return () => { state.store.setSetting('tab', tab); render(); };
 }
 
+function lagCard() {
+  const snap = state.store.latest();
+  const lag = snap ? dataLag(state.schema, snap.export) : null;
+  if (!lag) return null;
+  return h('section', { class: 'card lag' },
+    h('div', { class: 'card-title' }, tr('lag.title')),
+    h('p', { class: 'small' }, tr('lag.text', lag)),
+    bridge.platform === 'android' ? h('p', { class: 'muted small' }, tr('lag.auto')) : null,
+    bridge.platform === 'android' ? h('button', { class: 'btn', onclick: () => bridge.checkUpdate() }, tr('lag.check')) : null,
+  );
+}
+
 function screenSummary() {
   const snap = state.store.latest();
   if (!snap) return [emptyExport(), h('div', { class: 'row gap' }, h('button', { class: 'btn ghost', onclick: go('reference') }, tr('reference.title')))];
@@ -251,6 +265,7 @@ function screenSummary() {
   const world = s.floorWorld || s.worldsUnlocked;
   const p = progress(state.game, snap.export.stats);
   return [
+    lagCard(),
     card(
       h('div', { class: 'muted small' }, tr('summary.exported', { date: formatDate(lang(), s.date) }) + (s.version ? ' · ' + s.version : '')),
       h('p', { class: 'lead' }, tr('summary.where', { world, zone: s.zone || '—', floor: s.floor })),
@@ -1023,6 +1038,7 @@ function screenMore() {
     card(
       h('div', { class: 'card-title' }, tr('about.title')),
       h('p', { class: 'small' }, tr('about.version', { v: bridge.version() })),
+      state.manifest ? h('p', { class: 'muted small' }, tr('about.data', { game: state.manifest.game || '—', date: formatDate(lang(), new Date(state.manifest.updated)) })) : null,
       bridge.platform === 'android' ? h('div', { class: 'row gap' },
         h('button', { class: 'btn ghost', onclick: () => bridge.checkUpdate() }, tr('about.update')),
         h('button', { class: 'btn ghost', onclick: () => bridge.accessibility() }, tr('about.accessibility'))) : null,
@@ -1064,12 +1080,33 @@ async function loadJson(path) {
   return res.json();
 }
 
+async function loadData() {
+  const [game, schema, manifest] = await Promise.all([
+    loadJson('data/game.json'),
+    loadJson('data/exportstats.schema.json'),
+    loadJson('data/manifest.json').catch(() => null),
+  ]);
+  state.game = game;
+  state.schema = schema;
+  state.manifest = manifest;
+}
+
+async function dataUpdated() {
+  try {
+    await loadData();
+    toast(tr('data.updated', { game: (state.manifest && state.manifest.game) || state.schema.version || '—' }));
+    render();
+  } catch {
+    location.reload();
+  }
+}
+
 async function start() {
   state.store = createStore(window.localStorage);
   applySettings();
-  [state.game, state.schema] = await Promise.all([loadJson('data/game.json'), loadJson('data/exportstats.schema.json')]);
+  await loadData();
   render();
-  window.OT = { importText, refresh: render, checkPending, checkCards };
+  window.OT = { importText, refresh: render, checkPending, checkCards, dataUpdated };
   checkPending();
   checkCards();
   document.addEventListener('visibilitychange', () => { if (!document.hidden) render(); });

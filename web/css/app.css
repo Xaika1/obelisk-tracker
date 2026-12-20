@@ -126,3 +126,5 @@ html { background: var(--head); } body { background: var(--bg); }
 .pin-row { align-items: center; gap: 6px; touch-action: pan-y; }
 .pin-row .drag { cursor: grab; padding: 8px 6px; touch-action: none; user-select: none; color: var(--muted, #9a9488); }
 .pin-row.dragging { opacity: .85; position: relative; z-index: 2; }
+.card.lag { border-color: var(--warn); }
+.card.lag .card-title { color: var(--warn); }

@@ -39,6 +39,7 @@ public class MainActivity extends Activity {
     static final String START = "https://" + HOST + "/web/index.html";
     private static final int PICK_FILE = 1;
     private static final int SAVE_FILE = 2;
+    private static final long DATA_EVERY_MS = 6 * 60 * 60 * 1000L;
 
     private final Handler ui = new Handler(Looper.getMainLooper());
     private WebView web;
@@ -178,8 +179,9 @@ public class MainActivity extends Activity {
         if (path.contains("..")) {
             return new WebResourceResponse("text/plain", "utf-8", 404, "Not Found", Collections.emptyMap(), null);
         }
+        String data = path.startsWith("web/data/") ? path.substring("web/data/".length()) : null;
         try {
-            InputStream in = getAssets().open(path);
+            InputStream in = data != null && Data.handles(data) ? Data.open(this, data) : getAssets().open(path);
             WebResourceResponse res = new WebResourceResponse(mime(path), "utf-8", in);
             res.setResponseHeaders(Collections.singletonMap("Cache-Control", "no-cache"));
             return res;
@@ -213,6 +215,7 @@ public class MainActivity extends Activity {
         web.evaluateJavascript("window.OT && window.OT.refresh()", null);
         web.evaluateJavascript("window.OT && window.OT.checkCards && window.OT.checkCards()", null);
         checkUpdate(false);
+        checkData(false);
     }
 
     @Override
@@ -320,6 +323,34 @@ public class MainActivity extends Activity {
         }, "update-check").start();
     }
 
+    private void checkData(boolean manual) {
+        android.content.SharedPreferences prefs = getSharedPreferences("freebie", MODE_PRIVATE);
+        long now = System.currentTimeMillis();
+        if (!manual && now - prefs.getLong("dataChecked", 0) < DATA_EVERY_MS) {
+            return;
+        }
+        prefs.edit().putLong("dataChecked", now).apply();
+        new Thread(() -> {
+            DataPack got = null;
+            String error = null;
+            try {
+                got = Data.update(getApplicationContext());
+            } catch (Exception e) {
+                error = e.getMessage();
+            }
+            DataPack fresh = got;
+            String failed = error;
+            ui.post(() -> {
+                if (fresh != null) {
+                    toast("Данные обновлены (игра " + fresh.game + ")");
+                    web.evaluateJavascript("window.OT && window.OT.dataUpdated && window.OT.dataUpdated()", null);
+                } else if (manual && failed != null) {
+                    toast("Данные не обновились: " + failed);
+                }
+            });
+        }, "data-check").start();
+    }
+
     final class Bridge {
         @JavascriptInterface
         public String version() {
@@ -423,6 +454,7 @@ public class MainActivity extends Activity {
         @JavascriptInterface
         public String checkUpdate() {
             ui.post(() -> {
+                checkData(true);
                 if (available != null) {
                     install();
                 } else {

@@ -4,7 +4,7 @@ import { readFileSync, readdirSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
 import { STRINGS, LANGS, t } from '../js/i18n.js';
-import { parse, check, summary, gameTimeToDate, worldOfFloor } from '../js/exportstats.js';
+import { parse, check, summary, gameTimeToDate, worldOfFloor, dataLag } from '../js/exportstats.js';
 import { createStore, memoryStorage, DEFAULT_SETTINGS } from '../js/store.js';
 import { texts, latest, first } from './real.js';
 
@@ -146,4 +146,21 @@ test('every icon used by the app exists', () => {
   for (let w = 1; w <= 4; w++) names.push(`world-${w}`);
   assert.ok(names.length > 8);
   for (const n of names) assert.ok(icons.has(n + '.png'), n);
+});
+
+test('dataLag reports a game newer than the app data', () => {
+  const exp = latest();
+  assert.equal(dataLag(schema, exp), null);
+  assert.deepEqual(dataLag(schema, { ...exp, version: 'v9.0.0' }), { game: 'v9.0.0', data: schema.version });
+  assert.equal(dataLag(schema, { ...exp, version: 'v1.0.0' }), null);
+  assert.equal(dataLag(schema, { stats: {} }), null);
+  assert.equal(dataLag({ fields: {} }, exp), null);
+});
+
+test('manifest describes the bundled data', () => {
+  const m = load(join(web, 'data', 'manifest.json'));
+  assert.equal(m.format, 1);
+  assert.equal(m.game, schema.version);
+  assert.ok(!isNaN(new Date(m.updated)));
+  assert.deepEqual(Object.keys(m.files).sort(), ['cards.bin', 'exportstats.schema.json', 'game.json']);
 });
