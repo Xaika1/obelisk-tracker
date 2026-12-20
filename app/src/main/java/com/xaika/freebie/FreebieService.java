@@ -78,8 +78,7 @@ public class FreebieService extends AccessibilityService implements Collector.De
     @Override
     protected void onServiceConnected() {
         prefs = getSharedPreferences("freebie", MODE_PRIVATE);
-        File dir = getExternalFilesDir(null);
-        logFile = new File(dir != null ? dir : getFilesDir(), "freebie.log");
+        logFile = Journal.logFile(this);
         Thread.UncaughtExceptionHandler previous = Thread.getDefaultUncaughtExceptionHandler();
         Thread.setDefaultUncaughtExceptionHandler((thread, error) -> {
             StringWriter trace = new StringWriter();

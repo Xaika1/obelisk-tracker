@@ -72,6 +72,12 @@ export const bridge = {
   checkUpdate() {
     return call('checkUpdate');
   },
+  journal() {
+    return json(call('journal'), null);
+  },
+  clearShots() {
+    return Number(call('clearShots')) || 0;
+  },
   accessibility() {
     return call('accessibility');
   },

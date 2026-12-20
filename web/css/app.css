@@ -128,3 +128,11 @@ html { background: var(--head); } body { background: var(--bg); }
 .pin-row.dragging { opacity: .85; position: relative; z-index: 2; }
 .card.lag { border-color: var(--warn); }
 .card.lag .card-title { color: var(--warn); }
+.shots { display: grid; grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); gap: 8px; }
+.shot { display: flex; flex-direction: column; gap: 4px; padding: 4px; background: transparent; border: 2px solid var(--line); border-radius: var(--radius); color: inherit; font: inherit; text-align: left; cursor: pointer; }
+.shot img { width: 100%; aspect-ratio: 1080 / 2436; object-fit: cover; border-radius: 4px; }
+.shot.open { grid-column: 1 / -1; }
+.shot.open img { aspect-ratio: auto; object-fit: contain; }
+.log { display: flex; flex-direction: column; gap: 2px; font-size: calc(12px * var(--scale)); max-height: 60vh; overflow-y: auto; }
+.log-line { white-space: pre-wrap; overflow-wrap: anywhere; padding: 2px 0; border-bottom: 1px solid var(--line); }
+.log-line.bad { color: var(--warn); }

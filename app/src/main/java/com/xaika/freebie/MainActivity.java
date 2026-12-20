@@ -172,6 +172,16 @@ public class MainActivity extends Activity {
     }
 
     WebResourceResponse asset(Uri url) {
+        if (HOST.equals(url.getHost()) && url.getPath() != null && url.getPath().startsWith("/debug/")) {
+            java.io.File f = Journal.shot(this, url.getPath().substring("/debug/".length()));
+            try {
+                if (f != null) {
+                    return new WebResourceResponse("image/png", null, new java.io.FileInputStream(f));
+                }
+            } catch (IOException ignored) {
+            }
+            return new WebResourceResponse("text/plain", "utf-8", 404, "Not Found", Collections.emptyMap(), null);
+        }
         if (!HOST.equals(url.getHost()) || url.getPath() == null || !url.getPath().startsWith("/web/")) {
             return null;
         }
@@ -444,7 +454,7 @@ public class MainActivity extends Activity {
                 saveText = text;
                 Intent save = new Intent(Intent.ACTION_CREATE_DOCUMENT);
                 save.addCategory(Intent.CATEGORY_OPENABLE);
-                save.setType("application/json");
+                save.setType(name.endsWith(".txt") ? "text/plain" : "application/json");
                 save.putExtra(Intent.EXTRA_TITLE, name);
                 startActivityForResult(save, SAVE_FILE);
             });
@@ -478,6 +488,16 @@ public class MainActivity extends Activity {
         @JavascriptInterface
         public String takeUnpinned() {
             return FreebieService.takeUnpinned(getSharedPreferences("freebie", MODE_PRIVATE));
+        }
+
+        @JavascriptInterface
+        public String journal() {
+            return Journal.json(MainActivity.this);
+        }
+
+        @JavascriptInterface
+        public String clearShots() {
+            return String.valueOf(Journal.clearShots(MainActivity.this));
         }
 
         @JavascriptInterface

@@ -2,6 +2,7 @@ import { t, formatNumber, formatDate, formatShort, formatPercent, LANGS } from '
 import { createStore, SIZES } from './store.js';
 import { parse, summary, dataLag } from './exportstats.js';
 import { bridge } from './bridge.js';
+import { parseLog, visible } from './journal.js';
 import { progress, diff, series, linePath, reference } from './progress.js';
 import { directions, tracker, formatValue } from './trackers.js';
 import { plan, manualKey } from './worlds.js';
@@ -17,9 +18,9 @@ const TABS = [
   { id: 'more', icon: 'menu-options' },
 ];
 
-const SUBSCREENS = { history: 'summary', reference: 'summary', cards: 'more' };
+const SUBSCREENS = { history: 'summary', reference: 'summary', cards: 'more', journal: 'more' };
 
-const state = { store: null, game: null, schema: null, manifest: null, toastTimer: 0, open: new Set(), ref: { query: '', kind: 'cards', world: 0, cat: '', limit: 40 }, cards: { query: '', cat: '', limit: 40, edit: '', paste: false, review: null } };
+const state = { store: null, game: null, schema: null, manifest: null, toastTimer: 0, open: new Set(), ref: { query: '', kind: 'cards', world: 0, cat: '', limit: 40 }, cards: { query: '', cat: '', limit: 40, edit: '', paste: false, review: null }, journal: { bad: false, limit: 80, shot: '' } };
 
 const lang = () => state.store.settings.lang;
 const panelOn = () => bridge.platform === 'android';
@@ -1024,7 +1025,8 @@ function screenMore() {
     h('div', { class: 'row gap' },
       h('button', { class: 'btn', onclick: go('cards') }, tr('cards.title')),
       h('button', { class: 'btn', onclick: go('history') }, tr('history.title')),
-      h('button', { class: 'btn', onclick: go('reference') }, tr('reference.title'))),
+      h('button', { class: 'btn', onclick: go('reference') }, tr('reference.title')),
+      bridge.platform === 'android' ? h('button', { class: 'btn', onclick: go('journal') }, tr('journal.title')) : null),
     card(
       h('div', { class: 'card-title' }, tr('settings.title')),
       choice('lang', LANGS.map(l => [l, l === 'ru' ? 'Русский' : 'English']), s.lang, 'settings.lang'),
@@ -1047,7 +1049,41 @@ function screenMore() {
   ];
 }
 
-const SCREENS = { summary: screenSummary, next: screenNext, worlds: screenWorlds, trackers: screenTrackers, more: screenMore, history: screenHistory, reference: screenReference, cards: screenCards };
+function screenJournal() {
+  const j = bridge.journal();
+  if (!j) return [card(h('p', { class: 'muted' }, tr('journal.na')))];
+  const js = state.journal;
+  const lines = parseLog(j.log);
+  const v = visible(lines, js.bad, js.limit);
+  const set = (k, val) => () => { js[k] = val; render(); };
+  return [
+    card(
+      h('div', { class: 'row' }, h('span', { class: 'card-title grow' }, tr('journal.memory')), h('button', { class: 'btn ghost tiny', onclick: () => render() }, tr('journal.refresh'))),
+      h('p', { class: 'small' }, tr('journal.memory.text', j.memory)),
+    ),
+    card(
+      h('div', { class: 'card-title' }, tr('journal.shots')),
+      j.shots.length ? h('div', { class: 'shots' }, ...j.shots.map(sh => h('button', {
+        class: 'shot' + (js.shot === sh.name ? ' open' : ''),
+        'aria-pressed': js.shot === sh.name ? 'true' : 'false',
+        onclick: set('shot', js.shot === sh.name ? '' : sh.name),
+      }, h('img', { src: `/debug/${encodeURIComponent(sh.name)}?t=${sh.time}`, alt: sh.name, loading: 'lazy' }),
+        h('span', { class: 'small' }, `${sh.name.replace(/\.png$/, '')} · ${formatDate(lang(), new Date(sh.time))} ${new Date(sh.time).toLocaleTimeString(lang(), { hour: '2-digit', minute: '2-digit' })}`)))) : h('p', { class: 'muted small' }, tr('journal.shots.none')),
+      j.shots.length ? h('button', { class: 'btn ghost', onclick: () => { toast(tr('journal.shots.cleared', { n: bridge.clearShots() })); js.shot = ''; render(); } }, tr('journal.shots.clear')) : null,
+    ),
+    card(
+      h('div', { class: 'card-title' }, tr('journal.log')),
+      h('div', { class: 'chips' },
+        h('button', { class: 'chip' + (!js.bad ? ' active' : ''), 'aria-pressed': !js.bad ? 'true' : 'false', onclick: set('bad', false) }, tr('journal.all')),
+        h('button', { class: 'chip' + (js.bad ? ' active' : ''), 'aria-pressed': js.bad ? 'true' : 'false', onclick: set('bad', true) }, tr('journal.only'))),
+      v.total ? h('div', { class: 'log' }, ...v.shown.map(l => h('div', { class: 'log-line' + (l.bad ? ' bad' : '') }, h('span', { class: 'muted' }, l.time), ' ', l.text))) : h('p', { class: 'muted small' }, tr('journal.log.none')),
+      v.left ? h('button', { class: 'link', onclick: set('limit', js.limit + 200) }, tr('journal.more', { n: v.left })) : null,
+      lines.length ? h('button', { class: 'btn ghost', onclick: () => bridge.saveFile('obelisk-tracker-log.txt', j.log) }, tr('journal.save')) : null,
+    ),
+  ];
+}
+
+const SCREENS = { summary: screenSummary, next: screenNext, worlds: screenWorlds, trackers: screenTrackers, more: screenMore, history: screenHistory, reference: screenReference, cards: screenCards, journal: screenJournal };
 
 function render() {
   takeUnpinned();
