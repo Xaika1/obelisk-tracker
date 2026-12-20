@@ -793,9 +793,8 @@ function choice(key, options, current, labelKey) {
 
 function freebieCard() {
   const status = bridge.freebieStatus();
-  const busy = status && (status.running || status.backRunning);
   const children = [h('div', { class: 'row' }, icon('freebie'), h('span', { class: 'card-title grow' }, tr('freebie.title')),
-    status ? h('span', { class: 'badge' + (busy ? ' green' : '') }, status.backRunning ? tr('freebie.on.back') : status.running ? tr('freebie.on') : tr('freebie.off')) : null)];
+    status ? h('span', { class: 'badge' + (status.running ? ' green' : '') }, status.running ? tr('freebie.on') : tr('freebie.off')) : null)];
   if (!status) {
     children.push(h('p', { class: 'muted small' }, tr('freebie.phone.only')));
     return card(...children);
@@ -804,31 +803,12 @@ function freebieCard() {
   const act = action => () => {
     const res = bridge.freebie(action);
     if (res && res.error === 'disabled') toast(tr('freebie.disabled'), 'error');
-    if (res && res.error === 'access') toast(tr('back.access.ask'), 'error');
-    if (res && res.error === 'busy') toast(tr('back.busy'), 'error');
     render();
   };
-  const back = status.mode === 'back';
-  children.push(h('div', { class: 'seg' },
-    h('button', { class: 'seg-btn' + (back ? '' : ' active'), 'aria-pressed': back ? 'false' : 'true', onclick: act('mode.main') }, tr('back.mode.main')),
-    h('button', { class: 'seg-btn' + (back ? ' active' : ''), 'aria-pressed': back ? 'true' : 'false', onclick: act('mode.back') }, tr('back.mode.back'))));
-  if (back) {
-    children.push(h('p', { class: 'muted small' }, tr('back.about')));
-    if (status.access !== 'ok') {
-      children.push(h('p', { class: 'warn small' }, tr('back.access.' + status.access)));
-      if (status.access === 'ask') children.push(h('button', { class: 'btn', onclick: act('shizuku') }, tr('back.access.grant')));
-    }
-    children.push(h('div', { class: 'stack' },
-      h('button', { class: 'btn primary', onclick: act('back.start') }, tr('back.start')),
-      h('button', { class: 'btn ghost', onclick: act('back.stop') }, tr('back.stop'))));
-    if (status.backStatus) children.push(h('p', { class: 'small', style: 'white-space: pre-line' }, status.backStatus));
-    clearTimeout(state.backTimer);
-    if (status.backRunning) state.backTimer = setTimeout(() => { if (document.visibilityState === 'visible') render(); }, 5000);
-  } else {
-    children.push(h('div', { class: 'stack' },
-      h('button', { class: 'btn primary', onclick: act('start') }, tr('freebie.start')),
-      h('button', { class: 'btn ghost', onclick: act('stop') }, tr('freebie.stop'))));
-  }
+  children.push(h('div', { class: 'stack' },
+    h('button', { class: 'btn primary', onclick: act('start') }, tr('freebie.start')),
+    h('button', { class: 'btn ghost', onclick: act('stop') }, tr('freebie.stop')),
+  ));
   const snap = state.store.latest();
   const cd = snap ? snap.export.stats.freebie_cooldown_seconds : 0;
   if (cd > 0) {

@@ -1,5 +1,5 @@
 pkgname=obelisk-tracker
-pkgver=3.5
+pkgver=3.6
 pkgrel=1
 pkgdesc='Progress tracker for Idle Obelisk Miner'
 arch=(x86_64)
