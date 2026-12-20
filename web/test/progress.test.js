@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
-import { GROUPS, progress, sectionProgress, diff, series, linePath, reference, context } from '../js/progress.js';
+import { GROUPS, progress, sectionProgress, reference, context } from '../js/progress.js';
 import { STRINGS, formatShort, formatPercent } from '../js/i18n.js';
 import { stats as real, early, allWorlds, exportsList, latest } from './real.js';
 
@@ -66,32 +66,6 @@ test('untouched sections without unlock data count as locked', () => {
   const section = { id: 'x', array: 'a', grows: false, items: [{ index: 0, name: 'A', cap: 1 }] };
   assert.equal(sectionProgress(section, { a: [0], obelisk_level: 99, worlds_unlocked: 4 }).open, 0);
   assert.equal(sectionProgress(section, { a: [1], obelisk_level: 99, worlds_unlocked: 4 }).open, 1);
-});
-
-test('diff shows what grew between exports', () => {
-  const a = latest();
-  const b = latest();
-  b.stats.current_floor = a.stats.current_floor + 10;
-  const sec = game.progress.sections.find(s => !s.grows && s.items.some(i => i.cap && a.stats[s.array][i.index] < i.cap));
-  const item = sec.items.find(i => i.cap && a.stats[sec.array][i.index] < i.cap);
-  b.stats[sec.array][item.index] = item.cap;
-  const d = diff(game, a, b);
-  assert.ok(d.fields.some(f => f.key === 'current_floor' && f.before === a.stats.current_floor && f.after === a.stats.current_floor + 10));
-  assert.ok(d.items.some(i => i.name === item.name));
-  const same = diff(game, a, a);
-  assert.deepEqual(same.fields, []);
-  assert.deepEqual(same.items, []);
-});
-
-test('series and chart path', () => {
-  const list = exportsList();
-  const s = series(game, list.map(e => ({ export: e })));
-  assert.deepEqual(s.map(x => x.floor), list.map(e => e.stats.current_floor));
-  const d = linePath([6, 50, 70, 88, 115], 300, 80);
-  assert.match(d, /^M4\.0 76\.0 L/);
-  assert.match(d, /L296\.0 4\.0$/);
-  assert.equal(linePath([5], 300, 80), 'M150.0 40.0');
-  assert.equal(linePath([], 300, 80), '');
 });
 
 test('reference hides locked worlds and filters', () => {

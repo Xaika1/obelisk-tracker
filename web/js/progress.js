@@ -12,7 +12,6 @@ export const GROUPS = [
 
 export const CARD_ORDER = ['Ores', 'Bars', 'Veins', 'Bombs', 'Misc', 'Stars', 'Pets', 'Drones', 'Fish', 'Legendary Fish', 'Archaeology', 'Essences', 'Orbs', 'Runes', 'Spells'];
 
-export const KEY_FIELDS = ['current_floor', 'obelisk_level', 'worlds_unlocked', 'black_hole_level', 'world_4_quest_progress'];
 
 function level(stats, array, index) {
   const arr = stats[array];
@@ -69,49 +68,6 @@ export function progress(game, stats) {
     groups.push({ id: g.id, icon: g.icon, sections: parts, points: gp, total: gt, ratio: gt ? gp / gt : 0 });
   }
   return { groups, sections, ratio: total ? points / total : 0, ctx };
-}
-
-export function diff(game, before, after) {
-  const fields = [];
-  for (const key of KEY_FIELDS) {
-    const a = Math.round(before.stats[key] || 0);
-    const b = Math.round(after.stats[key] || 0);
-    if (a !== b) fields.push({ key, before: a, after: b });
-  }
-  const items = [];
-  for (const section of game.progress?.sections || []) {
-    for (const item of section.items) {
-      const a = level(before.stats, section.array, item.index);
-      const b = level(after.stats, section.array, item.index);
-      if (a !== b) items.push({ section: section.id, name: item.name, before: a, after: b, cap: item.cap ?? null });
-    }
-  }
-  const pa = progress(game, before.stats).ratio;
-  const pb = progress(game, after.stats).ratio;
-  return { fields, items, ratio: { before: pa, after: pb } };
-}
-
-export function series(game, snapshots) {
-  return snapshots.map(s => ({
-    time: s.export.time || 0,
-    floor: Math.round(s.export.stats.current_floor || 0),
-    obelisk: Math.round(s.export.stats.obelisk_level || 0),
-    worlds: Math.round(s.export.stats.worlds_unlocked || 0),
-    ratio: progress(game, s.export.stats).ratio,
-  }));
-}
-
-export function linePath(values, width, height, pad = 4) {
-  if (!values.length) return '';
-  const min = Math.min(...values);
-  const max = Math.max(...values);
-  const span = max - min || 1;
-  const step = values.length > 1 ? (width - pad * 2) / (values.length - 1) : 0;
-  return values.map((v, i) => {
-    const x = values.length > 1 ? pad + i * step : width / 2;
-    const y = max === min ? height / 2 : height - pad - ((v - min) / span) * (height - pad * 2);
-    return `${i ? 'L' : 'M'}${x.toFixed(1)} ${y.toFixed(1)}`;
-  }).join(' ');
 }
 
 export function reference(game, worlds, query = '', world = 0, only = '') {

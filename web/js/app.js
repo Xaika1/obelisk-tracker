@@ -3,7 +3,8 @@ import { createStore, SIZES } from './store.js';
 import { parse, summary, dataLag } from './exportstats.js';
 import { bridge } from './bridge.js';
 import { parseLog, visible } from './journal.js';
-import { progress, diff, series, linePath, reference } from './progress.js';
+import { upgrades, sectionIds } from './upgrades.js';
+import { progress, reference } from './progress.js';
 import { directions, tracker, formatValue } from './trackers.js';
 import { plan, manualKey } from './worlds.js';
 import { hints, goalOptions, MODES } from './hints.js';
@@ -18,9 +19,9 @@ const TABS = [
   { id: 'more', icon: 'menu-options' },
 ];
 
-const SUBSCREENS = { history: 'summary', reference: 'summary', cards: 'more', journal: 'more' };
+const SUBSCREENS = { upgrades: 'next', reference: 'summary', cards: 'more', journal: 'more' };
 
-const state = { store: null, game: null, schema: null, manifest: null, toastTimer: 0, open: new Set(), ref: { query: '', kind: 'cards', world: 0, cat: '', limit: 40 }, cards: { query: '', cat: '', limit: 40, edit: '', paste: false, review: null }, journal: { bad: false, limit: 80, shot: '' } };
+const state = { store: null, game: null, schema: null, manifest: null, toastTimer: 0, open: new Set(), ref: { query: '', kind: 'cards', world: 0, cat: '', limit: 40 }, cards: { query: '', cat: '', limit: 40, edit: '', paste: false, review: null }, journal: { bad: false, limit: 80, shot: '' }, up: { sec: '', limit: 30 } };
 
 const lang = () => state.store.settings.lang;
 const panelOn = () => bridge.platform === 'android';
@@ -211,38 +212,6 @@ function progressCard(p) {
   );
 }
 
-function fieldName(key) {
-  return tr('field.' + key);
-}
-
-function changeList(d, limit) {
-  const rows = [];
-  for (const f of d.fields) rows.push(h('div', { class: 'item-row small' }, h('span', { class: 'grow' }, fieldName(f.key)), h('span', {}, `${formatNumber(lang(), f.before)} → ${formatNumber(lang(), f.after)}`)));
-  const items = d.items.slice().sort((a, b) => (b.after - b.before) - (a.after - a.before));
-  const shown = limit ? items.slice(0, limit) : items;
-  for (const i of shown) {
-    rows.push(h('div', { class: 'item-row small' },
-      h('span', { class: 'grow' }, `${i.name} `, h('span', { class: 'muted' }, '· ' + tr('sec.' + i.section))),
-      h('span', { class: i.after > i.before ? 'green' : 'warn' }, `${i.before} → ${i.after}${i.cap ? '/' + i.cap : ''}`)));
-  }
-  if (items.length > shown.length) rows.push(h('div', { class: 'muted small' }, tr('changes.more', { n: items.length - shown.length })));
-  if (!rows.length) rows.push(h('p', { class: 'muted small' }, tr('changes.none')));
-  return rows;
-}
-
-function changesCard() {
-  const snaps = state.store.snapshots();
-  if (snaps.length < 2) return card(h('div', { class: 'card-title' }, tr('changes.title')), h('p', { class: 'muted small' }, tr('changes.first')));
-  const [before, after] = snaps.slice(-2);
-  const d = diff(state.game, before.export, after.export);
-  const delta = d.ratio.after - d.ratio.before;
-  return card(
-    h('div', { class: 'card-title' }, tr('changes.title')),
-    h('p', { class: 'muted small' }, tr('changes.since', { date: formatDate(lang(), summary(before.export, state.game).date) }) + (Math.abs(delta) >= 0.0005 ? ' · ' + (delta > 0 ? '+' : '−') + formatPercent(lang(), Math.abs(delta)) : '')),
-    ...changeList(d, 8),
-  );
-}
-
 function go(tab) {
   return () => { state.store.setSetting('tab', tab); render(); };
 }
@@ -278,72 +247,10 @@ function screenSummary() {
     ),
     worldSummaryCard(),
     progressCard(p),
-    changesCard(),
     h('div', { class: 'row gap' },
       h('button', { class: 'btn', onclick: go('cards') }, tr('cards.title')),
-      h('button', { class: 'btn', onclick: go('history') }, tr('history.title')),
       h('button', { class: 'btn', onclick: go('reference') }, tr('reference.title'))),
   ];
-}
-
-function chart(title, values, fmt, dates) {
-  const w = 300;
-  const hgt = 80;
-  const last = values[values.length - 1];
-  const min = Math.min(...values);
-  const max = Math.max(...values);
-  return h('div', { class: 'chart' },
-    h('div', { class: 'row small' }, h('span', { class: 'grow' }, title), h('span', { class: 'accent' }, fmt(last))),
-    h('div', { class: 'muted tiny-text' }, min === max ? tr('history.flat', { v: fmt(min) }) : tr('history.range', { min: fmt(min), max: fmt(max) })),
-    svg(w, hgt, linePath(values, w, hgt)),
-    h('div', { class: 'row muted tiny-text' }, h('span', { class: 'grow' }, formatDate(lang(), dates[0])), h('span', {}, formatDate(lang(), dates[dates.length - 1]))));
-}
-
-function svg(w, hgt, d) {
-  const ns = 'http://www.w3.org/2000/svg';
-  const el = document.createElementNS(ns, 'svg');
-  el.setAttribute('viewBox', `0 0 ${w} ${hgt}`);
-  el.setAttribute('preserveAspectRatio', 'none');
-  el.setAttribute('aria-hidden', 'true');
-  const path = document.createElementNS(ns, 'path');
-  path.setAttribute('d', d);
-  el.append(path);
-  return el;
-}
-
-function screenHistory() {
-  const snaps = state.store.snapshots();
-  if (!snaps.length) return [emptyExport()];
-  const out = [];
-  if (snaps.length >= 2) {
-    const ser = series(state.game, snaps);
-    const dates = snaps.map(sn => summary(sn.export, state.game).date);
-    out.push(card(
-      h('div', { class: 'card-title' }, tr('history.charts')),
-      chart(tr('field.current_floor'), ser.map(x => x.floor), v => formatNumber(lang(), v), dates),
-      chart(tr('field.obelisk_level'), ser.map(x => x.obelisk), v => formatNumber(lang(), v), dates),
-      chart(tr('progress.title'), ser.map(x => x.ratio), v => formatPercent(lang(), v), dates),
-    ));
-  } else {
-    out.push(card(h('p', { class: 'muted small' }, tr('history.one'))));
-  }
-  const rows = [];
-  for (let i = snaps.length - 1; i >= 0; i--) {
-    const sn = snaps[i];
-    const s = summary(sn.export, state.game);
-    const key = 'snap:' + sn.id;
-    const open = state.open.has(key);
-    const d = i > 0 ? diff(state.game, snaps[i - 1].export, sn.export) : null;
-    rows.push(h('div', { class: 'group' },
-      h('button', { class: 'group-row', 'aria-expanded': open ? 'true' : 'false', onclick: toggle(key), disabled: d ? null : true },
-        h('div', { class: 'grow' },
-          h('div', {}, formatDate(lang(), s.date)),
-          h('div', { class: 'muted small' }, `${tr('summary.world')} ${s.floorWorld || s.worldsUnlocked} · ${tr('summary.floor')} ${s.floor} · ${tr('summary.obelisk')} ${s.obelisk}`)),
-        h('span', { class: 'badge' }, d ? tr('history.changes', { n: d.fields.length + d.items.length }) : tr('history.firstone'))),
-      open && d ? h('div', { class: 'stack' }, ...changeList(d, 0)) : null));
-  }
-  out.push(card(h('div', { class: 'card-title' }, tr('history.list')), ...rows));
-  return out;
 }
 
 function odds(n) {
@@ -659,7 +566,7 @@ function screenNext() {
   const manual = state.store.manual();
   const goals = Array.isArray(manual.goals) ? manual.goals : [];
   const list = hints(state.game, stats, mode, { manual, goals });
-  const out = [seg];
+  const out = [seg, h('button', { class: 'btn', onclick: go('upgrades') }, tr('up.open'))];
   if (mode === 'goals') out.push(goalPicker(stats, goals));
   if (mode === 'power') out.push(h('p', { class: 'muted small' }, tr('hint.power.note')));
   list.forEach((x, i) => out.push(hintCard(x, i + 1, mode)));
@@ -1024,7 +931,6 @@ function screenMore() {
     pinsCard(),
     h('div', { class: 'row gap' },
       h('button', { class: 'btn', onclick: go('cards') }, tr('cards.title')),
-      h('button', { class: 'btn', onclick: go('history') }, tr('history.title')),
       h('button', { class: 'btn', onclick: go('reference') }, tr('reference.title')),
       bridge.platform === 'android' ? h('button', { class: 'btn', onclick: go('journal') }, tr('journal.title')) : null),
     card(
@@ -1046,6 +952,43 @@ function screenMore() {
         h('button', { class: 'btn ghost', onclick: () => bridge.accessibility() }, tr('about.accessibility'))) : null,
       h('p', { class: 'muted small' }, tr('about.source')),
     ),
+  ];
+}
+
+function costText(list) {
+  return list.map(c => `${formatShort(lang(), c.value)} ${c.currency}`).join(' · ');
+}
+
+function screenUpgrades() {
+  const snap = state.store.latest();
+  if (!snap) return [emptyExport()];
+  const ids = sectionIds(state.game);
+  if (!ids.length) return [card(h('p', { class: 'muted' }, tr('up.nodata')))];
+  const st = state.up;
+  const id = ids.includes(st.sec) ? st.sec : (ids.find(x => upgrades(state.game, snap.export.stats, x).items.length) || ids[0]);
+  const u = upgrades(state.game, snap.export.stats, id);
+  const shown = u.items.slice(0, st.limit);
+  return [
+    h('p', { class: 'muted small' }, tr('up.note')),
+    h('div', { class: 'chips' }, ...ids.map(x => h('button', {
+      class: 'chip' + (x === id ? ' active' : ''),
+      'aria-pressed': x === id ? 'true' : 'false',
+      onclick: () => { st.sec = x; st.limit = 30; render(); },
+    }, tr('sec.' + x)))),
+    card(
+      h('div', { class: 'row' }, h('span', { class: 'card-title grow' }, tr('sec.' + id)), h('span', { class: 'muted small' }, tr('up.count', { n: u.items.length, done: u.done }))),
+      ...shown.map(it => h('div', { class: 'ref-row' },
+        h('div', { class: 'row small' }, itemPic(it.name), h('span', { class: 'grow' }, it.name), it.advice ? h('span', { class: 'badge gold' }, tr('up.advice')) : null, h('span', {}, `${it.level}/${it.cap}`)),
+        h('div', { class: 'small' }, tr('up.next', { cost: costText(it.next) || '—' })),
+        it.effects ? h('div', { class: 'small muted' }, it.effects) : null,
+        it.cap - it.level > 1 ? h('div', { class: 'small muted' }, tr('up.tomax', { cost: costText(it.toMax) })) : null)),
+      u.items.length > shown.length ? h('button', { class: 'link', onclick: () => { st.limit += 50; render(); } }, tr('progress.more', { n: u.items.length - shown.length })) : null,
+      !u.items.length ? h('p', { class: 'small green' }, tr('up.none')) : null,
+      u.locked ? h('p', { class: 'muted small' }, tr('up.locked', { n: u.locked })) : null,
+    ),
+    u.totals.length ? card(
+      h('div', { class: 'card-title' }, tr('up.total')),
+      ...u.totals.map(t => h('div', { class: 'item-row small' }, h('span', { class: 'grow' }, t.currency), h('span', {}, formatShort(lang(), t.value))))) : null,
   ];
 }
 
@@ -1083,7 +1026,7 @@ function screenJournal() {
   ];
 }
 
-const SCREENS = { summary: screenSummary, next: screenNext, worlds: screenWorlds, trackers: screenTrackers, more: screenMore, history: screenHistory, reference: screenReference, cards: screenCards, journal: screenJournal };
+const SCREENS = { summary: screenSummary, next: screenNext, worlds: screenWorlds, trackers: screenTrackers, more: screenMore, reference: screenReference, cards: screenCards, journal: screenJournal, upgrades: screenUpgrades };
 
 function render() {
   takeUnpinned();

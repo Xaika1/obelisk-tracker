@@ -8,6 +8,7 @@ import wikitable
 import progress
 import trackers
 import worlds as world_plan
+import costs as upgrade_costs
 
 SCHEMA = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'web', 'data', 'exportstats.schema.json')
 
@@ -285,6 +286,7 @@ def collect(root, schema=None):
     ore_list = ores(root, world_list)
     card_map = cards(root, ore_list, zone_list)
     prog = progress.build(root, schema)
+    skill_rows = skills(root)
     return {
         'source': SOURCE,
         'worlds': world_list,
@@ -292,11 +294,12 @@ def collect(root, schema=None):
         'ores': ore_list,
         'cards': card_map,
         'cardCategories': card_categories(root),
-        'skills': skills(root),
+        'skills': skill_rows,
         'gaps': gaps(card_map),
         'progress': prog,
         'trackers': trackers.build(root, prog['sections']),
         'worldPlan': world_plan.build(root, prog['sections']),
+        'costs': upgrade_costs.build(root, prog['sections'], skill_rows),
     }
 
 
